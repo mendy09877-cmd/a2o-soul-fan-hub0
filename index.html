@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A2O SOUL FAN HUB — @A2OSOULCANADA</title>
+  <style>
+    :root {
+      --navy: #0D1B2A;
+      --navy-2: #14263B;
+      --navy-3: #1B324D;
+      --crimson: #C8102E;
+      --crimson-hover: #E01637;
+      --white: #FFFFFF;
+      --text: #FFFFFF;
+      --muted: #CBD5E1;
+      --border: rgba(203, 213, 225, 0.22);
+      --card: #122235;
+      --success: #22C55E;
+      --warn: #F59E0B;
+      --sidebar-w: 275px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.58;
+    }
+
+    .notif-bar {
+      background: linear-gradient(90deg, var(--crimson), #8F0A20);
+      color: var(--white);
+      padding: 8px 16px;
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .notif-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .notif-chip {
+      background: rgba(13, 27, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .notif-bar a {
+      color: var(--white);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 60px;
+      background: rgba(13, 27, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      gap: 10px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hamburger-btn, .lang-btn {
+      background: var(--navy-2);
+      color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .hamburger-btn:hover, .lang-btn:hover {
+      border-color: var(--crimson);
+      background: var(--navy-3);
+    }
+
+    .lang-btn.fr-active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+    }
+
+    .dashes {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .dashes span {
+      display: block;
+      width: 16px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      font-size: 1.02rem;
+    }
+
+    .brand-title span {
+      color: var(--crimson);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .tz-pill {
+      background: var(--navy-2);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .bell-btn {
+      position: relative;
+      background: var(--navy-2);
+      color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .bell-btn:hover {
+      border-color: var(--crimson);
+    }
+
+    .bell-dot {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--crimson);
+    }
+
+    .bell-menu {
+      display: none;
+      position: absolute;
+      top: 46px;
+      right: 0;
+      width: 320px;
+      background: var(--navy-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+      z-index: 60;
+    }
+
+    .bell-menu.open {
+      display: block;
+    }
+
+    .bell-item {
+      padding: 8px;
+      border-radius: 8px;
+      background: var(--navy);
+      border: 1px solid var(--border);
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: calc(100vh - 96px);
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--navy-2);
+      border-right: 1px solid var(--border);
+      padding: 14px 10px;
+      transition: width 0.2s ease, transform 0.2s ease;
+    }
+
+    .sidebar.collapsed {
+      width: 0;
+      padding: 0;
+      border-right: none;
+      overflow: hidden;
+    }
+
+    .nav-group-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 10px 10px 4px;
+      font-weight: 700;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: var(--white);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 11px;
+      margin-bottom: 3px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-btn:hover {
+      background: var(--navy-3);
+    }
+
+    .nav-btn.active {
+      background: var(--crimson);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .badge-special {
+      font-size: 0.68rem;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 22px;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy-2), #1E1324);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--crimson);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+      color: var(--white);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .disclaimer-pill {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(13, 27, 42, 0.72);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .coming-soon-banner {
+      background: linear-gradient(90deg, rgba(200, 16, 46, 0.25), rgba(20, 38, 59, 0.95));
+      border: 1px solid var(--crimson);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .coming-soon-tag {
+      display: inline-block;
+      background: var(--crimson);
+      color: var(--white);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.04rem;
+      margin-bottom: 8px;
+      color: var(--white);
+    }
+
+    .card p, .card li {
+      font-size: 0.91rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .card ul {
+      padding-left: 18px;
+    }
+
+    .card a {
+      color: #FF6B81;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .member-photo {
+      width: 100%;
+      height: 235px;
+      object-fit: cover;
+      object-position: center 18%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      background: var(--navy);
+    }
+
+    .team-banner-img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      object-position: center 22%;
+      border-radius: 10px;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      background: var(--navy);
+    }
+
+    .meta-tag {
+      display: inline-block;
+      background: var(--navy);
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .sched-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    .sched-table th, .sched-table td {
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sched-table th {
+      color: var(--white);
+      font-weight: 700;
+      background: var(--navy);
+    }
+
+    .sched-table td {
+      color: var(--muted);
+    }
+
+    .option-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .choice-btn {
+      background: var(--navy);
+      color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .choice-btn:hover, .choice-btn.selected {
+      background: var(--crimson);
+      border-color: var(--crimson);
+    }
+
+    .bar-row {
+      margin-bottom: 10px;
+    }
+
+    .bar-label-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--crimson), #FF4D6A);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--navy);
+      color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .btn {
+      background: var(--crimson);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: var(--crimson-hover);
+    }
+
+    .btn-secondary {
+      background: var(--navy-3);
+      color: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #244163;
+    }
+
+    .status-msg {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--success);
+    }
+
+    .warn-msg {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--warn);
+    }
+
+    .merch-stage-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    .canvas-box {
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    canvas#merchCanvas {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: grab;
+      background: #09131e;
+    }
+
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+    }
+
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .subtab-btn {
+      background: var(--navy-2);
+      color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .subtab-btn.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+    }
+
+    .letter-preview {
+      border-radius: 12px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .hub-footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
+        position: fixed;
+        top: 96px;
+        left: 0;
+        bottom: 0;
+        z-index: 50;
+      }
+
+      .sidebar.collapsed {
+        transform: translateX(-100%);
+        width: var(--sidebar-w);
+        padding: 14px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="notif-bar" id="topNotifBar">
+    <div class="notif-bar-left">
+      <span class="notif-chip" id="signupStatusChip">Profile Status: Checking...</span>
+      <span id="updateNoticeText">Welcome to A2O Soul Fan Hub • Refresh whenever a new hub update drops.</span>
+      <span><span id="teaserPrefix">Poster Teaser:</span> <a href="#teaser-x" id="teaserLinkText">Check official teaser on X / Instagram</a></span>
+    </div>
+    <button type="button" class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.76rem;" id="previewAlertBtn">Preview Update Alert</button>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Open or close the sidebar">
+        <span class="dashes"><span></span><span></span><span></span></span>
+        <span id="sidebarToggleLabel">Close Sidebar</span>
+      </button>
+      <div class="brand-title">A2O SOUL <span>FAN HUB</span></div>
+    </div>
+
+    <div class="topbar-right">
+      <button type="button" class="lang-btn" id="langToggleBtn" aria-label="Switch between English and French">
+        🇫🇷 <span id="langBtnText">FR</span>
+      </button>
+      <div class="tz-pill" id="clockDisplay">Canada (CST): --:--:--</div>
+      <button type="button" class="bell-btn" id="bellBtn" aria-label="Notifications">
+        🔔 <span class="bell-dot" id="bellDot"></span>
+      </button>
+      <div class="bell-menu" id="bellMenu">
+        <strong id="bellHeaderText">Fan Alerts &amp; Reminders</strong>
+        <div class="bell-item" id="bellProfilePrompt">Start your fan profile to save your bias and time zone.</div>
+        <div class="bell-item" id="bellTeaserItem">Poster Teaser: Check official X &amp; Instagram updates from @A2OSOULCANADA.</div>
+        <div class="bell-item" id="bellScheduleItem">Weekly Shout-Outs open Saturdays at 12:00 PM CST; Collab Apps open every 2nd Tuesday at 12:00 PM CST.</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="nav-group-label" data-i18n="grp_core">Core Hub</div>
+      <button type="button" class="nav-btn active" data-tab="home" data-i18n="tab_home">Home</button>
+      <button type="button" class="nav-btn" data-tab="profile" data-i18n="tab_profile">Fan Profile</button>
+      <button type="button" class="nav-btn" data-tab="who-a2o" data-i18n="tab_who_a2o">Who Are A2O Soul</button>
+      <button type="button" class="nav-btn" data-tab="who-canada" data-i18n="tab_who_canada">Who Is / Are A2O Soul Canada</button>
+      <button type="button" class="nav-btn" data-tab="members" data-i18n="tab_members">Members &amp; Lineup (15)</button>
+      <button type="button" class="nav-btn" data-tab="bias" data-i18n="tab_bias">Bias</button>
+      <button type="button" class="nav-btn" data-tab="fandom-name" data-i18n="tab_fandom_name">Fandom Name</button>
+      <button type="button" class="nav-btn" data-tab="lore" data-i18n="tab_lore">Lore</button>
+      <button type="button" class="nav-btn" data-tab="eras" data-i18n="tab_eras">Eras</button>
+      <button type="button" class="nav-btn" data-tab="birthdays" data-i18n="tab_birthdays">Birthdays</button>
+      <button type="button" class="nav-btn" data-tab="schedule" data-i18n="tab_schedule">Group Schedule</button>
+
+      <div class="nav-group-label" data-i18n="grp_updates">Updates &amp; Media</div>
+      <button type="button" class="nav-btn" data-tab="news" data-i18n="tab_news">News</button>
+      <button type="button" class="nav-btn" data-tab="videos" data-i18n="tab_videos">Videos</button>
+      <button type="button" class="nav-btn" data-tab="votings" data-i18n="tab_votings">Votings (A2O Soul)</button>
+      <button type="button" class="nav-btn" data-tab="timezone" data-i18n="tab_timezone">Timezone &amp; Event Clock</button>
+      <button type="button" class="nav-btn" data-tab="glossary" data-i18n="tab_glossary">Fan Glossary / New Fan Guide</button>
+
+      <div class="nav-group-label" data-i18n="grp_community">Community &amp; Events</div>
+      <button type="button" class="nav-btn" data-tab="shoutouts" data-i18n="tab_shoutouts">Weekly Shout-Outs</button>
+      <button type="button" class="nav-btn" data-tab="suggestions" data-i18n="tab_suggestions">Fan Suggestions</button>
+      <button type="button" class="nav-btn" data-tab="collab" data-i18n="tab_collab">Applications to Collab</button>
+      <button type="button" class="nav-btn" data-tab="merch" data-i18n="tab_merch">Design Merch Game</button>
+      <button type="button" class="nav-btn" data-tab="special-events">
+        <span data-i18n="tab_special">Special Events Hub</span> <span class="badge-special">2-Mo &amp; 6-Mo</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="rules" data-i18n="tab_rules">Hub Rules / Contact</button>
+    </aside>
+
+    <main class="main-content">
+      <section class="tab-panel active" id="tab-home">
+        <div class="hero">
+          <h1 data-i18n="home_title">Welcome to A2O Soul Fan Hub</h1>
+          <p data-i18n="home_sub">An independent Canadian fan hub dedicated to A2O SOUL and its 15 members across X and Instagram (@A2OSOULCANADA)—built for fans in Canada (CST, EST, PST) and supporters worldwide.</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 data-i18n="home_so_title">Weekly Shout-Outs (Home Spotlight)</h3>
+            <p data-i18n="home_so_p1">Every Saturday at 12:00 PM CST, five fans are randomly chosen to be spotlighted right here with their nickname, username, bias, favorite number, reason, and profile pic.</p>
+            <p data-i18n="home_so_p2">Want a spot in the spotlight? Jump to the Weekly Shout-Outs tab, answer four quick questions, and check back here when picks drop.</p>
+            <div id="homeShoutoutList" style="margin-top: 10px;"></div>
+          </div>
+          <div class="card">
+            <h3 data-i18n="home_exp_title">Explore the Hub</h3>
+            <ul>
+              <li data-i18n="home_exp_1">Members &amp; Bias: Meet all 15 members and vote on your bias to see live percentage bars across the lineup.</li>
+              <li data-i18n="home_exp_2">Fandom Name: Check the latest "Coming Soon" status, vote on fandom name vibes, and share pre-launch thoughts.</li>
+              <li data-i18n="home_exp_3">Lore &amp; Eras: Dive into the ACE (A2O Cosmic Epic) &amp; Soulite storyline in Lore, and follow the SUPERSTAR debut era in Eras.</li>
+              <li data-i18n="home_exp_4">Schedule, News &amp; Voting: Track January–March 2027 dates, official coverage, and active A2O SOUL voting standbys.</li>
+              <li data-i18n="home_exp_5">Merch Game &amp; Special Events: Design unofficial fan merch with the @A2OSoulCanada watermark, join bi-monthly showcase walls, and write letters on June 20 &amp; December 20.</li>
+            </ul>
+            <img class="team-banner-img" data-team-idx="0" alt="A2O Soul group showcase photo" />
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-profile">
+        <div class="hero">
+          <h1 data-i18n="prof_title">Fan Profile</h1>
+          <p data-i18n="prof_sub">Make this hub feel like yours! Your profile details stay saved locally in your own browser so your personal info stays private to you.</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="prof_card_title">Set Up Your Fan Profile</h3>
+          <p data-i18n="prof_card_p">Fill in your fan details below so your profile status and reminders stay up to date whenever you visit.</p>
+          <label for="profNickname" data-i18n="lbl_nickname">Nickname</label>
+          <input type="text" id="profNickname" placeholder="Your nickname" />
+
+          <label for="profUsername" data-i18n="lbl_username">Username</label>
+          <input type="text" id="profUsername" placeholder="@yourusername" />
+
+          <label for="profSocial" data-i18n="lbl_social">X or Instagram Profile Link</label>
+          <input type="url" id="profSocial" placeholder="https://x.com/yourhandle or https://instagram.com/yourhandle" />
+
+          <label for="profBias" data-i18n="lbl_bias">Bias</label>
+          <select id="profBias"></select>
+
+          <label for="profTz" data-i18n="lbl_tz">Time Zone</label>
+          <select id="profTz">
+            <option value="America/Regina">CST — Central Standard Time (Canada)</option>
+            <option value="America/Toronto">EST — Eastern Time (Canada)</option>
+            <option value="America/Vancouver">PST — Pacific Time (Canada)</option>
+            <option value="UTC">UTC / International</option>
+          </select>
+
+          <label for="profPic" data-i18n="lbl_pic">Profile Pic Link or Preset Label</label>
+          <input type="text" id="profPic" placeholder="Image URL or preset name (e.g., Navy Star)" />
+
+          <button type="button" class="btn" id="saveProfileBtn" data-i18n="btn_save_prof">Save My Profile</button>
+          <div id="profileSaveMsg" class="status-msg"></div>
+          <img class="team-banner-img" data-team-idx="1" alt="A2O Soul group profile banner" />
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-who-a2o">
+        <div class="hero">
+          <h1 data-i18n="whoa2o_title">Who Are A2O Soul</h1>
+          <p data-i18n="whoa2o_sub">Welcome to the A2O SOUL lineup guide—discover all 15 members, explore separate Lore and Eras tabs, and follow every era and milestone together.</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="whoa2o_card_title">Meet the 15-Member Lineup</h3>
+          <p data-i18n="whoa2o_p1">A2O SOUL brings together 15 members—Moon, Sora, Seoha, Teo, Gaku, June, Hansung, Lucien, See-one, Alure, Tai, Sono, Zai, Ayden, and Zet—each bringing their own roles, energy, and MBTI personality to the group.</p>
+          <p data-i18n="whoa2o_p2">Here is how fans can explore everything A2O SOUL in this hub:</p>
+          <ul>
+            <li data-i18n="whoa2o_li1">Members &amp; Lineup (15): Check each member's role/position, birthday, MBTI type, and profile card.</li>
+            <li data-i18n="whoa2o_li2">Lore vs. Eras: Dive into the ACE (A2O Cosmic Epic) &amp; Soulite storyline in Lore, or follow the SUPERSTAR debut chapter in Eras.</li>
+            <li data-i18n="whoa2o_li3">Official Updates &amp; Votings: Stay tuned to official news, video highlights, schedules, and A2O SOUL voting standbys.</li>
+          </ul>
+          <img class="team-banner-img" data-team-idx="2" alt="A2O Soul group lineup photo" />
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-who-canada">
+        <div class="hero">
+          <h1 data-i18n="whocan_title">Who Is / Are A2O Soul Canada</h1>
+          <p data-i18n="whocan_sub">@A2OSOULCANADA is an independent Canadian fan hub dedicated to A2O SOUL and its 15 members across X and Instagram.</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="whocan_card_title">Built for Clarity, Creativity, and Responsible Fandom</h3>
+          <p data-i18n="whocan_p1">Created to help fans in Canada follow along without constant timezone math or scattered updates, the page pairs clear broadcast schedules and voting reminders with short, lighthearted edits and member spotlights. It runs on a consistent Deep Navy (#0D1B2A), Crimson Red (#C8102E), Pure White (#FFFFFF), and Soft Light Gray (#CBD5E1) visual identity, organized around key sections like START HERE, MEMBERS, SCHEDULE, and VOTING.</p>
+          <p data-i18n="whocan_p2">Rather than turning into a wall of unedited reposts or overwhelming daily feeds, @A2OSOULCANADA focuses on thoughtful pacing, clean captions capped at five hashtags, and custom watermarks on short transformative edits. Everything points back to official releases and broadcasts while keeping the tone welcoming, organized, and easy to navigate for both longtime supporters and first-time visitors.</p>
+          <img class="team-banner-img" data-team-idx="3" alt="A2O Soul Canada community banner" />
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-members">
+        <div class="hero">
+          <h1 data-i18n="mem_title">Members &amp; Lineup (15)</h1>
+          <p data-i18n="mem_sub">Browse all 15 A2O SOUL members to check their roles/positions, birthdays, and MBTI types.</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+        <div class="grid-3" id="membersGrid"></div>
+      </section>
+
+      <section class="tab-panel" id="tab-bias">
+        <div class="hero">
+          <h1 data-i18n="bias_title">Bias</h1>
+          <p data-i18n="bias_sub">Click your bias across all 15 A2O SOUL members to cast your vote and watch the live percentage bar graph update smoothly.</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="bias_card_title">Choose Your Bias (15 Members)</h3>
+          <p data-i18n="bias_card_p">Grouped by platform spotlight lineup—tap any member button below to vote for your bias.</p>
+
+          <p style="color: var(--white); font-weight: 700; margin-top: 10px;" data-i18n="bias_tiktok">TikTok Lineup</p>
+          <div class="option-grid" id="biasButtonsTikTok"></div>
+
+          <p style="color: var(--white); font-weight: 700; margin-top: 8px;" data-i18n="bias_ig">Instagram Lineup</p>
+          <div class="option-grid" id="biasButtonsInstagram"></div>
+
+          <p style="color: var(--white); font-weight: 700; margin-top: 8px;" data-i18n="bias_x">X Lineup</p>
+          <div class="option-grid" id="biasButtonsX"></div>
+
+          <div id="biasVoteStatus" class="status-msg"></div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="bias_graph_title">Live Bias Breakdown (%)</h3>
+          <p id="biasTotalSummary">Total votes recorded: 0</p>
+          <div id="biasBarGraph" style="margin-top: 12px;"></div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-fandom-name">
+        <div class="hero">
+          <h1 data-i18n="fn_title">Fandom Name</h1>
+          <p data-i18n="fn_sub">Follow fandom name news, share your favorite style vibe, and explore the rest of the hub while we wait for an official announcement.</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+
+        <div class="coming-soon-banner">
+          <div class="coming-soon-tag" data-i18n="fn_badge">Fandom Name: Coming Soon</div>
+          <h3 data-i18n="fn_banner_h">Fandom Name: Coming Soon</h3>
+          <p data-i18n="fn_banner_p">This tab is marked Coming Soon and will update once an official fandom name is announced. Until then, join the vibe poll, check the playful non-spoiler clues, and share pre-launch excitement!</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 data-i18n="fn_poll_h">Fandom Name Vibe Poll</h3>
+            <p data-i18n="fn_poll_p">Which style vibe do you hope the official fandom name captures?</p>
+            <div class="option-grid" id="vibePollOptions">
+              <button type="button" class="choice-btn" data-vibe="Bold / Energetic" data-i18n="vibe_1">Bold / Energetic</button>
+              <button type="button" class="choice-btn" data-vibe="Warm / Community-Focused" data-i18n="vibe_2">Warm / Community-Focused</button>
+              <button type="button" class="choice-btn" data-vibe="Sleek / Modern" data-i18n="vibe_3">Sleek / Modern</button>
+              <button type="button" class="choice-btn" data-vibe="Classic / Timeless" data-i18n="vibe_4">Classic / Timeless</button>
+            </div>
+            <div id="vibePollResults" style="margin-top: 8px;"></div>
+          </div>
+
+          <div class="card">
+            <h3 data-i18n="fn_clues_h">Playful Non-Spoiler Clues &amp; Community Question</h3>
+            <p data-i18n="fn_clue_1">Clue #1: No spoilers here—just good energy, 15 members, and a universe spanning Soulite to Earth.</p>
+            <p data-i18n="fn_clue_2">Clue #2: Whatever name arrives, it will unite fans across CST, EST, PST, and every time zone beyond.</p>
+            <p data-i18n="fn_q">Community Question: What word or feeling best describes your favorite moment from A2O SOUL's debut era so far?</p>
+            <img class="team-banner-img" data-team-idx="2" style="height: 170px;" alt="A2O Soul fandom name preview banner" />
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="fn_note_h">Why a Fandom Name Matters &amp; Pre-Launch Shout-Out Prompt</h3>
+          <p data-i18n="fn_note_p">A fandom name gives supporters a shared identity—turning individual listeners into a recognizable community that cheers together across broadcasts, voting windows, and milestones.</p>
+          <label for="fandomPreLaunchNote" data-i18n="fn_lbl">Pre-Launch Suggestion / Shout-Out Prompt</label>
+          <textarea id="fandomPreLaunchNote" placeholder="Share a pre-launch shout-out or positive fandom note..."></textarea>
+          <button type="button" class="btn" id="sendFandomNoteBtn" data-i18n="fn_btn">Send Pre-Launch Note</button>
+          <div id="fandomNoteMsg" class="status-msg"></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3 data-i18n="ql_mem_h">Quick Link: MEMBERS</h3>
+            <p data-i18n="ql_mem_p">Explore all 15 members, roles, birthdays, and MBTI profiles.</p>
+            <button type="button" class="btn btn-secondary" data-jump-tab="members" data-i18n="ql_mem_btn">Go to MEMBERS</button>
+          </div>
+          <div class="card">
+            <h3 data-i18n="ql_sch_h">Quick Link: SCHEDULE</h3>
+            <p data-i18n="ql_sch_p">Check upcoming dates, ticketing windows, and CST / EST / PST times.</p>
+            <button type="button" class="btn btn-secondary" data-jump-tab="schedule" data-i18n="ql_sch_btn">Go to SCHEDULE</button>
+          </div>
+          <div class="card">
+            <h3 data-i18n="ql_vot_h">Quick Link: VOTING</h3>
+            <p data-i18n="ql_vot_p">View A2O SOUL voting standbys, categories, and official platforms.</p>
+            <button type="button" class="btn btn-secondary" data-jump-tab="votings" data-i18n="ql_vot_btn">Go to VOTING</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-lore">
+        <div class="hero">
+          <h1 data-i18n="lore_title">Lore</h1>
+          <p data-i18n="lore_sub">A2O SOUL's storyline inside A2O Entertainment's ACE (A2O Cosmic Epic) universe and the planet Soulite.</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="lore_h">Soulite, ACE (A2O Cosmic Epic), and Emotional Awakening</h3>
+          <p data-i18n="lore_p1">A2O SOUL's lore is anchored in A2O Entertainment's shared storyline, known as ACE (A2O Cosmic Epic), which centers on a fictional world called Soulite. The narrative begins on Soulite, an abundant planet where residents lack nothing and can obtain whatever they desire. Despite living in complete material comfort, seven boys experience an inexplicable inner emptiness and decide to leave Soulite in search of what is missing. Their journey leads them to Earth, where they cross paths with eight additional boys to form the fifteen-member group. Together, these fifteen boys set out to discover their own "soul"—defined within the lore as vital human emotions and energies such as happiness, love, and passion—and undergo a personal transformation.</p>
+          <p data-i18n="lore_p2">Within this universe, the fading of emotion inside a seemingly frictionless, abundant world serves as the central dramatic tension of A2O SOUL's story. Rather than framing the journey around external conquest, the storyline focuses on internal awakening, longing, and emotional rediscovery through music and performance. The group's name itself reflects this premise, representing boys actively searching for their own soul as they navigate unfamiliar terrain and emotional growth. Their debut single, "Superstar," and its accompanying visuals pair this search for meaning with nocturnal settings, dreams, and a sense of reaching toward something luminous yet distant. Through this blend of sci-fi worldbuilding and emotional yearning, the lore frames every release as another step in the members' ongoing transformation.</p>
+          <p data-i18n="lore_p3">A2O SOUL's storyline also intertwines with sister group A2O LITE, who debuted alongside them in October 2026 under the same ACE narrative umbrella. Fan readings of "Superstar" and A2O LITE's debut track "NEON" link the boys' search and midnight imagery with motifs of light, space travel, and distant signals or invitations. Because ACE is structured as an expansive universe, the label can also shift member groupings or form new subunits as the overarching story develops. This interconnected setup invites listeners to treat lyrics, music videos, and performance visuals as clues that bridge Soulite, Earth, and neighboring cosmic settings.</p>
+          <p data-i18n="lore_p4">Musically and technologically, the lore is reinforced by A2O SOUL's signature "new synthwave" sound and producer Lee Soo-man's broader conceptual framework. New synthwave reinterprets 1980s synthesizer textures with a modern idol sensibility, using subtly melancholic riffs over basslines to evoke nostalgia, youth, and growing pains. That nostalgic longing mirrors the narrative tension between material plenty and emotional depth described in the Soulite backstory. Alongside the music, A2O Entertainment integrates immersive media—such as 4D Gaussian splatting VR and AI-assisted tools—to expand how fans experience the world around the group. Ultimately, A2O SOUL's lore turns a cosmic origin tale into a story about reconnecting with human feeling through sound and spectacle.</p>
+          <img class="team-banner-img" data-team-idx="4" alt="A2O Soul lore visual" />
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-eras">
+        <div class="hero">
+          <h1 data-i18n="eras_title">Eras</h1>
+          <p data-i18n="eras_sub">A2O SOUL's debut timeline from pre-debut training and "WELCOME TO SOULITE" through the SUPERSTAR era and "Dancing in the Dark."</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="eras_h">October 2026 Launch &amp; The "SUPERSTAR" Debut Era</h3>
+          <p data-i18n="eras_p1">A2O SOUL debuted in October 2026 under A2O Entertainment, their discography and era history are still in their earliest chapters rather than spanning multiple past comebacks. The group's journey began with pre-debut training and showcase build-up—including members who trained under A2O Rookies between 2024 and 2026 and the joint global debut showcase "WELCOME TO SOULITE" unveiled on October 12, 2026. That initial launch phase set up the overarching ACE narrative alongside sister group A2O LITE and introduced the group's 15-member lineup. Overall, fans and trackers generally view their release history so far through the launch of "SUPERSTAR" rather than a long catalog of distinct eras.</p>
+          <p data-i18n="eras_p2">Their first promotional chapter centers on the "SUPERSTAR" era, which opened with the pre-release single "SUPERSTAR" on October 13, 2026. During this opening push, A2O SOUL promoted "SUPERSTAR" for about two weeks on music shows and through performance and concept videos that leaned into their "new synthwave" sound. That sound pairs retro-leaning synthesizer textures and basslines with smooth vocal harmonies and large-scale choreography suited to a 15-member group. Visuals from this stage framed the members as aspiring dreamers searching for emotional spark and connection.</p>
+          <p data-i18n="eras_p3">The era expanded on November 9, 2026, with the release of their five-track debut EP, SUPERSTAR, which paired "SUPERSTAR" with "Dancing in the Dark" as double title tracks. Moving into "Dancing in the Dark" shifted the focus toward nocturnal atmosphere and emotional depth, culminating in A2O SOUL's first music show win on SBS Life's The Show on November 17, 2026, and year-end festival appearances in December 2026. Rather than marking a separate standalone comeback cycle, "Dancing in the Dark" functioned as the second title-track phase of the same SUPERSTAR debut EP era. As of late December 2026, A2O SOUL has not yet entered a second full comeback era beyond this debut cycle.</p>
+          <img class="team-banner-img" data-team-idx="0" alt="A2O Soul eras visual" />
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-birthdays">
+        <div class="hero">
+          <h1 data-i18n="bday_title">Birthdays</h1>
+          <p data-i18n="bday_sub">Celebrate all 15 A2O SOUL member birthdays with CST, EST, and PST timing so you're ready right on time.</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+        <div class="grid-3" id="birthdaysGrid"></div>
+      </section>
+
+      <section class="tab-panel" id="tab-schedule">
+        <div class="hero">
+          <h1 data-i18n="sched_title">Group Schedule</h1>
+          <p data-i18n="sched_sub">Upcoming A2O SOUL dates, ticketing windows, and fan celebration milestones across CST, EST, and PST.</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="sched_h">Official Schedule &amp; Key Dates</h3>
+          <table class="sched-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_date">Date</th>
+                <th data-i18n="th_event">Event</th>
+                <th data-i18n="th_time">Time (CST / EST / PST)</th>
+                <th data-i18n="th_type">Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="s_d1">January 2027 (All Month)</td>
+                <td data-i18n="s_e1">No Confirmed A2O SOUL Group Events / Locations</td>
+                <td>N/A</td>
+                <td data-i18n="s_t1">Schedule Note</td>
+              </tr>
+              <tr>
+                <td data-i18n="s_d2">January 3, 2027</td>
+                <td data-i18n="s_e2">2027 Show! Music Core in JAPAN Round 1 Ticket Lottery Closes (Show is Mar 13–14, 2027 at Belluna Dome, Saitama)</td>
+                <td data-i18n="s_tm2">Closes 11:59 PM (Official Ticketing Window)</td>
+                <td data-i18n="s_t2">Ticketing Note</td>
+              </tr>
+              <tr>
+                <td data-i18n="s_d3">January 6, 2027</td>
+                <td data-i18n="s_e3">Zai's Birthday (Fan Celebration Date, Not a Group Event)</td>
+                <td data-i18n="s_tm3">All Day</td>
+                <td data-i18n="s_t3">Birthday Note</td>
+              </tr>
+              <tr>
+                <td data-i18n="s_d4">March 13–14, 2027</td>
+                <td data-i18n="s_e4">2027 Show! Music Core in JAPAN at Belluna Dome, Saitama</td>
+                <td data-i18n="s_tm4">Check Official Broadcast &amp; Venue Notice (CST / EST / PST)</td>
+                <td data-i18n="s_t4">Lineup / Concert</td>
+              </tr>
+            </tbody>
+          </table>
+          <img class="team-banner-img" data-team-idx="1" alt="A2O Soul group schedule photo" />
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-news">
+        <div class="hero">
+          <h1 data-i18n="news_title">News (Official Sources &amp; Trusted Outlets)</h1>
+          <p data-i18n="news_sub">Trusted news reports and official A2O SOUL coverage—with zero fan-account rumor reposts.</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="news_1_h">1. 2027 Show! Music Core in Japan (March 2027)</h3>
+          <p data-i18n="news_1_outlet">News Outlet: MK (Maeil Business Newspaper)</p>
+          <p data-i18n="news_1_teaser">Teaser: Show! Music Core will return to Japan's Belluna Dome on March 13 and 14, 2027, for the first time in two years, with organizers planning an extended running time and venue-exclusive special performances alongside staged lineup announcements. (Separate reporting from Chosun Biz / Chosun Ilbo English notes A2O SOUL is part of the announced lineup.)</p>
+          <p><strong>Link:</strong> <a href="https://www.mk.co.kr/en/entertain/12239184" target="_blank" rel="noopener noreferrer">https://www.mk.co.kr/en/entertain/12239184</a></p>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="news_2_h">2. D Awards 2027 Final Voting (January 2027 Ceremony)</h3>
+          <p data-i18n="news_2_outlet">News Outlet: MK (Maeil Business Newspaper)</p>
+          <p data-i18n="news_2_teaser">Teaser: Reports that A2O SOUL is among the men's finalists in the final round of Popularity Award voting for D Awards 2027, ahead of the third edition of the awards scheduled for January 16, 2027 at Incheon Namdong Gymnasium.</p>
+          <p><strong>Link:</strong> <a href="https://www.mk.co.kr/en/entertain/12230737" target="_blank" rel="noopener noreferrer">https://www.mk.co.kr/en/entertain/12230737</a></p>
+          <img class="team-banner-img" data-team-idx="2" alt="A2O Soul official news photo" />
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-videos">
+        <div class="hero">
+          <h1 data-i18n="vid_title">Videos</h1>
+          <p data-i18n="vid_sub">Check out official A2O SOUL videos and shorts with cover cards, teased highlights, quick previews, and direct links to official videos.</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 data-i18n="vid_1_h">Featured Official Video / Short Card</h3>
+            <p data-i18n="vid_1_p1">Teased Highlight: Spotlighted choreography, performance, or visual moment.</p>
+            <p data-i18n="vid_1_p2">Fan Preview: Peek at the teased highlight here, then tap through to watch the official video.</p>
+            <p style="margin-top: 8px;"><a href="#official-video" data-i18n="vid_link">Open Official Video ↗</a></p>
+            <img class="team-banner-img" data-team-idx="3" alt="A2O Soul featured video visual" />
+          </div>
+          <div class="card">
+            <h3 data-i18n="vid_2_h">Shorts &amp; Moment Previews</h3>
+            <p data-i18n="vid_2_p">Browse official shorts and teased moments with titles, preview notes, and direct links to official A2O SOUL channels.</p>
+            <img class="team-banner-img" data-team-idx="4" alt="A2O Soul shorts visual" />
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-votings">
+        <div class="hero">
+          <h1 data-i18n="vote_title">Votings (A2O Soul Only)</h1>
+          <p data-i18n="vote_sub">Confirmed award voting running into January 2027 for A2O SOUL—who you're voting for, categories, and official platforms/links.</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="vote_1_h">1. 34th Hanteo Music Awards 2026 (Voting Runs Into January 2027)</h3>
+          <p data-i18n="vote_1_who">Who You're Voting For: The whole group (A2O SOUL).</p>
+          <p data-i18n="vote_1_cat">Why / Categories: Listed for Hanteo Music Awards voting categories such as GLOBAL POPULAR ARTIST (for voters outside Korea) / BEST POPULAR ARTIST, Main Award (HANTEO TOP 10), and ROOKIE OF THE YEAR HANTEO (Round 2 runs December 31, 2026 through January 14, 2027 KST, ahead of the January 29, 2027 ceremony).</p>
+          <p data-i18n="vote_1_plat">Platforms &amp; Links: Votes are cast across Whosfan, Mnet Plus, and coogoong (with live combined rankings on the official Hanteo Awards site):</p>
+          <ul>
+            <li>Whosfan: <a href="https://whosfan.io/" target="_blank" rel="noopener noreferrer">https://whosfan.io/</a></li>
+            <li>Mnet Plus: <a href="https://share.mnetplus.world/" target="_blank" rel="noopener noreferrer">https://share.mnetplus.world/</a></li>
+            <li>Hanteo Music Awards notice/info: <a href="https://whosfan.com/contents/6b17528405539e4a363dfd7c" target="_blank" rel="noopener noreferrer">https://whosfan.com/contents/6b17528405539e4a363dfd7c</a></li>
+          </ul>
+          <p data-i18n="vote_1_pic">Official Picture: Official award promo visuals are shared by Hanteo Global / Hanteo Music Awards channels, and official group/member profile photos are hosted on A2O SOUL's official channels (a2osoul.world / @a2o.soul / @A2O_SOUL).</p>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="vote_2_h">2. D Awards 2027 (Ceremony in January 2027)</h3>
+          <p data-i18n="vote_2_who">Who You're Voting For: The whole group (A2O SOUL) as a men's finalist in the Popularity Award rounds.</p>
+          <p data-i18n="vote_2_cat">Why / Category: Popularity Award voting (with final rounds in the Popularity Award divisions running in December 2026 ahead of the D Awards 2027 ceremony on January 16, 2027).</p>
+          <p data-i18n="vote_2_plat">Platforms &amp; Links: Organizers announced Popularity Award voting through idolpick and kiwing. Coverage of the finalists is reported by Maeil Business Newspaper (MK): <a href="https://www.mk.co.kr/en/entertain/12230737" target="_blank" rel="noopener noreferrer">https://www.mk.co.kr/en/entertain/12230737</a>.</p>
+          <p data-i18n="vote_2_pic">Official Picture: Check A2O SOUL's official social/website profiles (a2osoul.world, @a2o.soul, @A2O_SOUL) for official group photos.</p>
+
+          <label for="activeVoteEvent" style="margin-top: 12px;" data-i18n="vote_lbl">Quick Standby Event Label</label>
+          <input type="text" id="activeVoteEvent" value="A2O SOUL — 34th Hanteo Music Awards &amp; D Awards 2027" />
+          <div id="standbyVotesList" class="grid-2" style="margin-top: 10px;"></div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-timezone">
+        <div class="hero">
+          <h1 data-i18n="tz_title">Timezone &amp; Event Clock</h1>
+          <p data-i18n="tz_sub">Live clocks across Canadian time zones (CST, EST, PST) so you always know what time it is for weekly shout-outs, collab windows, and milestones.</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+        <div class="card" id="tzMultiClock">Loading timezones...</div>
+        <div class="card">
+          <img class="team-banner-img" data-team-idx="0" alt="A2O Soul timezone hub photo" />
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-glossary">
+        <div class="hero">
+          <h1 data-i18n="gl_title">Fan Glossary / New Fan Guide</h1>
+          <p data-i18n="gl_sub">New to A2O SOUL or exploring the hub for the first time? Here is a quick guide to terms and sections across the app.</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="gl_h">Beginner-Friendly Guide</h3>
+          <ul>
+            <li data-i18n="gl_1">Bias: Your favorite member among the 15 members of A2O SOUL.</li>
+            <li data-i18n="gl_2">MBTI: Each member's personality type (such as INFP, ENFP, INTJ-A, ENTP, ISFP, ENFJ, or ESFP-T) shown on their profile card.</li>
+            <li data-i18n="gl_3">Lore vs. Eras: Lore covers the ACE storyline and Soulite worldbuilding; Eras covers release chapters like the SUPERSTAR debut era.</li>
+            <li data-i18n="gl_4">Special Events Hub: Home to the bi-monthly Fan Art &amp; Edit Showcase Wall and June 20 &amp; December 20 Fan Letters—always free with no money or giveaways.</li>
+          </ul>
+          <img class="team-banner-img" data-team-idx="1" alt="A2O Soul new fan guide photo" />
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-shoutouts">
+        <div class="hero">
+          <h1 data-i18n="so_title">Weekly Shout-Outs</h1>
+          <p data-i18n="so_sub">Applications open every Saturday at 12:00 PM CST! Five fans are randomly picked each week to be featured on the Home tab.</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="so_h">Enter Weekly Shout-Outs</h3>
+          <label for="soName" data-i18n="so_q1">1. Nickname / Name</label>
+          <input type="text" id="soName" placeholder="Your nickname or name" />
+
+          <label for="soBias" data-i18n="so_q2">2. Bias</label>
+          <select id="soBias"></select>
+
+          <label for="soNum" data-i18n="so_q3">3. Favorite Number</label>
+          <input type="text" id="soNum" placeholder="e.g., 7" />
+
+          <label for="soWhy" data-i18n="so_q4">4. Why You Want the Shout-Out</label>
+          <textarea id="soWhy" placeholder="Tell us why you'd love a shout-out..."></textarea>
+
+          <button type="button" class="btn" id="addShoutoutBtn" data-i18n="so_btn1">Submit My Entry</button>
+          <button type="button" class="btn btn-secondary" id="pickShoutoutBtn" data-i18n="so_btn2">Draw 5 Random Spotlight Picks</button>
+          <div id="shoutoutMsg" class="status-msg"></div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-suggestions">
+        <div class="hero">
+          <h1 data-i18n="sug_title">Fan Suggestions</h1>
+          <p data-i18n="sug_sub">Have an idea for the hub or a future major update? Share respectful, constructive suggestions for review.</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="sug_h">Share Your Suggestion</h3>
+          <p data-i18n="sug_p">Please keep comments kind and constructive so they pass the tone filter and go straight to review.</p>
+          <label for="sugText" data-i18n="sug_lbl">Your Suggestion or Major Update Idea</label>
+          <textarea id="sugText" placeholder="Share your idea for the fan hub..."></textarea>
+          <button type="button" class="btn" id="submitSugBtn" data-i18n="sug_btn">Send Suggestion</button>
+          <div id="sugFeedback"></div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-collab">
+        <div class="hero">
+          <h1 data-i18n="col_title">Applications to Collab</h1>
+          <p data-i18n="col_sub">Opens every two weeks on Tuesday at 12:00 PM CST! One winner every two weeks gets a 1-week guest tab (edits are submitted for review; the guest tab wraps up automatically after one week).</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+        <div class="card" id="collabFormCard"></div>
+      </section>
+
+      <section class="tab-panel" id="tab-merch">
+        <div class="hero">
+          <h1 data-i18n="merch_title">Design Merch Game (Unofficial Fan Merch)</h1>
+          <p data-i18n="merch_sub">Design your own unofficial A2O SOUL fan merch! Pick an item, choose colors, drag/scale/rotate your text layer, and download your design with the @A2OSoulCanada watermark at the bottom.</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+        <div class="merch-stage-wrap">
+          <div class="card">
+            <label for="merchItem" data-i18n="merch_lbl_item">Merch Item</label>
+            <select id="merchItem">
+              <option value="Hoodie" data-i18n="item_hoodie">Hoodie</option>
+              <option value="T-Shirt" data-i18n="item_tshirt">T-Shirt</option>
+              <option value="Tote Bag" data-i18n="item_tote">Tote Bag</option>
+              <option value="Cap" data-i18n="item_cap">Cap</option>
+              <option value="Photocard Holder" data-i18n="item_pc">Photocard Holder</option>
+              <option value="Lightstick Cup" data-i18n="item_cup">Lightstick Cup</option>
+            </select>
+
+            <label data-i18n="merch_lbl_swatches">Color Swatches</label>
+            <div class="swatch-row">
+              <button type="button" class="swatch" style="background:#0D1B2A" data-swatch="#0D1B2A" title="Deep Navy"></button>
+              <button type="button" class="swatch" style="background:#C8102E" data-swatch="#C8102E" title="Crimson Red"></button>
+              <button type="button" class="swatch" style="background:#FFFFFF" data-swatch="#FFFFFF" title="Pure White"></button>
+              <button type="button" class="swatch" style="background:#CBD5E1" data-swatch="#CBD5E1" title="Soft Light Gray"></button>
+              <button type="button" class="swatch" style="background:#111111" data-swatch="#111111" title="Obsidian"></button>
+            </div>
+
+            <label for="merchCustomColor" data-i18n="merch_lbl_custom">Custom Color</label>
+            <input type="color" id="merchCustomColor" value="#0D1B2A" style="margin-bottom:12px;" />
+
+            <label for="merchText" data-i18n="merch_lbl_text">Custom Text Layer (Drag on Canvas)</label>
+            <input type="text" id="merchText" value="A2O SOUL UNOFFICIAL" />
+
+            <label for="merchScale"><span data-i18n="merch_lbl_scale">Text Scale</span>: <span id="merchScaleVal">100%</span></label>
+            <input type="range" id="merchScale" min="60" max="160" value="100" style="width:100%; margin-bottom:10px;" />
+
+            <label for="merchRotate"><span data-i18n="merch_lbl_rot">Text Rotation</span>: <span id="merchRotateVal">0°</span></label>
+            <input type="range" id="merchRotate" min="-45" max="45" value="0" style="width:100%; margin-bottom:14px;" />
+
+            <button type="button" class="btn" id="downloadMerchBtn" data-i18n="merch_btn_dl">Download Merch Design (PNG)</button>
+          </div>
+
+          <div class="canvas-box">
+            <canvas id="merchCanvas" width="420" height="460"></canvas>
+            <p style="font-size:0.78rem; color:var(--muted); margin-top:8px;" data-i18n="merch_canvas_note">Drag text on the canvas to move it • Bottom watermark: @A2OSoulCanada</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-special-events">
+        <div class="hero">
+          <h1 data-i18n="se_title">Special Events Hub</h1>
+          <p data-i18n="se_sub">Special fan celebrations (always free—no money and no giveaways): the Every 2 Months Fan Art &amp; Edit Showcase Wall, and June 20 &amp; December 20 Fan Letters.</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+
+        <div class="subtabs">
+          <button type="button" class="subtab-btn active" id="sub-showcase" data-subtab="showcase" data-i18n="se_sub1">Every 2 Months: Fan Art &amp; Edit Showcase Wall</button>
+          <button type="button" class="subtab-btn" id="sub-letters" data-subtab="letters" data-i18n="se_sub2">June 20 &amp; December 20: Fan Letters</button>
+        </div>
+
+        <div class="card" id="panel-showcase">
+          <h3 data-i18n="sc_h">Fan Art &amp; Edit Showcase Wall (Every 2 Months)</h3>
+          <p data-i18n="sc_p">Show off your unofficial A2O SOUL fan art and edits every two months! Submissions are reviewed before going up on the wall, with zero money and zero giveaways.</p>
+          <label for="artTitle" data-i18n="sc_lbl_t">Title / Concept</label>
+          <input type="text" id="artTitle" placeholder="e.g., Crimson Stage Edit" />
+          <label for="artCreator" data-i18n="sc_lbl_c">Your Nickname or @handle</label>
+          <input type="text" id="artCreator" placeholder="Your nickname or handle" />
+          <label for="artNote" data-i18n="sc_lbl_n">Description / Edit Notes</label>
+          <textarea id="artNote" placeholder="Tell us about your fan art or edit..."></textarea>
+          <button type="button" class="btn" id="addShowcaseBtn" data-i18n="sc_btn">Add to Showcase Wall</button>
+          <div id="showcaseWall" class="grid-2" style="margin-top:14px;"></div>
+        </div>
+
+        <div class="card" id="panel-letters" style="display:none;">
+          <h3 data-i18n="lt_h">Fan Letters to A2O Soul (June 20 &amp; December 20)</h3>
+          <p data-i18n="lt_p">Every June 20 and December 20, pick a member or the whole group, attach a photo of a handwritten or drawn letter, or style your letter card right here for review before posting to X and Instagram.</p>
+
+          <label for="letterRecipient" data-i18n="lt_lbl_rec">Choose Member or Group</label>
+          <select id="letterRecipient"></select>
+
+          <label for="letterTheme" data-i18n="lt_lbl_thm">Card Style</label>
+          <select id="letterTheme">
+            <option value="navy-crimson" data-i18n="thm_1">Deep Navy &amp; Crimson Border</option>
+            <option value="soft-navy" data-i18n="thm_2">Soft Midnight Card</option>
+            <option value="crimson-accent" data-i18n="thm_3">Crimson Spotlight Card</option>
+          </select>
+
+          <label for="letterPhoto" data-i18n="lt_lbl_pic">Attach Photo of Handwritten / Drawn Letter (Optional)</label>
+          <input type="file" id="letterPhoto" accept="image/*" style="margin-bottom:12px;" />
+
+          <label for="letterBody" data-i18n="lt_lbl_body">Your Fan Letter</label>
+          <textarea id="letterBody" placeholder="Write your letter to A2O SOUL..."></textarea>
+
+          <button type="button" class="btn" id="submitLetterBtn" data-i18n="lt_btn">Submit Letter for Review</button>
+          <div id="letterStatus" class="status-msg"></div>
+
+          <div class="letter-preview" id="letterPreviewBox">
+            <div style="font-size:0.78rem; color:var(--muted); margin-bottom:6px;" data-i18n="lt_prev_meta">Live Letter Preview • Special Dates: June 20 &amp; December 20</div>
+            <div id="letterPreviewRecipient" style="font-weight:700; margin-bottom:6px;">To: All of A2O Soul</div>
+            <div id="letterPreviewText" style="white-space:pre-wrap;">Your customized letter preview will appear here as you type.</div>
+            <img id="letterPreviewImg" alt="Uploaded letter photo" style="display:none; max-width:240px; border-radius:8px; margin-top:10px;" />
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-rules">
+        <div class="hero">
+          <h1 data-i18n="rules_title">Hub Rules / Contact</h1>
+          <p data-i18n="rules_sub">@A2OSOULCANADA • Contact: kimmykimkimarin14@gmail.com.</p>
+          <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="rules_h">Fan Hub Guidelines</h3>
+          <ul>
+            <li data-i18n="rules_1">Be kind, respectful, and supportive across every tab and activity.</li>
+            <li data-i18n="rules_2">Special Events Hub activities are strictly free—no money and no giveaways.</li>
+            <li data-i18n="rules_3">Only official A2O SOUL news and trusted press appear in the News tab—no fan-account rumor reposts.</li>
+            <li data-i18n="rules_4">Your fan profile stays saved locally in your own browser.</li>
+          </ul>
+          <img class="team-banner-img" data-team-idx="4" alt="A2O Soul hub rules banner" />
+        </div>
+      </section>
+
+      <footer class="hub-footer">
+        <span>@A2OSOULCANADA — A2O SOUL FAN HUB</span>
+        <span data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const MEMBERS = [
+        { name: "Moon", role: "Leader, Visual", roleFr: "Leader, Visuel", birthday: "April 7, 2007", birthdayFr: "7 avril 2007", mbti: "INFP", group: "TikTok", pic: "https://kpopm.com/img/2026/10/Moon2-scaled_hu_eeefa5c8f45fabd1.webp" },
+        { name: "Sora", role: "Main Dancer", roleFr: "Danseur principal", birthday: "July 30, 2007", birthdayFr: "30 juillet 2007", mbti: "INFP", group: "X", pic: "https://kpopm.com/img/2026/10/Sora2-scaled_hu_c309fd7d19f205fc.webp" },
+        { name: "Seoha", role: "N/A; rumored lead vocalist", roleFr: "N/D ; chanteur principal pressenti", birthday: "January 1, 2008", birthdayFr: "1er janvier 2008", mbti: "INFP", group: "TikTok", pic: "https://kpopm.com/img/2026/10/Seoha2-scaled_hu_e7b2a880ac4bb88b.webp" },
+        { name: "Teo", role: "Main Dancer", roleFr: "Danseur principal", birthday: "July 30, 2009", birthdayFr: "30 juillet 2009", mbti: "ENFP", group: "Instagram", pic: "https://kpopm.com/img/2026/10/Teo2-scaled.jpg" },
+        { name: "Gaku", role: "N/A", roleFr: "N/D", birthday: "September 4, 2009", birthdayFr: "4 septembre 2009", mbti: "ISFP", group: "TikTok", pic: "https://kpopm.com/img/2026/10/Gaku2-scaled_hu_b1b405d96f5ff53d.webp" },
+        { name: "June", role: "N/A; rumored main rapper", roleFr: "N/D ; rappeur principal pressenti", birthday: "November 9, 2009", birthdayFr: "9 novembre 2009", mbti: "INFP", group: "Instagram", pic: "https://kpopm.com/img/2026/10/June2-scaled_hu_3cac7cb9d6e392fb.webp" },
+        { name: "Hansung", role: "N/A; rumored main vocalist", roleFr: "N/D ; chanteur principal pressenti", birthday: "February 25, 2010", birthdayFr: "25 février 2010", mbti: "ENFP", group: "X", pic: "https://kpopm.com/img/2026/10/Hansung2-scaled_hu_d8cf10624f16bf41.webp" },
+        { name: "Lucien", role: "N/A; rumored lead rapper", roleFr: "N/D ; rappeur secondaire pressenti", birthday: "December 10, 2010", birthdayFr: "10 décembre 2010", mbti: "INFP", group: "X", pic: "https://kpopm.com/img/2026/10/Lucien2-1-scaled_hu_4d8a5aee4fe53f25.webp" },
+        { name: "See-one", role: "Rapper, Dancer", roleFr: "Rappeur, Danseur", birthday: "February 10, 2011", birthdayFr: "10 février 2011", mbti: "ENFP", group: "X", pic: "https://kpopm.com/img/2026/10/Seeone2-scaled_hu_1b4ffe50df9abee6.webp" },
+        { name: "Alure", role: "N/A; rumored sub-vocalist", roleFr: "N/D ; chanteur secondaire pressenti", birthday: "July 8, 2011", birthdayFr: "8 juillet 2011", mbti: "ENFJ", group: "Instagram", pic: "https://kpopm.com/img/2026/10/Alure2-scaled_hu_b2db8d1859ebd60b.webp" },
+        { name: "Tai", role: "N/A", roleFr: "N/D", birthday: "August 9, 2011", birthdayFr: "9 août 2011", mbti: "INTJ-A", group: "X", pic: "https://kpopm.com/img/2026/10/Tai2-scaled_hu_8d5749850dd3a12f.webp" },
+        { name: "Sono", role: "rapper", roleFr: "Rappeur", birthday: "November 5, 2011", birthdayFr: "5 novembre 2011", mbti: "ENTP", group: "TikTok", pic: "https://kpopm.com/img/2026/10/Sono2-scaled_hu_48db6d523d367fb3.webp" },
+        { name: "Zai", role: "All-rounder", roleFr: "Polyvalent", birthday: "January 6, 2012", birthdayFr: "6 janvier 2012", mbti: "ESFP-T", group: "Instagram", pic: "https://kpopm.com/img/2026/10/Zai2-scaled_hu_66e2e9a7571e376e.webp" },
+        { name: "Ayden", role: "N/A", roleFr: "N/D", birthday: "March 27, 2012", birthdayFr: "27 mars 2012", mbti: "INFP", group: "Instagram", pic: "https://kpopm.com/img/2026/10/Ayden2-scaled.jpg" },
+        { name: "Zet", role: "Maknae", roleFr: "Maknae", birthday: "June 21, 2012", birthdayFr: "21 juin 2012", mbti: "ENFP", group: "TikTok", pic: "https://kpopm.com/img/2026/10/Zet2-scaled_hu_a4da5e71d8b077a2.webp" }
+      ];
+
+      const TEAM_PHOTOS = [
+        "https://hashtaglegend.com/_next/image?url=%2Fapi%2Fmedia%2Ffile%2F12916547.jpeg&w=3840&q=75",
+        "https://s.yimg.com/lo/mysterio/api/494658b3735214d527d2967915cb8c69fe2341852daa49ac516e4d5b46ac0e8a/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https://media.zenfs.com/en/forbes_contributor_845/5bfe48a6b122bbf2eed1b454c892979e.jpg_up.jpg",
+        "https://media.nownews.com/nn_media/thumbnail/2026/10/1792338073801-577769003a7e4cc3a0c666724a2a7894-500x329.webp?unShow=false&waterMark=false",
+        "https://news-images.tvbs.com.tw/api/v1/image/01a13456-9a80-712c-b754-269cc7d816e8.jpg?w=1024&h=671",
+        "https://kpopping.com/_next/image?url=https:%2F%2Fcdn.kpopping.com%2Fgroups%2Fa2o-soul%2F_live%2Fprofile_1793948794181_ab290240-84ec-4aa5-9557-76db8f2857cf.png&w=512&q=85"
+      ];
+
+      const FR_TEXT = {
+        grp_core: "Hub principal",
+        grp_updates: "Actualités et médias",
+        grp_community: "Communauté et événements",
+        tab_home: "Accueil",
+        tab_profile: "Profil fan",
+        tab_who_a2o: "Qui est A2O Soul",
+        tab_who_canada: "Qui est / sont A2O Soul Canada",
+        tab_members: "Membres et formation (15)",
+        tab_bias: "Bias",
+        tab_fandom_name: "Nom du fandom",
+        tab_lore: "Lore",
+        tab_eras: "Ères",
+        tab_birthdays: "Anniversaires",
+        tab_schedule: "Calendrier du groupe",
+        tab_news: "Actualités",
+        tab_videos: "Vidéos",
+        tab_votings: "Votes (A2O Soul)",
+        tab_timezone: "Fuseau horaire et horloge",
+        tab_glossary: "Glossaire / Guide des nouveaux fans",
+        tab_shoutouts: "Dédicaces de la semaine",
+        tab_suggestions: "Suggestions des fans",
+        tab_collab: "Candidatures collab",
+        tab_merch: "Créer du merch (jeu)",
+        tab_special: "Hub événements spéciaux",
+        tab_rules: "Règles du hub / Contact",
+        disclaimer: "Compte de fans • Non affilié à A2O Entertainment.",
+        home_title: "Bienvenue sur A2O Soul Fan Hub",
+        home_sub: "Un hub canadien indépendant dédié à A2O SOUL et à ses 15 membres sur X et Instagram (@A2OSOULCANADA)—conçu pour les fans au Canada (CST, EST, PST) et partout dans le monde.",
+        home_so_title: "Dédicaces de la semaine (À la une)",
+        home_so_p1: "Chaque samedi à 12 h 00 CST, cinq fans sont tirés au sort pour apparaître ici avec leur surnom, identifiant, bias, chiffre préféré, raison et photo de profil.",
+        home_so_p2: "Envie d'apparaître à la une ? Va dans l'onglet Dédicaces de la semaine, réponds aux quatre questions et reviens voir les sélections.",
+        home_exp_title: "Explorer le hub",
+        home_exp_1: "Membres et Bias : Découvre les 15 membres et vote pour ton bias afin de voir les pourcentages en direct.",
+        home_exp_2: "Nom du fandom : Consulte l'état « Bientôt disponible », vote sur l'ambiance souhaitée et partage tes messages.",
+        home_exp_3: "Lore et Ères : Plonge dans l'univers ACE (A2O Cosmic Epic) et Soulite dans Lore, et suis l'ère SUPERSTAR dans Ères.",
+        home_exp_4: "Calendrier, Actualités et Votes : Suis les dates de janvier à mars 2027, l'actualité officielle et les votes pour A2O SOUL.",
+        home_exp_5: "Jeu Merch et Événements spéciaux : Crée du merch non officiel avec le filigrane @A2OSoulCanada, participe au mur bimensuel et envoie des lettres les 20 juin et 20 décembre.",
+        prof_title: "Profil fan",
+        prof_sub: "Personnalise ton espace ! Tes informations restent enregistrées localement dans ton navigateur pour garder tes données privées.",
+        prof_card_title: "Configurer ton profil fan",
+        prof_card_p: "Remplis tes informations ci-dessous pour mettre à jour ton statut et tes rappels lors de tes visites.",
+        lbl_nickname: "Surnom",
+        lbl_username: "Identifiant",
+        lbl_social: "Lien profil X ou Instagram",
+        lbl_bias: "Bias",
+        lbl_tz: "Fuseau horaire",
+        lbl_pic: "Lien photo de profil ou nom de modèle",
+        btn_save_prof: "Enregistrer mon profil",
+        whoa2o_title: "Qui est A2O Soul",
+        whoa2o_sub: "Bienvenue dans le guide d'A2O SOUL—découvre les 15 membres, explore les onglets séparés Lore et Ères et suis chaque étape.",
+        whoa2o_card_title: "Découvre la formation de 15 membres",
+        whoa2o_p1: "A2O SOUL réunit 15 membres—Moon, Sora, Seoha, Teo, Gaku, June, Hansung, Lucien, See-one, Alure, Tai, Sono, Zai, Ayden et Zet—chacun apportant ses rôles, son énergie et sa personnalité MBTI.",
+        whoa2o_p2: "Voici comment explorer l'univers d'A2O SOUL sur ce hub :",
+        whoa2o_li1: "Membres et formation (15) : Consulte le rôle, l'anniversaire, le MBTI et la fiche de chaque membre.",
+        whoa2o_li2: "Lore vs Ères : Explore l'histoire ACE (A2O Cosmic Epic) et Soulite dans Lore, ou les sorties et concepts dans Ères.",
+        whoa2o_li3: "Actualités officielles et Votes : Retrouve l'actualité officielle, les vidéos, le calendrier et les votes dédiés à A2O SOUL.",
+        whocan_title: "Qui est / sont A2O Soul Canada",
+        whocan_sub: "@A2OSOULCANADA est un hub canadien indépendant dédié à A2O SOUL et à ses 15 membres sur X et Instagram.",
+        whocan_card_title: "Conçu pour la clarté, la créativité et un fandom responsable",
+        whocan_p1: "Créé pour aider les fans au Canada à suivre l'actualité sans calculs constants de fuseaux horaires ni infos éparpillées, le compte associe horaires clairs et rappels de vote à de courtes séquences créatives et fiches membres. Il repose sur une identité visuelle Bleu marine profond (#0D1B2A), Rouge cramoisi (#C8102E), Blanc pur (#FFFFFF) et Gris clair doux (#CBD5E1).",
+        whocan_p2: "Plutôt que d'accumuler des republications brutes ou des fils saturés, @A2OSOULCANADA privilégie un rythme réfléchi, des légendes soignées limitées à cinq hashtags et un filigrane sur les montages courts. Tout renvoie vers les sorties et diffusions officielles dans une ambiance accueillante.",
+        mem_title: "Membres et formation (15)",
+        mem_sub: "Parcours les 15 membres d'A2O SOUL pour voir leurs rôles, anniversaires et types MBTI.",
+        bias_title: "Bias",
+        bias_sub: "Clique sur ton bias parmi les 15 membres d'A2O SOUL pour voter et voir le graphique en pourcentage se mettre à jour.",
+        bias_card_title: "Choisis ton bias (15 membres)",
+        bias_card_p: "Classés par plateforme mise en avant—clique sur le nom d'un membre pour voter.",
+        bias_tiktok: "Formation TikTok",
+        bias_ig: "Formation Instagram",
+        bias_x: "Formation X",
+        bias_graph_title: "Répartition des bias en direct (%)",
+        fn_title: "Nom du fandom",
+        fn_sub: "Suis les infos sur le nom du fandom, vote sur l'ambiance souhaitée et explore le reste du hub en attendant l'annonce officielle.",
+        fn_badge: "Nom du fandom : Bientôt disponible",
+        fn_banner_h: "Nom du fandom : Bientôt disponible",
+        fn_banner_p: "Cet onglet indique « Bientôt disponible » et sera mis à jour dès l'annonce officielle du nom du fandom. En attendant, vote dans le sondage d'ambiance, lis les indices sans spoiler et partage ton enthousiasme !",
+        fn_poll_h: "Sondage d'ambiance du nom du fandom",
+        fn_poll_p: "Quelle ambiance aimerais-tu voir ressortir dans le futur nom officiel du fandom ?",
+        vibe_1: "Audacieux / Énergique",
+        vibe_2: "Chaleureux / Communautaire",
+        vibe_3: "Élégant / Moderne",
+        vibe_4: "Classique / Intemporel",
+        fn_clues_h: "Indices sans spoiler et question de la communauté",
+        fn_clue_1: "Indice n° 1 : Aucun spoiler ici—juste une belle énergie, 15 membres et un univers reliant Soulite à la Terre.",
+        fn_clue_2: "Indice n° 2 : Quel que soit le nom choisi, il réunira les fans des fuseaux CST, EST, PST et du monde entier.",
+        fn_q: "Question de la communauté : Quel mot ou ressenti résume le mieux ton moment préféré depuis les débuts d'A2O SOUL ?",
+        fn_note_h: "Pourquoi un nom de fandom compte et message avant lancement",
+        fn_note_p: "Un nom de fandom donne aux fans une identité commune pour soutenir le groupe ensemble lors des diffusions, votes et événements.",
+        fn_lbl: "Suggestion / Dédicace avant lancement",
+        fn_btn: "Envoyer le message",
+        ql_mem_h: "Accès rapide : MEMBRES",
+        ql_mem_p: "Découvre les 15 membres, leurs rôles, anniversaires et MBTI.",
+        ql_mem_btn: "Aller à MEMBRES",
+        ql_sch_h: "Accès rapide : CALENDRIER",
+        ql_sch_p: "Consulte les prochaines dates, billetteries et horaires CST / EST / PST.",
+        ql_sch_btn: "Aller à CALENDRIER",
+        ql_vot_h: "Accès rapide : VOTES",
+        ql_vot_p: "Vois les votes actifs et plateformes officielles pour A2O SOUL.",
+        ql_vot_btn: "Aller à VOTES",
+        lore_title: "Lore",
+        lore_sub: "L'histoire d'A2O SOUL au cœur de l'univers ACE (A2O Cosmic Epic) et de la planète Soulite.",
+        lore_h: "Soulite, ACE (A2O Cosmic Epic) et éveil émotionnel",
+        lore_p1: "Le lore d'A2O SOUL s'ancre dans l'histoire partagée d'A2O Entertainment, connue sous le nom d'ACE (A2O Cosmic Epic), centrée sur un monde fictif appelé Soulite. Le récit débute sur Soulite, une planète abondante où les habitants ne manquent de rien et peuvent obtenir tout ce qu'ils désirent. Malgré ce confort matériel total, sept garçons ressentent un vide intérieur inexplicable et décident de quitter Soulite à la recherche de ce qui manque. Leur voyage les mène sur Terre, où ils croisent huit autres garçons pour former le groupe de quinze membres. Ensemble, ces quinze garçons partent découvrir leur propre « âme »—définie dans le lore comme des émotions et énergies humaines essentielles telles que le bonheur, l'amour et la passion—et traversent une transformation personnelle.",
+        lore_p2: "Dans cet univers, l'effacement progressif des émotions au sein d'un monde apparemment sans friction et abondant constitue la tension dramatique centrale d'A2O SOUL. Plutôt que de centrer l'aventure sur une conquête extérieure, l'histoire met en avant l'éveil intérieur, l'élan et la redécouverte émotionnelle par la musique et la performance. Le nom même du groupe reflète cette prémisse, représentant des garçons qui cherchent activement leur propre âme à travers des territoires inconnus et leur croissance émotionnelle. Leur premier single, « Superstar », et ses visuels associent cette quête de sens à des décors nocturnes, aux rêves et à l'élan vers quelque chose de lumineux mais lointain. Grâce à cet alliage de science-fiction et d'élan émotionnel, le lore fait de chaque sortie une nouvelle étape de leur transformation.",
+        lore_p3: "L'histoire d'A2O SOUL s'entrelace également avec le groupe sœur A2O LITE, qui a débuté en même temps qu'eux en octobre 2026 sous la même bannière narrative ACE. Les lectures de fans autour de « Superstar » et du titre de début d'A2O LITE, « NEON », relient la quête des garçons et l'imagerie nocturne à des motifs de lumière, de voyage spatial et de signaux ou invitations lointains. Parce qu'ACE est conçu comme un univers vaste, le label peut aussi faire évoluer les formations ou créer de nouvelles sous-unités au fil du récit. Cette structure interconnectée invite à lire paroles, clips et visuels scéniques comme des indices reliant Soulite, la Terre et d'autres horizons cosmiques.",
+        lore_p4: "Sur le plan musical et technologique, le lore est soutenu par le son « new synthwave » signature d'A2O SOUL et le cadre conceptuel porté par le producteur Lee Soo-man. La new synthwave réinterprète les textures de synthétiseurs des années 1980 avec une sensibilité idol moderne, mêlant riffs subtilement mélancoliques et lignes de basse pour évoquer la nostalgie, la jeunesse et les tiraillements de la croissance. Cette nostalgie fait écho au contraste entre abondance matérielle et profondeur émotionnelle de Soulite. En parallèle de la musique, A2O Entertainment intègre des médias immersifs—comme la RV par Gaussian splatting 4D et des outils assistés par IA—pour enrichir l'expérience de cet univers. Au final, le lore d'A2O SOUL transforme un récit d'origine cosmique en une histoire de reconnexion aux émotions humaines par le son et la mise en scène.",
+        eras_title: "Ères",
+        eras_sub: "La chronologie des débuts d'A2O SOUL, de la préparation et « WELCOME TO SOULITE » jusqu'à l'ère SUPERSTAR et « Dancing in the Dark ».",
+        eras_h: "Lancement d'octobre 2026 et ère de débuts « SUPERSTAR »",
+        eras_p1: "A2O SOUL ayant débuté en octobre 2026 sous A2O Entertainment, sa discographie et l'historique de ses ères en sont encore à leurs premiers chapitres plutôt qu'à une longue suite de comebacks passés. Le parcours du groupe a commencé par la préparation pré-début et la montée en puissance autour des showcases—incluant des membres formés sous A2O Rookies entre 2024 et 2026 et le showcase mondial commun « WELCOME TO SOULITE » dévoilé le 12 octobre 2026. Cette phase initiale a posé le cadre narratif ACE aux côtés du groupe sœur A2O LITE et présenté les 15 membres. Dans l'ensemble, les fans et suiveurs envisagent surtout leur historique à travers le lancement de « SUPERSTAR » plutôt qu'une longue série d'ères distinctes.",
+        eras_p2: "Leur premier chapitre promotionnel s'articule autour de l'ère « SUPERSTAR », ouverte avec le single de pré-lancement « SUPERSTAR » le 13 octobre 2026. Durant cette première impulsion, A2O SOUL a promu « SUPERSTAR » pendant environ deux semaines dans les émissions musicales et à travers des vidéos de performance et de concept mettant en valeur leur son « new synthwave ». Ce style associe textures de synthétiseurs rétro et basses à des harmonies vocales fluides et une chorégraphie d'ensemble adaptée à 15 membres. Les visuels de cette étape présentaient les membres en rêveurs en quête d'étincelle émotionnelle et de lien.",
+        eras_p3: "L'ère s'est élargie le 9 novembre 2026 avec la sortie de leur premier mini-album de cinq titres, SUPERSTAR, associant « SUPERSTAR » et « Dancing in the Dark » comme doubles titres phares. Le passage à « Dancing in the Dark » a accentué l'atmosphère nocturne et la profondeur émotionnelle, aboutissant à la première victoire d'A2O SOUL dans une émission musicale sur The Show (SBS Life) le 17 novembre 2026, ainsi qu'à des participations aux festivals de fin d'année en décembre 2026. Plutôt que de constituer un cycle de comeback séparé, « Dancing in the Dark » a agi comme la seconde phase de titre phare de la même ère SUPERSTAR. Fin décembre 2026, A2O SOUL n'est pas encore entré dans une seconde ère de comeback complète au-delà de ce cycle de débuts.",
+        bday_title: "Anniversaires",
+        bday_sub: "Célèbre les anniversaires des 15 membres d'A2O SOUL avec les repères horaires CST, EST et PST.",
+        sched_title: "Calendrier du groupe",
+        sched_sub: "Prochaines dates d'A2O SOUL, fenêtres de billetterie et célébrations des fans en CST, EST et PST.",
+        sched_h: "Calendrier officiel et dates clés",
+        th_date: "Date",
+        th_event: "Événement",
+        th_time: "Heure (CST / EST / PST)",
+        th_type: "Type",
+        s_d1: "Janvier 2027 (Tout le mois)",
+        s_e1: "Aucun événement / lieu de groupe A2O SOUL confirmé",
+        s_t1: "Note calendrier",
+        s_d2: "3 janvier 2027",
+        s_e2: "Clôture de la loterie de billets (1re ronde) pour 2027 Show! Music Core in JAPAN (spectacle les 13–14 mars 2027 au Belluna Dome, Saitama)",
+        s_tm2: "Clôture à 23 h 59 (Fenêtre officielle de billetterie)",
+        s_t2: "Note billetterie",
+        s_d3: "6 janvier 2027",
+        s_e3: "Anniversaire de Zai (Célébration des fans, pas un événement de groupe)",
+        s_tm3: "Toute la journée",
+        s_t3: "Note anniversaire",
+        s_d4: "13–14 mars 2027",
+        s_e4: "2027 Show! Music Core in JAPAN au Belluna Dome, Saitama",
+        s_tm4: "Voir l'annonce officielle de diffusion et du lieu (CST / EST / PST)",
+        s_t4: "Programmation / Concert",
+        news_title: "Actualités (Sources officielles et médias fiables)",
+        news_sub: "Articles de presse fiables et actualité officielle d'A2O SOUL—aucune rumeur de compte fan.",
+        news_1_h: "1. 2027 Show! Music Core in Japan (mars 2027)",
+        news_1_outlet: "Média : MK (Maeil Business Newspaper)",
+        news_1_teaser: "Aperçu : Show! Music Core revient au Belluna Dome au Japon les 13 et 14 mars 2027, pour la première fois en deux ans, avec une durée prolongée et des prestations spéciales exclusives à la salle prévues parallèlement aux annonces de programmation. (Un article distinct de Chosun Biz / Chosun Ilbo English mentionne qu'A2O SOUL fait partie de la programmation annoncée.)",
+        news_2_h: "2. Vote final des D Awards 2027 (Cérémonie en janvier 2027)",
+        news_2_outlet: "Média : MK (Maeil Business Newspaper)",
+        news_2_teaser: "Aperçu : Des articles indiquent qu'A2O SOUL figure parmi les finalistes masculins de la ronde finale du vote Popularity Award pour les D Awards 2027, avant la troisième édition prévue le 16 janvier 2027 au gymnase Namdong d'Incheon.",
+        vid_title: "Vidéos",
+        vid_sub: "Découvre les vidéos officielles et formats courts d'A2O SOUL avec aperçus, moments mis en avant et liens directs.",
+        vid_1_h: "Carte vidéo / format court officiel à la une",
+        vid_1_p1: "Moment mis en avant : Aperçu chorégraphique, scénique ou visuel.",
+        vid_1_p2: "Aperçu fan : Découvre le moment mis en avant ici, puis clique pour regarder la vidéo officielle.",
+        vid_link: "Ouvrir la vidéo officielle ↗",
+        vid_2_h: "Formats courts et aperçus de moments",
+        vid_2_p: "Parcours les vidéos courtes et moments clés avec titres, notes d'aperçu et liens vers les chaînes officielles d'A2O SOUL.",
+        vote_title: "Votes (A2O Soul uniquement)",
+        vote_sub: "Votes confirmés se poursuivant en janvier 2027 pour A2O SOUL—pour qui voter, catégories et plateformes/liens officiels.",
+        vote_1_h: "1. 34es Hanteo Music Awards 2026 (Votes jusqu'en janvier 2027)",
+        vote_1_who: "Pour qui tu votes : L'ensemble du groupe (A2O SOUL).",
+        vote_1_cat: "Catégories : Inscrit dans des catégories des Hanteo Music Awards telles que GLOBAL POPULAR ARTIST (pour les votants hors Corée) / BEST POPULAR ARTIST, Main Award (HANTEO TOP 10) et ROOKIE OF THE YEAR HANTEO (2e ronde du 31 décembre 2026 au 14 janvier 2027 KST, avant la cérémonie du 29 janvier 2027).",
+        vote_1_plat: "Plateformes et liens : Les votes se font via Whosfan, Mnet Plus et coogoong (avec classements combinés en direct sur le site officiel des Hanteo Awards) :",
+        vote_1_pic: "Visuel officiel : Les visuels promotionnels des prix sont partagés par les chaînes officielles de Hanteo Global / Hanteo Music Awards, et les photos officielles du groupe et des membres sont publiées sur les chaînes officielles d'A2O SOUL (a2osoul.world / @a2o.soul / @A2O_SOUL).",
+        vote_2_h: "2. D Awards 2027 (Cérémonie en janvier 2027)",
+        vote_2_who: "Pour qui tu votes : L'ensemble du groupe (A2O SOUL) comme finaliste masculin dans les rondes du Popularity Award.",
+        vote_2_cat: "Catégorie : Vote Popularity Award (avec les rondes finales dans les catégories Popularity Award en décembre 2026 avant la cérémonie des D Awards 2027 le 16 janvier 2027).",
+        vote_2_plat: "Plateformes et liens : Les organisateurs ont annoncé le vote Popularity Award via idolpick et kiwing. Couverture des finalistes par Maeil Business Newspaper (MK) :",
+        vote_2_pic: "Visuel officiel : Consulte les comptes officiels d'A2O SOUL (a2osoul.world, @a2o.soul, @A2O_SOUL) pour les photos officielles du groupe.",
+        vote_lbl: "Libellé rapide d'événement en attente",
+        tz_title: "Fuseau horaire et horloge des événements",
+        tz_sub: "Horloges en direct pour les fuseaux canadiens (CST, EST, PST) afin de suivre les dédicaces, fenêtres collab et dates clés.",
+        gl_title: "Glossaire / Guide des nouveaux fans",
+        gl_sub: "Nouveau fan d'A2O SOUL ou première visite sur le hub ? Voici un guide rapide des termes et rubriques.",
+        gl_h: "Guide pour débuter",
+        gl_1: "Bias : Ton membre préféré parmi les 15 membres d'A2O SOUL.",
+        gl_2: "MBTI : Le type de personnalité de chaque membre (comme INFP, ENFP, INTJ-A, ENTP, ISFP, ENFJ ou ESFP-T) affiché sur sa fiche.",
+        gl_3: "Lore vs Ères : Lore couvre l'histoire ACE et Soulite ; Ères couvre les chapitres de sorties comme l'ère de débuts SUPERSTAR.",
+        gl_4: "Hub événements spéciaux : Rassemble le mur bimensuel d'art/montages et les lettres des 20 juin et 20 décembre—toujours gratuit, sans argent ni concours.",
+        so_title: "Dédicaces de la semaine",
+        so_sub: "Ouverture chaque samedi à 12 h 00 CST ! Cinq fans sont tirés au sort chaque semaine pour figurer sur l'onglet Accueil.",
+        so_h: "Participer aux dédicaces de la semaine",
+        so_q1: "1. Surnom / Nom",
+        so_q2: "2. Bias",
+        so_q3: "3. Chiffre préféré",
+        so_q4: "4. Pourquoi tu souhaites la dédicace",
+        so_btn1: "Envoyer ma participation",
+        so_btn2: "Tirer 5 sélections au sort pour l'Accueil",
+        sug_title: "Suggestions des fans",
+        sug_sub: "Tu as une idée pour le hub ou une future mise à jour majeure ? Partage des suggestions respectueuses et constructives.",
+        sug_h: "Partager une suggestion",
+        sug_p: "Merci de garder tes messages bienveillants et constructifs afin qu'ils passent le filtre de modération.",
+        sug_lbl: "Ta suggestion ou idée de mise à jour majeure",
+        sug_btn: "Envoyer la suggestion",
+        col_title: "Candidatures collab",
+        col_sub: "Ouverture toutes les deux semaines le mardi à 12 h 00 CST ! Un gagnant toutes les deux semaines reçoit un onglet invité d'une semaine (les modifications sont soumises pour révision ; l'onglet ferme automatiquement après une semaine).",
+        merch_title: "Créer du merch (merch fan non officiel)",
+        merch_sub: "Crée ton propre merch fan non officiel A2O SOUL ! Choisis un article, des couleurs, déplace/redimensionne/fais pivoter ton texte et télécharge l'image avec le filigrane @A2OSoulCanada en bas.",
+        merch_lbl_item: "Article merch",
+        item_hoodie: "Sweat à capuche",
+        item_tshirt: "T-shirt",
+        item_tote: "Sac fourre-tout",
+        item_cap: "Casquette",
+        item_pc: "Porte-photocard",
+        item_cup: "Gobelet lightstick",
+        merch_lbl_swatches: "Nuancier de couleurs",
+        merch_lbl_custom: "Couleur personnalisée",
+        merch_lbl_text: "Texte personnalisé (Glisser sur le canevas)",
+        merch_lbl_scale: "Taille du texte",
+        merch_lbl_rot: "Rotation du texte",
+        merch_btn_dl: "Télécharger le design merch (PNG)",
+        merch_canvas_note: "Glisse le texte sur le canevas pour le déplacer • Filigrane en bas : @A2OSoulCanada",
+        se_title: "Hub événements spéciaux",
+        se_sub: "Célébrations spéciales pour les fans (toujours gratuites—sans argent ni concours) : le mur d'art et montages tous les 2 mois, et les lettres des 20 juin et 20 décembre.",
+        se_sub1: "Tous les 2 mois : Mur d'art et montages des fans",
+        se_sub2: "20 juin et 20 décembre : Lettres des fans",
+        sc_h: "Mur d'art et montages des fans (Tous les 2 mois)",
+        sc_p: "Partage tes créations et montages non officiels d'A2O SOUL tous les deux mois ! Les participations sont vérifiées avant publication, sans argent ni concours.",
+        sc_lbl_t: "Titre / Concept",
+        sc_lbl_c: "Ton surnom ou @identifiant",
+        sc_lbl_n: "Description / Notes de montage",
+        sc_btn: "Ajouter au mur d'exposition",
+        lt_h: "Lettres des fans à A2O Soul (20 juin et 20 décembre)",
+        lt_p: "Chaque 20 juin et 20 décembre, choisis un membre ou tout le groupe, joins la photo d'une lettre manuscrite ou dessinée, ou personnalise ta carte ici avant publication sur X et Instagram.",
+        lt_lbl_rec: "Choisir un membre ou le groupe",
+        lt_lbl_thm: "Style de carte",
+        thm_1: "Bleu marine profond et bordure cramoisie",
+        thm_2: "Carte minuit douce",
+        thm_3: "Carte mise en lumière cramoisie",
+        lt_lbl_pic: "Joindre une photo d'une lettre manuscrite / dessinée (Optionnel)",
+        lt_lbl_body: "Ta lettre aux fans / au groupe",
+        lt_btn: "Soumettre la lettre pour révision",
+        lt_prev_meta: "Aperçu de la lettre en direct • Dates spéciales : 20 juin et 20 décembre",
+        rules_title: "Règles du hub / Contact",
+        rules_sub: "@A2OSOULCANADA • Contact : kimmykimkimarin14@gmail.com.",
+        rules_h: "Règles de la communauté",
+        rules_1: "Sois bienveillant, respectueux et solidaire dans chaque onglet et activité.",
+        rules_2: "Les activités du Hub événements spéciaux sont entièrement gratuites—sans argent ni concours.",
+        rules_3: "Seules les actualités officielles d'A2O SOUL et médias fiables figurent dans Actualités—jamais de rumeurs de comptes fans.",
+        rules_4: "Ton profil fan reste enregistré localement dans ton navigateur."
+      };
+
+      const EN_TEXT = {};
+      let currentLang = "en";
+      const STORAGE_KEY = "a2o_soul_fan_hub_v8";
+
+      const state = {
+        profile: { nickname: "", username: "", social: "", bias: "Moon", tz: "America/Regina", pic: "" },
+        shoutouts: [],
+        selectedShoutouts: [],
+        showcase: [
+          { title: "Midnight Signal Edit", creator: "@A2OSOULCANADA", note: "Deep navy and crimson concept edit." }
+        ],
+        biasVotes: {
+          Moon: 0, Sora: 0, Seoha: 0, Teo: 0, Gaku: 0,
+          June: 0, Hansung: 0, Lucien: 0, "See-one": 0, Alure: 0,
+          Tai: 0, Sono: 0, Zai: 0, Ayden: 0, Zet: 0
+        },
+        selectedBias: "",
+        vibeVotes: {
+          "Bold / Energetic": 0,
+          "Warm / Community-Focused": 0,
+          "Sleek / Modern": 0,
+          "Classic / Timeless": 0
+        },
+        selectedVibe: ""
+      };
+
+      let merchTextPos = { x: 210, y: 245 };
+      let draggingMerchText = false;
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, m => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str);
+      }
+
+      function boostImageUrl(url) {
+        try {
+          const u = new URL(url);
+          if (u.pathname.includes("/_next/image") && u.searchParams.has("q")) {
+            u.searchParams.set("q", "95");
+            return u.toString();
+          }
+        } catch (e) {}
+        return url;
+      }
+
+      function captureEnglishDefaults() {
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.getAttribute("data-i18n");
+          EN_TEXT[key] = el.innerHTML;
+        });
+      }
+
+      function toggleLanguage() {
+        currentLang = currentLang === "en" ? "fr" : "en";
+        applyLanguage();
+      }
+
+      function applyLanguage() {
+        const isFr = currentLang === "fr";
+        document.documentElement.lang = isFr ? "fr" : "en";
+        const btn = document.getElementById("langToggleBtn");
+        const btnText = document.getElementById("langBtnText");
+        if (btn) btn.classList.toggle("fr-active", isFr);
+        if (btnText) btnText.textContent = isFr ? "EN" : "FR";
+
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.getAttribute("data-i18n");
+          if (isFr && FR_TEXT[key]) {
+            el.innerHTML = FR_TEXT[key];
+          } else if (EN_TEXT[key]) {
+            el.innerHTML = EN_TEXT[key];
+          }
+        });
+
+        document.getElementById("teaserPrefix").textContent = isFr ? "Aperçu affiche :" : "Poster Teaser:";
+        document.getElementById("teaserLinkText").textContent = isFr ? "Voir l'aperçu officiel sur X / Instagram" : "Check official teaser on X / Instagram";
+        document.getElementById("previewAlertBtn").textContent = isFr ? "Aperçu alerte MAJ" : "Preview Update Alert";
+        document.getElementById("bellHeaderText").textContent = isFr ? "Alertes et rappels fans" : "Fan Alerts & Reminders";
+        document.getElementById("bellTeaserItem").textContent = isFr
+          ? "Aperçu affiche : Consulte les publications officielles de @A2OSOULCANADA sur X et Instagram."
+          : "Poster Teaser: Check official X & Instagram updates from @A2OSOULCANADA.";
+        document.getElementById("bellScheduleItem").textContent = isFr
+          ? "Dédicaces : samedis à 12 h 00 CST ; Candidatures collab : un mardi sur deux à 12 h 00 CST."
+          : "Weekly Shout-Outs open Saturdays at 12:00 PM CST; Collab Apps open every 2nd Tuesday at 12:00 PM CST.";
+
+        const sb = document.getElementById("sidebar");
+        document.getElementById("sidebarToggleLabel").textContent = sb.classList.contains("collapsed")
+          ? (isFr ? "Ouvrir le menu" : "Open Sidebar")
+          : (isFr ? "Fermer le menu" : "Close Sidebar");
+
+        populateMemberDropdowns();
+        hydrateProfileForm();
+        buildMembersGrid();
+        buildBirthdaysGrid();
+        buildBiasButtons();
+        renderBiasGraph();
+        renderVibeResults();
+        renderStandbyVotes();
+        renderHomeShoutouts();
+        renderShowcase();
+        refreshSignupStatus();
+        updateLetterPreview();
+        updateClocks();
+      }
+
+      function populateMemberDropdowns() {
+        const biasSelects = [document.getElementById("profBias"), document.getElementById("soBias")];
+        biasSelects.forEach(sel => {
+          if (!sel) return;
+          sel.innerHTML = MEMBERS.map(m => `<option value="${escapeAttr(m.name)}">${escapeHtml(m.name)}</option>`).join("");
+        });
+
+        const letterSel = document.getElementById("letterRecipient");
+        if (letterSel) {
+          const prevVal = letterSel.value;
+          const allLabel = currentLang === "fr" ? "Tout A2O Soul" : "All of A2O Soul";
+          letterSel.innerHTML =
+            `<option value="${escapeAttr(allLabel)}">${escapeHtml(allLabel)}</option>` +
+            MEMBERS.map(m => `<option value="${escapeAttr(m.name)}">${escapeHtml(m.name)}</option>`).join("");
+          if (prevVal && Array.from(letterSel.options).some(o => o.value === prevVal)) {
+            letterSel.value = prevVal;
+          }
+        }
+      }
+
+      function applyTeamPhotos() {
+        document.querySelectorAll("img[data-team-idx]").forEach(img => {
+          const idx = Number(img.getAttribute("data-team-idx")) % TEAM_PHOTOS.length;
+          const primaryUrl = boostImageUrl(TEAM_PHOTOS[idx]);
+          const fallbackUrl = boostImageUrl(TEAM_PHOTOS[(idx + 1) % TEAM_PHOTOS.length]);
+          img.style.display = "";
+          img.src = primaryUrl;
+          img.onerror = () => {
+            if (img.src !== fallbackUrl) {
+              img.src = fallbackUrl;
+            } else {
+              img.style.display = "none";
+            }
+          };
+        });
+      }
+
+      function buildMembersGrid() {
+        const grid = document.getElementById("membersGrid");
+        const isFr = currentLang === "fr";
+        grid.innerHTML = MEMBERS.map((m, i) => {
+          const hiPic = boostImageUrl(m.pic);
+          const fallback = boostImageUrl(TEAM_PHOTOS[i % TEAM_PHOTOS.length]);
+          const roleText = isFr ? m.roleFr : m.role;
+          const bdayText = isFr ? m.birthdayFr : m.birthday;
+          return `
+            <div class="card">
+              <img class="member-photo" src="${escapeAttr(hiPic)}" alt="${escapeAttr(m.name)} profile photo" onerror="if(this.src!=='${escapeAttr(fallback)}'){this.src='${escapeAttr(fallback)}';}" />
+              <div class="meta-tag">#${i + 1} • ${escapeHtml(m.group)} • MBTI: ${escapeHtml(m.mbti)}</div>
+              <h3>${escapeHtml(m.name)}</h3>
+              <p><strong>${isFr ? "Rôle :" : "Role:"}</strong> ${escapeHtml(roleText)}</p>
+              <p><strong>${isFr ? "Anniversaire :" : "Birthday:"}</strong> ${escapeHtml(bdayText)}</p>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function buildBirthdaysGrid() {
+        const grid = document.getElementById("birthdaysGrid");
+        const isFr = currentLang === "fr";
+        grid.innerHTML = MEMBERS.map((m, i) => {
+          const hiPic = boostImageUrl(m.pic);
+          const fallback = boostImageUrl(TEAM_PHOTOS[i % TEAM_PHOTOS.length]);
+          const bdayText = isFr ? m.birthdayFr : m.birthday;
+          return `
+            <div class="card">
+              <img class="member-photo" style="height:175px;" src="${escapeAttr(hiPic)}" alt="${escapeAttr(m.name)} birthday photo" onerror="if(this.src!=='${escapeAttr(fallback)}'){this.src='${escapeAttr(fallback)}';}" />
+              <h3>${escapeHtml(m.name)} — ${escapeHtml(bdayText)}</h3>
+              <p><strong>CST / EST / PST:</strong> ${isFr ? "Célébré en CST, EST et PST le" : "Celebrated across CST, EST, and PST on"} ${escapeHtml(bdayText)} (MBTI: ${escapeHtml(m.mbti)})</p>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function buildBiasButtons() {
+        const groups = {
+          TikTok: document.getElementById("biasButtonsTikTok"),
+          Instagram: document.getElementById("biasButtonsInstagram"),
+          X: document.getElementById("biasButtonsX")
+        };
+        ["TikTok", "Instagram", "X"].forEach(plat => {
+          const list = MEMBERS.filter(m => m.group === plat);
+          groups[plat].innerHTML = list.map(m => {
+            const selClass = state.selectedBias === m.name ? "choice-btn selected" : "choice-btn";
+            return `<button type="button" class="${selClass}" data-bias-name="${escapeAttr(m.name)}">${escapeHtml(m.name)}</button>`;
+          }).join("");
+        });
+      }
+
+      function voteBias(memberName) {
+        if (!Object.prototype.hasOwnProperty.call(state.biasVotes, memberName)) return;
+        state.biasVotes[memberName] = (state.biasVotes[memberName] || 0) + 1;
+        state.selectedBias = memberName;
+        persistState();
+        buildBiasButtons();
+        renderBiasGraph();
+        document.getElementById("biasVoteStatus").textContent = currentLang === "fr"
+          ? `Vote bias enregistré pour ${memberName} !`
+          : `Bias vote recorded for ${memberName}!`;
+      }
+
+      function renderBiasGraph() {
+        const total = MEMBERS.reduce((sum, m) => sum + (state.biasVotes[m.name] || 0), 0);
+        const summary = document.getElementById("biasTotalSummary");
+        const graph = document.getElementById("biasBarGraph");
+        const isFr = currentLang === "fr";
+        if (summary) {
+          if (total > 0) {
+            summary.textContent = isFr
+              ? `Total des votes : ${total}${state.selectedBias ? ` • Dernier choix : ${state.selectedBias}` : ""}`
+              : `Total votes recorded: ${total}${state.selectedBias ? ` • Latest pick: ${state.selectedBias}` : ""}`;
+          } else {
+            summary.textContent = isFr
+              ? "Total des votes : 0 — clique sur un membre ci-dessus pour voter !"
+              : "Total votes recorded: 0 — click any member above to cast the first vote!";
+          }
+        }
+        if (!graph) return;
+
+        graph.innerHTML = MEMBERS.map(m => {
+          const count = state.biasVotes[m.name] || 0;
+          const pct = total > 0 ? ((count / total) * 100).toFixed(1) : "0.0";
+          return `
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span><strong>${escapeHtml(m.name)}</strong> (${escapeHtml(m.group)})</span>
+                <span>${pct}% (${count})</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: ${total > 0 ? ((count / total) * 100).toFixed(2) : 0}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function voteVibe(vibeLabel) {
+        if (!Object.prototype.hasOwnProperty.call(state.vibeVotes, vibeLabel)) return;
+        state.vibeVotes[vibeLabel] = (state.vibeVotes[vibeLabel] || 0) + 1;
+        state.selectedVibe = vibeLabel;
+        persistState();
+        renderVibeResults();
+      }
+
+      function renderVibeResults() {
+        const box = document.getElementById("vibePollResults");
+        if (!box) return;
+        const total = Object.values(state.vibeVotes).reduce((a, b) => a + b, 0);
+        document.querySelectorAll("#vibePollOptions .choice-btn").forEach(btn => {
+          btn.classList.toggle("selected", btn.getAttribute("data-vibe") === state.selectedVibe);
+        });
+        box.innerHTML = Object.keys(state.vibeVotes).map(key => {
+          const count = state.vibeVotes[key] || 0;
+          const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+          const label = currentLang === "fr" && key === "Bold / Energetic" ? FR_TEXT.vibe_1
+            : currentLang === "fr" && key === "Warm / Community-Focused" ? FR_TEXT.vibe_2
+            : currentLang === "fr" && key === "Sleek / Modern" ? FR_TEXT.vibe_3
+            : currentLang === "fr" && key === "Classic / Timeless" ? FR_TEXT.vibe_4
+            : key;
+          return `<p style="font-size:0.84rem; margin-bottom:4px;"><strong>${escapeHtml(label)}:</strong> ${pct}% (${count})</p>`;
+        }).join("");
+      }
+
+      function submitFandomNote() {
+        const note = document.getElementById("fandomPreLaunchNote").value.trim();
+        const msg = document.getElementById("fandomNoteMsg");
+        const isFr = currentLang === "fr";
+        if (!note) {
+          msg.textContent = isFr ? "Écris une suggestion ou dédicace avant d'envoyer." : "Type a pre-launch suggestion or shout-out note before sending.";
+          return;
+        }
+        msg.textContent = isFr ? "Merci ! Ton message avant lancement a bien été enregistré." : "Thanks! Your pre-launch fandom note has been recorded for review.";
+        document.getElementById("fandomPreLaunchNote").value = "";
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            Object.assign(state, parsed);
+            state.biasVotes = Object.assign({
+              Moon: 0, Sora: 0, Seoha: 0, Teo: 0, Gaku: 0,
+              June: 0, Hansung: 0, Lucien: 0, "See-one": 0, Alure: 0,
+              Tai: 0, Sono: 0, Zai: 0, Ayden: 0, Zet: 0
+            }, parsed.biasVotes || {});
+            state.vibeVotes = Object.assign({
+              "Bold / Energetic": 0,
+              "Warm / Community-Focused": 0,
+              "Sleek / Modern": 0,
+              "Classic / Timeless": 0
+            }, parsed.vibeVotes || {});
+          }
+        } catch (e) {}
+        hydrateProfileForm();
+        refreshSignupStatus();
+        renderHomeShoutouts();
+        renderShowcase();
+        buildBiasButtons();
+        renderBiasGraph();
+        renderVibeResults();
+      }
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function toggleSidebar() {
+        const sb = document.getElementById("sidebar");
+        const lbl = document.getElementById("sidebarToggleLabel");
+        sb.classList.toggle("collapsed");
+        const isFr = currentLang === "fr";
+        lbl.textContent = sb.classList.contains("collapsed")
+          ? (isFr ? "Ouvrir le menu" : "Open Sidebar")
+          : (isFr ? "Fermer le menu" : "Close Sidebar");
+      }
+
+      function toggleBellMenu() {
+        document.getElementById("bellMenu").classList.toggle("open");
+      }
+
+      function openTab(tabId) {
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        const target = document.getElementById("tab-" + tabId);
+        if (target) target.classList.add("active");
+        const btn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
+        if (btn) btn.classList.add("active");
+        if (window.innerWidth <= 820) {
+          document.getElementById("sidebar").classList.add("collapsed");
+          document.getElementById("sidebarToggleLabel").textContent = currentLang === "fr" ? "Ouvrir le menu" : "Open Sidebar";
+        }
+      }
+
+      function refreshSignupStatus() {
+        const p = state.profile;
+        const hasAny = !!(p.nickname || p.username);
+        const isComplete = !!(p.nickname && p.username && p.bias && p.tz);
+        const chip = document.getElementById("signupStatusChip");
+        const bellPrompt = document.getElementById("bellProfilePrompt");
+        const isFr = currentLang === "fr";
+
+        if (isComplete) {
+          chip.textContent = isFr ? "Profil : Complet" : "Signed Up: Profile Complete";
+          bellPrompt.textContent = isFr
+            ? `Bon retour, ${p.nickname} (${p.username}) — ton profil fan est prêt !`
+            : `Welcome back, ${p.nickname} (${p.username}) — your fan profile is all set!`;
+        } else if (hasAny) {
+          chip.textContent = isFr ? "Complète ton profil" : "Please finish your profile";
+          bellPrompt.textContent = isFr
+            ? "Complète ton profil afin d'enregistrer ton bias et ton fuseau horaire."
+            : "Please finish your profile so your bias and time zone are saved.";
+        } else {
+          chip.textContent = isFr ? "Commence ton profil" : "Please start your profile";
+          bellPrompt.textContent = isFr
+            ? "Commence ton profil pour enregistrer ton bias, ton fuseau horaire et tes infos."
+            : "Please start your profile to save your bias, time zone, and fan details.";
+        }
+      }
+
+      function simulateUpdateAlert() {
+        const isFr = currentLang === "fr";
+        document.getElementById("updateNoticeText").innerHTML = isFr
+          ? "<strong>Mise à jour disponible :</strong> Une nouvelle mise à jour du hub est prête — actualise la page si ce n'est pas déjà fait."
+          : "<strong>Update Available:</strong> A new hub update is live — please refresh the app if you haven't already.";
+      }
+
+      function hydrateProfileForm() {
+        const p = state.profile;
+        document.getElementById("profNickname").value = p.nickname || "";
+        document.getElementById("profUsername").value = p.username || "";
+        document.getElementById("profSocial").value = p.social || "";
+        document.getElementById("profBias").value = p.bias || "Moon";
+        document.getElementById("profTz").value = p.tz || "America/Regina";
+        document.getElementById("profPic").value = p.pic || "";
+      }
+
+      function saveProfile() {
+        state.profile = {
+          nickname: document.getElementById("profNickname").value.trim(),
+          username: document.getElementById("profUsername").value.trim(),
+          social: document.getElementById("profSocial").value.trim(),
+          bias: document.getElementById("profBias").value,
+          tz: document.getElementById("profTz").value,
+          pic: document.getElementById("profPic").value.trim()
+        };
+        persistState();
+        refreshSignupStatus();
+        document.getElementById("profileSaveMsg").textContent = currentLang === "fr"
+          ? "Ton profil fan est enregistré dans ce navigateur !"
+          : "Your fan profile is saved in this browser!";
+      }
+
+      function renderStandbyVotes() {
+        const eventName = document.getElementById("activeVoteEvent").value || "A2O SOUL — Active Fan Vote";
+        const platforms = ["Whosfan", "Mnet Plus", "coogoong", "idolpick & kiwing"];
+        const container = document.getElementById("standbyVotesList");
+        const isFr = currentLang === "fr";
+        container.innerHTML = platforms.map(plat => `
+          <div class="card">
+            <h3>${plat} (${isFr ? "En attente" : "Standby"})</h3>
+            <p><strong>${isFr ? "Événement :" : "Event:"}</strong> ${escapeHtml(eventName)}</p>
+            <p><strong>${isFr ? "Vote pour :" : "Vote For:"}</strong> A2O SOUL ${isFr ? "uniquement" : "Only"}</p>
+          </div>
+        `).join("");
+      }
+
+      function updateClocks() {
+        const now = new Date();
+        const fmt = (tz) => new Intl.DateTimeFormat(currentLang === "fr" ? "fr-CA" : "en-CA", {
+          timeZone: tz,
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        }).format(now);
+
+        document.getElementById("clockDisplay").textContent = `Canada (CST): ${fmt("America/Regina")}`;
+        const multi = document.getElementById("tzMultiClock");
+        if (multi) {
+          multi.innerHTML = `
+            <ul>
+              <li><strong>CST — Central Standard Time (Canada):</strong> ${fmt("America/Regina")}</li>
+              <li><strong>EST — Eastern Time (Canada):</strong> ${fmt("America/Toronto")}</li>
+              <li><strong>PST — Pacific Time (Canada):</strong> ${fmt("America/Vancouver")}</li>
+            </ul>
+          `;
+        }
+      }
+
+      function addShoutoutEntry() {
+        const name = document.getElementById("soName").value.trim();
+        const bias = document.getElementById("soBias").value;
+        const num = document.getElementById("soNum").value.trim();
+        const why = document.getElementById("soWhy").value.trim();
+        const isFr = currentLang === "fr";
+        if (!name || !bias || !why) {
+          document.getElementById("shoutoutMsg").textContent = isFr
+            ? "Remplis ton surnom/nom, ton bias et la raison de ta dédicace."
+            : "Please fill in your nickname/name, bias, and why you want a shout-out.";
+          return;
+        }
+        state.shoutouts.push({
+          name,
+          bias,
+          num: num || "-",
+          why,
+          username: state.profile.username || "@fan",
+          pic: state.profile.pic || "Default Avatar"
+        });
+        persistState();
+        document.getElementById("shoutoutMsg").textContent = isFr
+          ? `Ta participation est enregistrée (${state.shoutouts.length} au total cette ronde).`
+          : `Your shout-out entry is in (${state.shoutouts.length} total this round).`;
+        document.getElementById("soName").value = "";
+        document.getElementById("soNum").value = "";
+        document.getElementById("soWhy").value = "";
+      }
+
+      function pickRandomFiveShoutouts() {
+        const pool = [...state.shoutouts];
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        state.selectedShoutouts = pool.slice(0, 5);
+        persistState();
+        renderHomeShoutouts();
+        document.getElementById("shoutoutMsg").textContent = currentLang === "fr"
+          ? `À la une mis à jour avec ${state.selectedShoutouts.length} sélection(s) aléatoire(s) sur l'Accueil !`
+          : `Spotlight updated with ${state.selectedShoutouts.length} random fan pick(s) on Home!`;
+      }
+
+      function renderHomeShoutouts() {
+        const box = document.getElementById("homeShoutoutList");
+        const isFr = currentLang === "fr";
+        if (!state.selectedShoutouts.length) {
+          box.innerHTML = `<p style="font-size:0.85rem;">${isFr ? "Aucune dédicace sélectionnée pour le moment—reviens samedi à 12 h 00 CST !" : "No weekly shout-out picks posted yet—check back Saturday at 12:00 PM CST!"}</p>`;
+          return;
+        }
+        box.innerHTML = state.selectedShoutouts.map(s => `
+          <div class="bell-item">
+            <strong>${escapeHtml(s.name)}</strong> (${escapeHtml(s.username)}) • Bias: <strong>${escapeHtml(s.bias)}</strong> • ${isFr ? "N° préféré :" : "Fav #:"} ${escapeHtml(s.num)}<br/>
+            <span>${isFr ? "Photo :" : "Pic:"} ${escapeHtml(s.pic)} — "${escapeHtml(s.why)}"</span>
+          </div>
+        `).join("");
+      }
+
+      function submitSuggestion() {
+        const txt = document.getElementById("sugText").value.trim();
+        const fb = document.getElementById("sugFeedback");
+        const blocked = ["stupid", "idiot", "hate you", "trash", "dumb", "shut up"];
+        const isFr = currentLang === "fr";
+        if (!txt) {
+          fb.className = "warn-msg";
+          fb.textContent = isFr ? "Écris une suggestion avant de l'envoyer." : "Please write a suggestion before sending.";
+          return;
+        }
+        const lower = txt.toLowerCase();
+        if (blocked.some(w => lower.includes(w))) {
+          fb.className = "warn-msg";
+          fb.textContent = isFr
+            ? "Filtré : merci de garder tes suggestions respectueuses et constructives."
+            : "Filtered out: Please keep suggestions respectful and constructive.";
+          return;
+        }
+        fb.className = "status-msg";
+        fb.textContent = isFr ? "Merci pour ton idée ! Ta suggestion est en attente de révision." : "Thanks for sharing! Your suggestion is queued for review.";
+        document.getElementById("sugText").value = "";
+      }
+
+      function buildCollabForm() {
+        const questions = [
+          "1. Nickname / Name & Username",
+          "2. Time Zone (CST / EST / PST / Other) & Availability for 1 Week",
+          "3. Collab or Feature Idea You Want to Pitch",
+          "4. Bias & Favorite Era",
+          "5. Edits, Graphics, or Writing Style",
+          "6. Links or Examples of Past Work (Optional)",
+          "7. How It Supports Canadian & Global A2O Soul Fans",
+          "8. Confirming Edits Are Sent for Review Before Posting",
+          "9. Additional Notes"
+        ];
+        const card = document.getElementById("collabFormCard");
+        card.innerHTML = questions.map((q, idx) => `
+          <label for="collabQ${idx}">${q}</label>
+          <textarea id="collabQ${idx}" placeholder="Type your answer..."></textarea>
+        `).join("") + `<button type="button" class="btn" id="submitCollabBtn">Submit Collab Application</button><div id="collabMsg" class="status-msg"></div>`;
+        document.getElementById("submitCollabBtn").addEventListener("click", submitCollabApp);
+      }
+
+      function submitCollabApp() {
+        document.getElementById("collabMsg").textContent = currentLang === "fr"
+          ? "Ta candidature collab a bien été enregistrée pour révision ! Un gagnant toutes les deux semaines obtient un onglet invité d'une semaine."
+          : "Your collab application has been recorded for review! One winner every two weeks gets a 1-week guest tab.";
+      }
+
+      function setMerchColor(hex) {
+        document.getElementById("merchCustomColor").value = hex;
+        drawMerch();
+      }
+
+      function drawMerch() {
+        const canvas = document.getElementById("merchCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const item = document.getElementById("merchItem").value;
+        const color = document.getElementById("merchCustomColor").value;
+        const text = document.getElementById("merchText").value;
+        const scale = Number(document.getElementById("merchScale").value) / 100;
+        const deg = Number(document.getElementById("merchRotate").value);
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#09131E";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = color;
+        ctx.strokeStyle = "#C8102E";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(75, 65, 270, 290, 26);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(255,255,255,0.75)";
+        ctx.font = "bold 13px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(item.toUpperCase(), 210, 96);
+
+        ctx.save();
+        ctx.translate(merchTextPos.x, merchTextPos.y);
+        ctx.rotate((deg * Math.PI) / 180);
+        ctx.scale(scale, scale);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.strokeStyle = "#0D1B2A";
+        ctx.lineWidth = 4;
+        ctx.font = "bold 20px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.strokeText(text, 0, 0);
+        ctx.fillText(text, 0, 0);
+        ctx.restore();
+
+        ctx.fillStyle = "#0D1B2A";
+        ctx.fillRect(0, canvas.height - 42, canvas.width, 42);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "bold 14px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("@A2OSoulCanada", canvas.width / 2, canvas.height - 16);
+      }
+
+      function initMerchDrag() {
+        const canvas = document.getElementById("merchCanvas");
+        if (!canvas) return;
+        canvas.addEventListener("pointerdown", (e) => {
+          const rect = canvas.getBoundingClientRect();
+          const scaleX = canvas.width / rect.width;
+          const scaleY = canvas.height / rect.height;
+          merchTextPos.x = (e.clientX - rect.left) * scaleX;
+          merchTextPos.y = (e.clientY - rect.top) * scaleY;
+          draggingMerchText = true;
+          drawMerch();
+        });
+        window.addEventListener("pointermove", (e) => {
+          if (!draggingMerchText) return;
+          const rect = canvas.getBoundingClientRect();
+          const scaleX = canvas.width / rect.width;
+          const scaleY = canvas.height / rect.height;
+          merchTextPos.x = Math.max(40, Math.min(canvas.width - 40, (e.clientX - rect.left) * scaleX));
+          merchTextPos.y = Math.max(40, Math.min(canvas.height - 60, (e.clientY - rect.top) * scaleY));
+          drawMerch();
+        });
+        window.addEventListener("pointerup", () => {
+          draggingMerchText = false;
+        });
+      }
+
+      function downloadMerch() {
+        drawMerch();
+        const link = document.createElement("a");
+        link.download = "a2o-soul-fan-merch-@A2OSoulCanada.png";
+        link.href = document.getElementById("merchCanvas").toDataURL("image/png");
+        link.click();
+      }
+
+      function switchSpecialSubtab(which) {
+        document.getElementById("sub-showcase").classList.toggle("active", which === "showcase");
+        document.getElementById("sub-letters").classList.toggle("active", which === "letters");
+        document.getElementById("panel-showcase").style.display = which === "showcase" ? "block" : "none";
+        document.getElementById("panel-letters").style.display = which === "letters" ? "block" : "none";
+      }
+
+      function addShowcaseItem() {
+        const title = document.getElementById("artTitle").value.trim();
+        const creator = document.getElementById("artCreator").value.trim();
+        const note = document.getElementById("artNote").value.trim();
+        if (!title || !creator) return;
+        state.showcase.unshift({ title, creator, note });
+        persistState();
+        renderShowcase();
+        document.getElementById("artTitle").value = "";
+        document.getElementById("artCreator").value = "";
+        document.getElementById("artNote").value = "";
+      }
+
+      function renderShowcase() {
+        const wall = document.getElementById("showcaseWall");
+        const isFr = currentLang === "fr";
+        wall.innerHTML = state.showcase.map(item => `
+          <div class="card">
+            <h3>${escapeHtml(item.title)}</h3>
+            <p><strong>${isFr ? "Par :" : "By:"}</strong> ${escapeHtml(item.creator)}</p>
+            <p>${escapeHtml(item.note || "")}</p>
+          </div>
+        `).join("");
+      }
+
+      function handleLetterPhoto(e) {
+        const file = e.target.files && e.target.files[0];
+        const img = document.getElementById("letterPreviewImg");
+        if (!file) {
+          img.style.display = "none";
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          img.src = reader.result;
+          img.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function updateLetterPreview() {
+        const rec = document.getElementById("letterRecipient").value;
+        const theme = document.getElementById("letterTheme").value;
+        const body = document.getElementById("letterBody").value;
+        const box = document.getElementById("letterPreviewBox");
+        const isFr = currentLang === "fr";
+
+        box.style.background = theme === "crimson-accent" ? "#26101B" : theme === "soft-navy" ? "#172B42" : "#0D1B2A";
+        box.style.borderColor = theme === "crimson-accent" ? "#C8102E" : "rgba(255,255,255,0.22)";
+        document.getElementById("letterPreviewRecipient").textContent = (isFr ? "À : " : "To: ") + rec;
+        document.getElementById("letterPreviewText").textContent = body || (isFr
+          ? "L'aperçu personnalisé de ta lettre apparaîtra ici au fur et à mesure."
+          : "Your customized letter preview will appear here as you type.");
+      }
+
+      function submitLetterForReview() {
+        updateLetterPreview();
+        document.getElementById("letterStatus").textContent = currentLang === "fr"
+          ? "Ta lettre est prête pour la révision avant publication sur @A2OSOULCANADA (X et Instagram) !"
+          : "Your letter is ready for review before posting to @A2OSOULCANADA on X and Instagram!";
+      }
+
+      function bindEvents() {
+        document.getElementById("langToggleBtn").addEventListener("click", toggleLanguage);
+        document.getElementById("hamburgerBtn").addEventListener("click", toggleSidebar);
+        document.getElementById("bellBtn").addEventListener("click", toggleBellMenu);
+        document.getElementById("previewAlertBtn").addEventListener("click", simulateUpdateAlert);
+        document.getElementById("teaserLinkText").addEventListener("click", (e) => {
+          e.preventDefault();
+          openTab("news");
+        });
+
+        document.querySelectorAll(".nav-btn[data-tab]").forEach(btn => {
+          btn.addEventListener("click", () => openTab(btn.getAttribute("data-tab")));
+        });
+
+        document.querySelectorAll("[data-jump-tab]").forEach(btn => {
+          btn.addEventListener("click", () => openTab(btn.getAttribute("data-jump-tab")));
+        });
+
+        document.getElementById("saveProfileBtn").addEventListener("click", saveProfile);
+        document.getElementById("addShoutoutBtn").addEventListener("click", addShoutoutEntry);
+        document.getElementById("pickShoutoutBtn").addEventListener("click", pickRandomFiveShoutouts);
+        document.getElementById("submitSugBtn").addEventListener("click", submitSuggestion);
+        document.getElementById("sendFandomNoteBtn").addEventListener("click", submitFandomNote);
+
+        document.querySelectorAll("#vibePollOptions .choice-btn").forEach(btn => {
+          btn.addEventListener("click", () => voteVibe(btn.getAttribute("data-vibe")));
+        });
+
+        ["biasButtonsTikTok", "biasButtonsInstagram", "biasButtonsX"].forEach(id => {
+          document.getElementById(id).addEventListener("click", (e) => {
+            const target = e.target.closest("[data-bias-name]");
+            if (target) voteBias(target.getAttribute("data-bias-name"));
+          });
+        });
+
+        document.getElementById("activeVoteEvent").addEventListener("input", renderStandbyVotes);
+
+        document.getElementById("merchItem").addEventListener("change", drawMerch);
+        document.querySelectorAll(".swatch[data-swatch]").forEach(btn => {
+          btn.addEventListener("click", () => setMerchColor(btn.getAttribute("data-swatch")));
+        });
+        document.getElementById("merchCustomColor").addEventListener("change", drawMerch);
+        document.getElementById("merchText").addEventListener("input", drawMerch);
+        document.getElementById("merchScale").addEventListener("input", function () {
+          document.getElementById("merchScaleVal").textContent = this.value + "%";
+          drawMerch();
+        });
+        document.getElementById("merchRotate").addEventListener("input", function () {
+          document.getElementById("merchRotateVal").textContent = this.value + "°";
+          drawMerch();
+        });
+        document.getElementById("downloadMerchBtn").addEventListener("click", downloadMerch);
+
+        document.getElementById("sub-showcase").addEventListener("click", () => switchSpecialSubtab("showcase"));
+        document.getElementById("sub-letters").addEventListener("click", () => switchSpecialSubtab("letters"));
+        document.getElementById("addShowcaseBtn").addEventListener("click", addShowcaseItem);
+        document.getElementById("letterRecipient").addEventListener("change", updateLetterPreview);
+        document.getElementById("letterTheme").addEventListener("change", updateLetterPreview);
+        document.getElementById("letterPhoto").addEventListener("change", handleLetterPhoto);
+        document.getElementById("letterBody").addEventListener("input", updateLetterPreview);
+        document.getElementById("submitLetterBtn").addEventListener("click", submitLetterForReview);
+      }
+
+      captureEnglishDefaults();
+      populateMemberDropdowns();
+      buildMembersGrid();
+      buildBirthdaysGrid();
+      applyTeamPhotos();
+      buildCollabForm();
+      renderStandbyVotes();
+      initMerchDrag();
+      drawMerch();
+      updateLetterPreview();
+      loadState();
+      bindEvents();
+      updateClocks();
+      setInterval(updateClocks, 1000);
+    })();
+  </script>
+</body>
+</html>

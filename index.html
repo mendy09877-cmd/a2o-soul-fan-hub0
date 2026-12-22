@@ -641,6 +641,57 @@
       gap: 10px;
     }
 
+    /* === Birthday Celebrations (Seoha & Zai) === */
+    .bday-subgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .bday-pill {
+      display: inline-block;
+      background: rgba(200, 16, 46, 0.22);
+      border: 1px solid var(--crimson);
+      color: var(--white);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .bday-form-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 6px 0 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .bday-form-check input {
+      width: auto;
+      margin-top: 3px;
+      accent-color: var(--crimson);
+    }
+
+    .relay-table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    .embed-placeholder {
+      background: var(--navy);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 22px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
     @media (max-width: 820px) {
       .notif-bar {
         flex-direction: column;
@@ -744,6 +795,7 @@
       <button type="button" class="nav-btn" data-tab="lore" data-i18n="tab_lore">Lore</button>
       <button type="button" class="nav-btn" data-tab="eras" data-i18n="tab_eras">Eras</button>
       <button type="button" class="nav-btn" data-tab="birthdays" data-i18n="tab_birthdays">Birthdays</button>
+      <button type="button" class="nav-btn" data-tab="bday-celebrations">🎂 Seoha &amp; Zai B-Days</button>
       <button type="button" class="nav-btn" data-tab="schedule" data-i18n="tab_schedule">Group Schedule</button>
 
       <div class="nav-group-label" data-i18n="grp_updates">Updates &amp; Media</div>
@@ -1003,6 +1055,194 @@
           <div class="disclaimer-pill" data-i18n="disclaimer">Fan account • Not affiliated with A2O Entertainment.</div>
         </div>
         <div class="grid-3" id="birthdaysGrid"></div>
+      </section>
+
+      <section class="tab-panel" id="tab-bday-celebrations">
+        <div class="hero">
+          <div class="bday-pill">Jan 1 &amp; Jan 6 • Zero-Budget Fan Project</div>
+          <h1>Seoha (19th) &amp; Zai (15th) Birthday Hub</h1>
+          <p>Celebrate Seoha (Jan 1 – turning 19) and Zai (Jan 6 – turning 15) with fans across Canada (PST, CST, EST) and worldwide! All submissions are manually reviewed by @A2OSOULCANADA before anything is added publicly.</p>
+          <div class="disclaimer-pill">Fan account • Not affiliated with A2O Entertainment.</div>
+        </div>
+
+        <div class="card">
+          <h3>Submit a Birthday Tribute (Sent Directly to Review Inbox)</h3>
+          <p><strong>Guidelines:</strong> Keep it kind &amp; positive • No personal info (first name, nickname, or fan handle only—no full names, schools, addresses, or phone numbers) • Original or credited content only • Languages welcome: English, French, Korean, Mandarin, Japanese, and Thai.</p>
+          <p style="font-size: 0.84rem; color: var(--warn);">
+            <strong>Seoha (Jan 1):</strong> Opens Jan 1 → Vault posts Jan 2–3. &nbsp;|&nbsp;
+            <strong>Zai (Jan 6):</strong> Opens Jan 2 → Vault posts Jan 6.
+          </p>
+
+          <form action="https://formsubmit.co/kimmykimkimarin14@gmail.com" method="POST" style="margin-top: 12px;">
+            <input type="hidden" name="_subject" value="New A2O SOUL Birthday Submission!" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_template" value="table" />
+
+            <label for="bdayMember">Which birthday is this for?</label>
+            <select id="bdayMember" name="Birthday" required>
+              <option value="Seoha – Jan 1 (19th)">Seoha – Jan 1 (turning 19)</option>
+              <option value="Zai – Jan 6 (15th)">Zai – Jan 6 (turning 15)</option>
+            </select>
+
+            <label for="bdayHandle">Display Name or Fan Handle (No full names or private info)</label>
+            <input type="text" id="bdayHandle" name="Display Name / Handle" placeholder="e.g., Arin or @fanhandle" required />
+
+            <label for="bdayRegion">Region / Timezone</label>
+            <select id="bdayRegion" name="Region / Timezone" required>
+              <option value="Canada PST">Canada PST</option>
+              <option value="Canada CST">Canada CST</option>
+              <option value="Canada EST">Canada EST</option>
+              <option value="International">International</option>
+            </select>
+
+            <label for="bdayType">Submission Type</label>
+            <select id="bdayType" name="Submission Type" required>
+              <option value="Written Message">Written Message</option>
+              <option value="Fan Art Link">Fan Art Link</option>
+              <option value="Acts of Kindness Check-In">"Acts of Kindness" Check-In</option>
+              <option value="Multilingual Voice or Video Clip Link">Multilingual Voice or Video Clip Link</option>
+            </select>
+
+            <label for="bdayLang">Language Used</label>
+            <select id="bdayLang" name="Language" required>
+              <option value="English">English</option>
+              <option value="French">French</option>
+              <option value="Korean">Korean</option>
+              <option value="Mandarin">Mandarin</option>
+              <option value="Japanese">Japanese</option>
+              <option value="Thai">Thai</option>
+              <option value="Other">Other</option>
+            </select>
+
+            <label for="bdayMsg">Your Message / Act of Kindness / Translation</label>
+            <textarea id="bdayMsg" name="Message / Translation" placeholder="Write your birthday wish, kindness check-in, or quick English translation for voice/video clips..." required></textarea>
+
+            <label for="bdayLink">Link to Art, Photo, or Video (optional)</label>
+            <input type="url" id="bdayLink" name="Media Link" placeholder="https://drive.google.com/... or https://..." />
+
+            <label class="bday-form-check">
+              <input type="checkbox" name="Safety & Originality Confirmation" value="Confirmed" required />
+              <span>I confirm this is kind, original or properly credited, and contains no personal contact info.</span>
+            </label>
+
+            <button type="submit" class="btn">Submit for Review</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>1. Birthday Tribute Vault (Seoha &amp; Zai)</h3>
+          <p>Approved messages, fan art, and favorite moments will appear here grouped by region once reviewed by @A2OSOULCANADA (Seoha: Jan 2–3 • Zai: Jan 6).</p>
+          <div class="bday-subgrid" style="margin-top: 10px;">
+            <div class="card" style="margin-bottom: 0; background: var(--navy);">
+              <h3>Canada — PST</h3>
+              <p>Approved tributes from the Pacific region will be added here.</p>
+            </div>
+            <div class="card" style="margin-bottom: 0; background: var(--navy);">
+              <h3>Canada — CST</h3>
+              <p>Approved tributes from the Central region will be added here.</p>
+            </div>
+            <div class="card" style="margin-bottom: 0; background: var(--navy);">
+              <h3>Canada — EST</h3>
+              <p>Approved tributes from the Eastern region will be added here.</p>
+            </div>
+            <div class="card" style="margin-bottom: 0; background: var(--navy);">
+              <h3>International / Global</h3>
+              <p>Approved tributes from fans around the world will be added here.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bday-subgrid">
+          <div class="card" style="margin-bottom: 0;">
+            <h3>2. "19 Acts for Seoha" / "15 Acts for Zai"</h3>
+            <p>A zero-budget tracker showcasing free good deeds and community kindness check-ins submitted by fans—no donations required!</p>
+            <ul>
+              <li><strong>Seoha (19 Acts):</strong> Check-ins open Jan 1 using <strong>#HappySeohaDay</strong>.</li>
+              <li><strong>Zai (15 Acts):</strong> Check-ins open Jan 2 using <strong>#HappyZaiDay</strong>.</li>
+            </ul>
+          </div>
+          <div class="card" style="margin-bottom: 0;">
+            <h3>4. Community Shoutouts &amp; Links</h3>
+            <p>Free campus/community radio shoutouts and fan-reaction channel features organized by @A2OSOULCANADA will be listed here as they are confirmed.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px;">
+          <h3>3. 24-Hour Global Birthday Relay Schedule (Jan 1 &amp; Jan 6)</h3>
+          <p>Same timezone wave for both Seoha (Jan 1) and Zai (Jan 6), anchored on CST:</p>
+          <div class="relay-table-wrap">
+            <table class="sched-table">
+              <thead>
+                <tr>
+                  <th>CST (Anchor)</th>
+                  <th>EST</th>
+                  <th>PST</th>
+                  <th>Region Spotlight</th>
+                  <th>What to Post</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>12:00 AM – 4:00 AM</td>
+                  <td>1:00 AM – 5:00 AM</td>
+                  <td>10:00 PM (Prev) – 2:00 AM</td>
+                  <td>Asia &amp; Oceania</td>
+                  <td>Welcome wave, multilingual wishes (KR/ZH/JA/TH), favorite debut clips</td>
+                </tr>
+                <tr>
+                  <td>4:00 AM – 8:00 AM</td>
+                  <td>5:00 AM – 9:00 AM</td>
+                  <td>2:00 AM – 6:00 AM</td>
+                  <td>Europe &amp; Africa</td>
+                  <td>Fan art, edits, and "Acts of Kindness" check-ins</td>
+                </tr>
+                <tr>
+                  <td>8:00 AM – 11:00 AM</td>
+                  <td>9:00 AM – 12:00 PM</td>
+                  <td>6:00 AM – 9:00 AM</td>
+                  <td>Canada: EST Wave</td>
+                  <td>Morning birthday wishes + hub submission reminders</td>
+                </tr>
+                <tr>
+                  <td>11:00 AM – 1:00 PM</td>
+                  <td>12:00 PM – 2:00 PM</td>
+                  <td>9:00 AM – 11:00 AM</td>
+                  <td>Canada: CST Wave</td>
+                  <td>Midday check-in + "19 Acts for Seoha" / "15 Acts for Zai" spotlight</td>
+                </tr>
+                <tr>
+                  <td>1:00 PM – 4:00 PM</td>
+                  <td>2:00 PM – 5:00 PM</td>
+                  <td>11:00 AM – 2:00 PM</td>
+                  <td>Canada: PST Wave</td>
+                  <td>Afternoon wave + favorite era moments</td>
+                </tr>
+                <tr>
+                  <td>4:00 PM – 8:00 PM</td>
+                  <td>5:00 PM – 9:00 PM</td>
+                  <td>2:00 PM – 6:00 PM</td>
+                  <td>Americas &amp; Global Encore</td>
+                  <td>Last-call messages, video clip submissions, community shoutouts</td>
+                </tr>
+                <tr>
+                  <td>8:00 PM – 11:59 PM</td>
+                  <td>9:00 PM – 12:59 AM</td>
+                  <td>6:00 PM – 9:59 PM</td>
+                  <td>Global Wrap-Up</td>
+                  <td>Thank-you post from @A2OSOULCANADA + Tribute Vault reminder</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>5. "Letters Across Borders" Embed</h3>
+          <p>Space reserved for the final edited multilingual birthday video/graphic (English, French, Korean, Mandarin, Japanese, and Thai).</p>
+          <div class="embed-placeholder">
+            Coming soon: Multilingual Birthday Tribute Video &amp; Graphic Embed
+          </div>
+        </div>
       </section>
 
       <section class="tab-panel" id="tab-schedule">

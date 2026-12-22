@@ -33,6 +33,7 @@
       color: var(--text);
       min-height: 100vh;
       line-height: 1.58;
+      overflow-x: hidden;
     }
 
     .notif-bar {
@@ -74,14 +75,14 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      height: 60px;
+      min-height: 60px;
       background: rgba(13, 27, 42, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 16px;
+      padding: 8px 16px;
       gap: 10px;
     }
 
@@ -96,7 +97,8 @@
       color: var(--white);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 7px 11px;
+      padding: 8px 12px;
+      min-height: 40px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -149,7 +151,7 @@
     .tz-pill {
       background: var(--navy-2);
       border: 1px solid var(--border);
-      padding: 5px 10px;
+      padding: 6px 10px;
       border-radius: 8px;
       font-size: 0.78rem;
       color: var(--muted);
@@ -161,7 +163,8 @@
       color: var(--white);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 7px 10px;
+      padding: 7px 11px;
+      min-height: 40px;
       cursor: pointer;
       font-size: 1rem;
     }
@@ -185,7 +188,7 @@
       position: absolute;
       top: 46px;
       right: 0;
-      width: 320px;
+      width: min(330px, 92vw);
       background: var(--navy-2);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -245,13 +248,15 @@
       color: var(--white);
       border: 1px solid transparent;
       border-radius: 8px;
-      padding: 8px 11px;
+      padding: 9px 11px;
+      min-height: 40px;
       margin-bottom: 3px;
       cursor: pointer;
       font-size: 0.88rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
     }
 
     .nav-btn:hover {
@@ -269,6 +274,7 @@
       background: rgba(255, 255, 255, 0.18);
       padding: 1px 6px;
       border-radius: 999px;
+      flex-shrink: 0;
     }
 
     .main-content {
@@ -277,6 +283,7 @@
       max-width: 1180px;
       width: 100%;
       margin: 0 auto;
+      min-width: 0;
     }
 
     .tab-panel {
@@ -352,14 +359,14 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 14px;
       margin-bottom: 16px;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 14px;
       margin-bottom: 16px;
     }
@@ -370,6 +377,7 @@
       border-radius: 12px;
       padding: 16px;
       margin-bottom: 14px;
+      min-width: 0;
     }
 
     .card h3 {
@@ -428,8 +436,16 @@
       margin-bottom: 8px;
     }
 
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 8px;
+    }
+
     .sched-table {
       width: 100%;
+      min-width: 540px;
       border-collapse: collapse;
       margin-top: 10px;
       font-size: 0.88rem;
@@ -463,7 +479,8 @@
       color: var(--white);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 7px 12px;
+      padding: 8px 13px;
+      min-height: 38px;
       cursor: pointer;
       font-size: 0.85rem;
       font-weight: 600;
@@ -484,6 +501,7 @@
       font-size: 0.84rem;
       color: var(--white);
       margin-bottom: 4px;
+      gap: 8px;
     }
 
     .bar-track {
@@ -520,8 +538,9 @@
       color: var(--white);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 9px 11px;
-      font-size: 0.9rem;
+      padding: 10px 12px;
+      min-height: 42px;
+      font-size: 0.92rem;
       margin-bottom: 12px;
       font-family: inherit;
     }
@@ -536,12 +555,14 @@
       color: var(--white);
       border: none;
       border-radius: 8px;
-      padding: 9px 14px;
+      padding: 10px 15px;
+      min-height: 42px;
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
     }
 
@@ -573,7 +594,7 @@
 
     .merch-stage-wrap {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px;
       align-items: start;
     }
@@ -594,6 +615,7 @@
       border: 1px solid var(--border);
       cursor: grab;
       background: #09131e;
+      touch-action: none;
     }
 
     .swatch-row {
@@ -604,8 +626,8 @@
     }
 
     .swatch {
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: 2px solid rgba(255, 255, 255, 0.35);
       cursor: pointer;
@@ -623,7 +645,8 @@
       color: var(--white);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 14px;
+      padding: 9px 14px;
+      min-height: 40px;
       cursor: pointer;
       font-size: 0.86rem;
       font-weight: 600;
@@ -641,6 +664,22 @@
       margin-top: 10px;
     }
 
+    .vault-entry {
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .embed-box {
+      background: var(--navy);
+      border: 1px dashed rgba(203, 213, 225, 0.38);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 8px;
+    }
+
     .hub-footer {
       margin-top: 24px;
       padding-top: 14px;
@@ -653,6 +692,26 @@
       gap: 10px;
     }
 
+    /* Tablet / iPad layout */
+    @media (max-width: 1024px) and (min-width: 821px) {
+      :root {
+        --sidebar-w: 235px;
+      }
+
+      .main-content {
+        padding: 18px;
+      }
+
+      .member-photo {
+        height: 200px;
+      }
+
+      .team-banner-img {
+        height: 230px;
+      }
+    }
+
+    /* Mobile / Phone layout */
     @media (max-width: 820px) {
       .notif-bar {
         flex-direction: column;
@@ -682,6 +741,26 @@
       .tz-pill {
         white-space: nowrap;
         font-size: 0.75rem;
+      }
+
+      .main-content {
+        padding: 14px 12px;
+      }
+
+      .hero {
+        padding: 16px;
+      }
+
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+
+      .member-photo {
+        height: 210px;
+      }
+
+      .team-banner-img {
+        height: 195px;
       }
 
       .sidebar {
@@ -714,7 +793,7 @@
       <span id="updateNoticeText">Welcome to A2O Soul Fan Hub • Refresh whenever a new hub update drops.</span>
       <span><span id="teaserPrefix">Poster Teaser:</span> <a href="#teaser-x" id="teaserLinkText">Check official teaser on X / Instagram</a></span>
     </div>
-    <button type="button" class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.76rem;" id="previewAlertBtn">Preview Update Alert</button>
+    <button type="button" class="btn btn-secondary" style="padding: 4px 10px; min-height: 32px; font-size: 0.76rem;" id="previewAlertBtn">Preview Update Alert</button>
   </div>
 
   <header class="topbar">
@@ -1018,6 +1097,7 @@
         <div class="grid-3" id="birthdaysGrid"></div>
       </section>
 
+      <!-- EXPANDED SEOHA & ZAI BIRTHDAY HUB (5 FEATURES + STAGGERED TIMELINE + EMAIL MODERATION) -->
       <section class="tab-panel" id="tab-bday-celebrations">
         <div class="hero">
           <div class="bday-pill" data-i18n="bday_celeb_pill">Jan 1 & Jan 6 • Zero-Budget Fan Project</div>
@@ -1027,12 +1107,21 @@
         </div>
 
         <div class="card">
-          <h3 data-i18n="bday_celeb_form_h">Submit a Birthday Tribute (Sent Directly to Review Inbox)</h3>
-          <p data-i18n="bday_celeb_guide"><strong>Guidelines:</strong> Keep it kind & positive • No personal info (first name, nickname, or fan handle only—no last name, address, phone number, or school).</p>
+          <h3 data-i18n="bday_timeline_h">Staggered Launch & Publishing Timeline (Manual Email Moderation First)</h3>
+          <p data-i18n="bday_timeline_p">Nothing appears publicly automatically—all submissions email directly to <strong>kimmykimkimarin14@gmail.com</strong> for review first before approved items are added to the public scrapbook vault.</p>
+          <ul>
+            <li data-i18n="bday_tl_seoha"><strong>Seoha (Jan 1 – turning 19):</strong> Submissions open <strong>January 1</strong>; after email review, Seoha's final Birthday Tribute Vault & recap publishes <strong>1–2 days after his birthday (around Jan 2–3)</strong>.</li>
+            <li data-i18n="bday_tl_zai"><strong>Zai (Jan 6 – turning 15):</strong> Submissions open <strong>January 2</strong> (the day after Seoha's birthday), giving time to review, filter, and edit ahead of publishing Zai's full birthday tribute <strong>right on January 6</strong>.</li>
+          </ul>
+        </div>
 
-          <form action="https://api.web3forms.com/submit" method="POST" style="margin-top: 12px;">
+        <div class="card">
+          <h3 data-i18n="bday_celeb_form_h">1. In-App Birthday & Kindness Submission Form (Emails Review Inbox Directly)</h3>
+          <p data-i18n="bday_celeb_guide"><strong>Guidelines:</strong> Keep it kind & positive • No personal info (first name, nickname, or fan handle only—no last name, address, phone number, or school). Free kindness deeds only (no donations required).</p>
+
+          <form action="https://api.web3forms.com/submit" method="POST" id="bdayWeb3Form" style="margin-top: 12px;">
             <input type="hidden" name="access_key" value="2ddcbead-310d-4ec7-9da7-f922bede0bd2">
-            <input type="hidden" name="subject" value="New A2O SOUL Birthday Submission!">
+            <input type="hidden" name="subject" value="New A2O SOUL Birthday & Kindness Submission (Seoha / Zai)">
             <input type="hidden" name="from_name" value="A2O SOUL Canada Fan Hub">
 
             <label for="bdayMember" data-i18n="bday_celeb_lbl_who">Which birthday is this for?</label>
@@ -1042,17 +1131,115 @@
               <option value="Both Seoha & Zai" data-i18n="bday_opt_both">Both Seoha & Zai</option>
             </select>
 
+            <label for="bdayRegion" data-i18n="bday_lbl_region">Your Region / Timezone Group</label>
+            <select id="bdayRegion" name="Region / Timezone">
+              <option value="PST (Canada West)">PST — Pacific Standard Time (Canada)</option>
+              <option value="CST (Canada Central)">CST — Central Standard Time (Canada)</option>
+              <option value="EST (Canada East)">EST — Eastern Standard Time (Canada)</option>
+              <option value="Global / International">Global / International</option>
+            </select>
+
             <label for="bdayFanName" data-i18n="bday_celeb_lbl_name">First Name, Nickname, or Fan Handle (No personal info)</label>
             <input type="text" id="bdayFanName" name="Fan Name or Handle" placeholder="@A2OSOULCANADA" required />
 
             <label for="bdayFanEmail" data-i18n="bday_celeb_lbl_email">Your Email (Optional)</label>
             <input type="email" id="bdayFanEmail" name="email" placeholder="fan@example.com" />
 
+            <label for="bdayMediaLink" data-i18n="bday_lbl_media">Fan Art Link or Multilingual Video / Voice Clip Link (Optional)</label>
+            <input type="url" id="bdayMediaLink" name="Fan Art or Clip Link" placeholder="https://..." />
+
+            <label for="bdayKindAct" data-i18n="bday_lbl_act">"19 Acts for Seoha" / "15 Acts for Zai" Kindness Deed (Optional, Free Only)</label>
+            <input type="text" id="bdayKindAct" name="Act of Kindness" placeholder="e.g., Helped a classmate or shared a positive note" />
+
             <label for="bdayFanMessage" data-i18n="bday_celeb_lbl_msg">Birthday Message / Wish</label>
             <textarea id="bdayFanMessage" name="Birthday Message" placeholder="Write your birthday wish for Seoha or Zai..." required></textarea>
 
-            <button type="submit" class="btn" data-i18n="bday_celeb_btn">Send Birthday Tribute</button>
+            <button type="submit" class="btn" data-i18n="bday_celeb_btn">Send Birthday Tribute to Email Review</button>
+            <div id="bdayFormStatus" class="status-msg"></div>
           </form>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 data-i18n="bday_vault_h">2. Birthday Tribute Vault (Seoha & Zai Scrapbook by Timezone)</h3>
+            <p data-i18n="bday_vault_p">Filter approved tributes by region (**PST, CST, EST, and Global**) once reviewed.</p>
+            <div class="option-grid" id="vaultRegionFilters">
+              <button type="button" class="choice-btn selected" data-vault-region="ALL">All Regions</button>
+              <button type="button" class="choice-btn" data-vault-region="PST">PST</button>
+              <button type="button" class="choice-btn" data-vault-region="CST">CST</button>
+              <button type="button" class="choice-btn" data-vault-region="EST">EST</button>
+              <button type="button" class="choice-btn" data-vault-region="Global">Global</button>
+            </div>
+            <div id="bdayVaultList"></div>
+          </div>
+
+          <div class="card">
+            <h3 data-i18n="bday_acts_h">3. "19 Acts for Seoha" & "15 Acts for Zai" Tracker</h3>
+            <p data-i18n="bday_acts_p">Free good deeds and community kindness check-ins (no donations required).</p>
+            <div id="kindnessActsList"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="bday_relay_h">4. 24-Hour Global Birthday Relay Schedule (Jan 1 & Jan 6)</h3>
+          <p data-i18n="bday_relay_p">Coordinated wave schedule across regions so fans everywhere can cheer together.</p>
+          <div class="table-wrap">
+            <table class="sched-table">
+              <thead>
+                <tr>
+                  <th>Relay Wave</th>
+                  <th>Region</th>
+                  <th>Canada / Reference Timing</th>
+                  <th>Focus</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Wave 1</td>
+                  <td>Asia & Australia</td>
+                  <td>Opens early Jan 1 / Jan 6 KST/AEST (evening prior in Canada)</td>
+                  <td>Midnight & morning birthday kick-off</td>
+                </tr>
+                <tr>
+                  <td>Wave 2</td>
+                  <td>Europe</td>
+                  <td>Midday / afternoon wave across CET/GMT</td>
+                  <td>Multilingual wishes & fan art shares</td>
+                </tr>
+                <tr>
+                  <td>Wave 3</td>
+                  <td>Canada (EST → CST → PST)</td>
+                  <td>EST first, then CST (12:00 PM CST spotlight check-in), then PST</td>
+                  <td>Canadian fan hub wave (@A2OSOULCANADA)</td>
+                </tr>
+                <tr>
+                  <td>Wave 4</td>
+                  <td>Global Finale</td>
+                  <td>24-hour wrap-up across remaining timezones</td>
+                  <td>Recap & kindness check-ins</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 data-i18n="bday_shout_h">5. Community Shoutouts & Links</h3>
+            <p data-i18n="bday_shout_p">Free campus/community radio shoutout notes and fan-reaction channel features organized by supporters.</p>
+            <ul>
+              <li>Campus / Community Radio Shoutouts: Submit your shoutout idea in the form above—approved features will be listed here.</li>
+              <li>Fan-Reaction & Edit Features: Spotlighted fan edits and reactions use clear fan-account framing and @A2OSoulCanada watermarks where applicable.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 data-i18n="bday_letters_borders_h">6. "Letters Across Borders" Embed</h3>
+            <p data-i18n="bday_letters_borders_p">Space for the final multilingual birthday video or graphic (English, French, Korean, Mandarin, Japanese, and Thai).</p>
+            <div class="embed-box" id="lettersAcrossBordersEmbed">
+              <p style="font-size:0.86rem; margin-bottom:0;"><strong>Embed Slot Ready:</strong> Paste your final "Letters Across Borders" video or graphic embed code/link here when ready (EN • FR • KO • ZH • JA • TH).</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1064,42 +1251,44 @@
         </div>
         <div class="card">
           <h3 data-i18n="sched_h">Official Schedule & Key Dates</h3>
-          <table class="sched-table">
-            <thead>
-              <tr>
-                <th data-i18n="th_date">Date</th>
-                <th data-i18n="th_event">Event</th>
-                <th data-i18n="th_time">Time (CST / EST / PST)</th>
-                <th data-i18n="th_type">Type</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-i18n="s_d1">January 2027 (All Month)</td>
-                <td data-i18n="s_e1">No Confirmed A2O SOUL Group Events / Locations</td>
-                <td>N/A</td>
-                <td data-i18n="s_t1">Schedule Note</td>
-              </tr>
-              <tr>
-                <td data-i18n="s_d2">January 3, 2027</td>
-                <td data-i18n="s_e2">2027 Show! Music Core in JAPAN Round 1 Ticket Lottery Closes (Show is Mar 13–14, 2027 at Belluna Dome, Saitama)</td>
-                <td data-i18n="s_tm2">Closes 11:59 PM (Official Ticketing Window)</td>
-                <td data-i18n="s_t2">Ticketing Note</td>
-              </tr>
-              <tr>
-                <td data-i18n="s_d3">January 6, 2027</td>
-                <td data-i18n="s_e3">Zai's Birthday (Fan Celebration Date, Not a Group Event)</td>
-                <td data-i18n="s_tm3">All Day</td>
-                <td data-i18n="s_t3">Birthday Note</td>
-              </tr>
-              <tr>
-                <td data-i18n="s_d4">March 13–14, 2027</td>
-                <td data-i18n="s_e4">2027 Show! Music Core in JAPAN at Belluna Dome, Saitama</td>
-                <td data-i18n="s_tm4">Check Official Broadcast & Venue Notice (CST / EST / PST)</td>
-                <td data-i18n="s_t4">Lineup / Concert</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="table-wrap">
+            <table class="sched-table">
+              <thead>
+                <tr>
+                  <th data-i18n="th_date">Date</th>
+                  <th data-i18n="th_event">Event</th>
+                  <th data-i18n="th_time">Time (CST / EST / PST)</th>
+                  <th data-i18n="th_type">Type</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i18n="s_d1">January 2027 (All Month)</td>
+                  <td data-i18n="s_e1">No Confirmed A2O SOUL Group Events / Locations</td>
+                  <td>N/A</td>
+                  <td data-i18n="s_t1">Schedule Note</td>
+                </tr>
+                <tr>
+                  <td data-i18n="s_d2">January 3, 2027</td>
+                  <td data-i18n="s_e2">2027 Show! Music Core in JAPAN Round 1 Ticket Lottery Closes (Show is Mar 13–14, 2027 at Belluna Dome, Saitama)</td>
+                  <td data-i18n="s_tm2">Closes 11:59 PM (Official Ticketing Window)</td>
+                  <td data-i18n="s_t2">Ticketing Note</td>
+                </tr>
+                <tr>
+                  <td data-i18n="s_d3">January 6, 2027</td>
+                  <td data-i18n="s_e3">Zai's Birthday (Fan Celebration Date, Not a Group Event)</td>
+                  <td data-i18n="s_tm3">All Day</td>
+                  <td data-i18n="s_t3">Birthday Note</td>
+                </tr>
+                <tr>
+                  <td data-i18n="s_d4">March 13–14, 2027</td>
+                  <td data-i18n="s_e4">2027 Show! Music Core in JAPAN at Belluna Dome, Saitama</td>
+                  <td data-i18n="s_tm4">Check Official Broadcast & Venue Notice (CST / EST / PST)</td>
+                  <td data-i18n="s_t4">Lineup / Concert</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <img class="team-banner-img" data-team-idx="1" alt="A2O Soul group schedule photo" />
         </div>
       </section>
@@ -1326,14 +1515,17 @@
 
         <div class="card" id="panel-showcase">
           <h3 data-i18n="sc_h">Fan Art & Edit Showcase Wall (Every 2 Months)</h3>
-          <p data-i18n="sc_p">Show off your unofficial A2O SOUL fan art and edits every two months! Submissions are reviewed before going up on the wall, with zero money and zero giveaways.</p>
+          <p data-i18n="sc_p">Show off your unofficial A2O SOUL fan art and edits every two months! Submissions are emailed for review before going up on the wall, with zero money and zero giveaways.</p>
           <label for="artTitle" data-i18n="sc_lbl_t">Title / Concept</label>
           <input type="text" id="artTitle" placeholder="e.g., Crimson Stage Edit" />
           <label for="artCreator" data-i18n="sc_lbl_c">Your Nickname or @handle</label>
           <input type="text" id="artCreator" placeholder="Your nickname or handle" />
+          <label for="artLink" data-i18n="sc_lbl_l">Art / Edit Link (Optional)</label>
+          <input type="url" id="artLink" placeholder="https://..." />
           <label for="artNote" data-i18n="sc_lbl_n">Description / Edit Notes</label>
           <textarea id="artNote" placeholder="Tell us about your fan art or edit..."></textarea>
-          <button type="button" class="btn" id="addShowcaseBtn" data-i18n="sc_btn">Add to Showcase Wall</button>
+          <button type="button" class="btn" id="addShowcaseBtn" data-i18n="sc_btn">Send for Review & Add to Showcase Wall</button>
+          <div id="showcaseStatus" class="status-msg"></div>
           <div id="showcaseWall" class="grid-2" style="margin-top:14px;"></div>
         </div>
 
@@ -1381,7 +1573,7 @@
             <li data-i18n="rules_1">Be kind, respectful, and supportive across every tab and activity.</li>
             <li data-i18n="rules_2">Special Events Hub activities are strictly free—no money and no giveaways.</li>
             <li data-i18n="rules_3">Only official A2O SOUL news and trusted press appear in News—no fan-account rumor reposts.</li>
-            <li data-i18n="rules_4">Your fan profile stays saved locally in your own browser.</li>
+            <li data-i18n="rules_4">Your fan profile stays saved locally in your own browser, while email submissions route to kimmykimkimarin14@gmail.com for review.</li>
           </ul>
           <img class="team-banner-img" data-team-idx="4" alt="A2O Soul hub rules banner" />
         </div>
@@ -1396,6 +1588,9 @@
 
   <script>
     (function () {
+      const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+      const WEB3FORMS_KEY = "2ddcbead-310d-4ec7-9da7-f922bede0bd2";
+
       const MEMBERS = [
         { name: "Moon", role: "Leader, Visual", roleFr: "Leader, Visuel", birthday: "April 7, 2007", birthdayFr: "7 avril 2007", mbti: "INFP", group: "TikTok", pic: "https://kpopm.com/img/2026/10/Moon2-scaled_hu_eeefa5c8f45fabd1.webp" },
         { name: "Sora", role: "Main Dancer", roleFr: "Danseur principal", birthday: "July 30, 2007", birthdayFr: "30 juillet 2007", mbti: "INFP", group: "X", pic: "https://kpopm.com/img/2026/10/Sora2-scaled_hu_c309fd7d19f205fc.webp" },
@@ -1541,16 +1736,33 @@
         bday_celeb_pill: "1er janv. et 6 janv. • Projet fan gratuit",
         bday_celeb_title: "Anniversaires de Seoha (19 ans) et Zai (15 ans)",
         bday_celeb_sub: "Célèbre Seoha (1er janv. – 19 ans) et Zai (6 janv. – 15 ans) avec les fans au Canada (PST, CST, EST) et partout dans le monde !",
-        bday_celeb_form_h: "Envoyer un message d'anniversaire (Envoyé directement pour révision)",
-        bday_celeb_guide: "<strong>Règles :</strong> Reste bienveillant et positif • Aucune info personnelle (prénom, surnom ou pseudo fan uniquement—pas de nom de famille, adresse, téléphone ou école).",
+        bday_timeline_h: "Calendrier échelonné et révision par courriel",
+        bday_timeline_p: "Rien n'apparaît publiquement automatiquement—toutes les soumissions arrivent par courriel à <strong>kimmykimkimarin14@gmail.com</strong> pour validation avant d'être ajoutées au coffre-fort public.",
+        bday_tl_seoha: "<strong>Seoha (1er janv. – 19 ans) :</strong> Soumissions ouvertes le <strong>1er janvier</strong> ; après révision, publication du coffre-fort et récapitulatif <strong>1 à 2 jours après son anniversaire (vers le 2–3 janvier)</strong>.",
+        bday_tl_zai: "<strong>Zai (6 janv. – 15 ans) :</strong> Soumissions ouvertes le <strong>2 janvier</strong> (lendemain de l'anniversaire de Seoha) pour préparer et publier l'hommage complet <strong>le jour même du 6 janvier</strong>.",
+        bday_celeb_form_h: "1. Formulaire d'anniversaire et de bonté (Envoyé par courriel pour révision)",
+        bday_celeb_guide: "<strong>Règles :</strong> Reste bienveillant et positif • Aucune info personnelle (prénom, surnom ou pseudo fan uniquement—pas de nom de famille, adresse, téléphone ou école). Actions gratuites uniquement (aucun don requis).",
         bday_celeb_lbl_who: "Pour quel anniversaire est ce message ?",
         bday_opt_seoha: "Seoha — 1er janvier (19 ans)",
         bday_opt_zai: "Zai — 6 janvier (15 ans)",
         bday_opt_both: "Seoha et Zai tous les deux",
+        bday_lbl_region: "Ta région / fuseau horaire",
         bday_celeb_lbl_name: "Prénom, surnom ou pseudo fan (Aucune info personnelle)",
         bday_celeb_lbl_email: "Ton courriel (Facultatif)",
+        bday_lbl_media: "Lien fan-art ou clip vidéo / vocal multilingue (Facultatif)",
+        bday_lbl_act: "Action « 19 gestes pour Seoha » / « 15 gestes pour Zai » (Facultatif, gratuit)",
         bday_celeb_lbl_msg: "Message / Vœu d'anniversaire",
-        bday_celeb_btn: "Envoyer le message d'anniversaire",
+        bday_celeb_btn: "Envoyer par courriel pour révision",
+        bday_vault_h: "2. Coffre-fort d'anniversaire (Seoha et Zai par fuseau horaire)",
+        bday_vault_p: "Filtre les hommages approuvés par région (**PST, CST, EST et Global**) après révision.",
+        bday_acts_h: "3. Suivi « 19 gestes pour Seoha » et « 15 gestes pour Zai »",
+        bday_acts_p: "Bonnes actions gratuites et engagements communautaires (aucun don requis).",
+        bday_relay_h: "4. Relais mondial d'anniversaire sur 24 h (1er janv. et 6 janv.)",
+        bday_relay_p: "Vagues coordonnées selon les régions afin que les fans célèbrent ensemble.",
+        bday_shout_h: "5. Dédicaces communautaires et liens",
+        bday_shout_p: "Notes pour radios universitaires/communautaires et réactions de fans organisées par la communauté.",
+        bday_letters_borders_h: "6. Espace « Lettres au-delà des frontières »",
+        bday_letters_borders_p: "Espace prévu pour la vidéo ou le visuel multilingue final (anglais, français, coréen, mandarin, japonais et thaï).",
         sched_title: "Calendrier du groupe",
         sched_sub: "Prochaines dates d'A2O SOUL, fenêtres de billetterie et célébrations des fans en CST, EST et PST.",
         sched_h: "Calendrier officiel et dates clés",
@@ -1649,11 +1861,12 @@
         se_sub1: "Tous les 2 mois : Mur d'art et montages des fans",
         se_sub2: "20 juin et 20 décembre : Lettres des fans",
         sc_h: "Mur d'art et montages des fans (Tous les 2 mois)",
-        sc_p: "Partage tes créations et montages non officiels d'A2O SOUL tous les deux mois ! Les participations sont vérifiées avant publication, sans argent ni concours.",
+        sc_p: "Partage tes créations et montages non officiels d'A2O SOUL tous les deux mois ! Les participations sont envoyées par courriel pour révision avant publication, sans argent ni concours.",
         sc_lbl_t: "Titre / Concept",
         sc_lbl_c: "Ton surnom ou @identifiant",
+        sc_lbl_l: "Lien création / montage (Facultatif)",
         sc_lbl_n: "Description / Notes de montage",
-        sc_btn: "Ajouter au mur d'exposition",
+        sc_btn: "Envoyer pour révision et ajouter au mur",
         lt_h: "Lettres des fans à A2O Soul (20 juin et 20 décembre)",
         lt_p: "Chaque 20 juin et 20 décembre, choisis un membre ou tout le groupe, joins la photo d'une lettre manuscrite ou dessinée, ou personnalise ta carte ici avant publication sur X et Instagram.",
         lt_lbl_rec: "Choisir un membre ou le groupe",
@@ -1671,20 +1884,29 @@
         rules_1: "Sois bienveillant, respectueux et solidaire dans chaque onglet et activité.",
         rules_2: "Les activités du Hub événements spéciaux sont entièrement gratuites—sans argent ni concours.",
         rules_3: "Seules les actualités officielles d'A2O SOUL et médias fiables figurent dans Actualités—jamais de rumeurs de comptes fans.",
-        rules_4: "Ton profil fan reste enregistré localement dans ton navigateur."
+        rules_4: "Ton profil fan reste enregistré localement dans ton navigateur, tandis que les envois arrivent par courriel à kimmykimkimarin14@gmail.com."
       };
 
       const EN_TEXT = {};
       let currentLang = "en";
-      const STORAGE_KEY = "a2o_soul_fan_hub_v8";
+      const STORAGE_KEY = "a2o_soul_fan_hub_v9";
 
       const state = {
         profile: { nickname: "", username: "", social: "", bias: "Moon", tz: "America/Regina", pic: "" },
         shoutouts: [],
         selectedShoutouts: [],
         showcase: [
-          { title: "Midnight Signal Edit", creator: "@A2OSOULCANADA", note: "Deep navy and crimson concept edit." }
+          { title: "Midnight Signal Edit", creator: "@A2OSOULCANADA", link: "", note: "Deep navy and crimson concept edit." }
         ],
+        bdayVault: [
+          { member: "Seoha (Jan 1)", region: "CST", author: "@A2OSOULCANADA", message: "Happy 19th birthday Seoha! Wishing you warm stages and joyful moments.", mediaLink: "" },
+          { member: "Zai (Jan 6)", region: "EST", author: "@A2OSOULCANADA", message: "Happy 15th birthday Zai! Thank you for your bright energy.", mediaLink: "" }
+        ],
+        kindnessActs: [
+          { track: "19 Acts for Seoha", author: "@A2OSOULCANADA", deed: "Shared encouraging notes with fellow fans across timezones." },
+          { track: "15 Acts for Zai", author: "@A2OSOULCANADA", deed: "Helped new fans find official schedules and guides." }
+        ],
+        selectedVaultRegion: "ALL",
         biasVotes: {
           Moon: 0, Sora: 0, Seoha: 0, Teo: 0, Gaku: 0,
           June: 0, Hansung: 0, Lucien: 0, "See-one": 0, Alure: 0,
@@ -1722,6 +1944,28 @@
           }
         } catch (e) {}
         return url;
+      }
+
+      async function sendToWeb3Forms(subject, payloadFields) {
+        const fd = new FormData();
+        fd.append("access_key", WEB3FORMS_KEY);
+        fd.append("subject", subject);
+        fd.append("from_name", "A2O SOUL Canada Fan Hub");
+        fd.append("recipient_email", "kimmykimkimarin14@gmail.com");
+        Object.entries(payloadFields).forEach(([k, v]) => {
+          fd.append(k, String(v ?? ""));
+        });
+
+        try {
+          const res = await fetch(WEB3FORMS_ENDPOINT, {
+            method: "POST",
+            body: fd
+          });
+          const data = await res.json().catch(() => ({}));
+          return { ok: !!(res.ok && data.success), data };
+        } catch (err) {
+          return { ok: false, error: err };
+        }
       }
 
       function captureEnglishDefaults() {
@@ -1779,6 +2023,8 @@
         renderStandbyVotes();
         renderHomeShoutouts();
         renderShowcase();
+        renderBdayVault();
+        renderKindnessActs();
         refreshSignupStatus();
         updateLetterPreview();
         updateClocks();
@@ -1856,6 +2102,84 @@
             </div>
           `;
         }).join("");
+      }
+
+      function renderBdayVault() {
+        const list = document.getElementById("bdayVaultList");
+        if (!list) return;
+        const reg = state.selectedVaultRegion || "ALL";
+        const filtered = state.bdayVault.filter(item => reg === "ALL" || item.region === reg);
+        if (!filtered.length) {
+          list.innerHTML = `<p style="font-size:0.86rem;">No approved tributes in this region filter yet—submissions are reviewed by email first.</p>`;
+          return;
+        }
+        list.innerHTML = filtered.map(item => `
+          <div class="vault-entry">
+            <div class="meta-tag">${escapeHtml(item.member)} • ${escapeHtml(item.region)}</div>
+            <p style="margin-bottom:4px;"><strong>${escapeHtml(item.author)}:</strong> "${escapeHtml(item.message)}"</p>
+            ${item.mediaLink ? `<p style="margin-bottom:0; font-size:0.82rem;"><a href="${escapeAttr(item.mediaLink)}" target="_blank" rel="noopener noreferrer">View linked art / clip ↗</a></p>` : ""}
+          </div>
+        `).join("");
+      }
+
+      function renderKindnessActs() {
+        const list = document.getElementById("kindnessActsList");
+        if (!list) return;
+        list.innerHTML = state.kindnessActs.map(act => `
+          <div class="vault-entry">
+            <div class="meta-tag">${escapeHtml(act.track)}</div>
+            <p style="margin-bottom:0;"><strong>${escapeHtml(act.author)}:</strong> ${escapeHtml(act.deed)}</p>
+          </div>
+        `).join("");
+      }
+
+      async function handleBirthdayFormSubmit(e) {
+        e.preventDefault();
+        const status = document.getElementById("bdayFormStatus");
+        const member = document.getElementById("bdayMember").value;
+        const regionRaw = document.getElementById("bdayRegion").value;
+        const regionShort = regionRaw.startsWith("PST") ? "PST"
+          : regionRaw.startsWith("CST") ? "CST"
+          : regionRaw.startsWith("EST") ? "EST"
+          : "Global";
+        const name = document.getElementById("bdayFanName").value.trim();
+        const email = document.getElementById("bdayFanEmail").value.trim();
+        const mediaLink = document.getElementById("bdayMediaLink").value.trim();
+        const kindAct = document.getElementById("bdayKindAct").value.trim();
+        const message = document.getElementById("bdayFanMessage").value.trim();
+
+        if (!name || !message) return;
+
+        status.textContent = currentLang === "fr"
+          ? "Envoi vers la boîte de révision..."
+          : "Sending submission to your review email...";
+
+        const sent = await sendToWeb3Forms("New A2O SOUL Birthday & Kindness Submission", {
+          Birthday: member,
+          Region: regionRaw,
+          "Fan Name or Handle": name,
+          email: email || "Not provided",
+          "Fan Art or Clip Link": mediaLink || "None",
+          "Act of Kindness": kindAct || "None",
+          "Birthday Message": message
+        });
+
+        if (kindAct) {
+          const trackLabel = member.includes("Zai") ? "15 Acts for Zai" : "19 Acts for Seoha";
+          state.kindnessActs.unshift({ track: trackLabel, author: name, deed: kindAct });
+          persistState();
+          renderKindnessActs();
+        }
+
+        status.textContent = sent.ok
+          ? (currentLang === "fr"
+            ? "Envoyé ! Ton message est arrivé par courriel pour révision avant publication."
+            : "Sent! Your submission was emailed for manual review before any public posting.")
+          : (currentLang === "fr"
+            ? "Enregistré localement (vérifie la clé Web3Forms si tu es hors ligne)."
+            : "Recorded locally (check network/Web3Forms key if testing offline).");
+
+        e.target.reset();
       }
 
       function buildBiasButtons() {
@@ -1947,7 +2271,7 @@
         }).join("");
       }
 
-      function submitFandomNote() {
+      async function submitFandomNote() {
         const note = document.getElementById("fandomPreLaunchNote").value.trim();
         const msg = document.getElementById("fandomNoteMsg");
         const isFr = currentLang === "fr";
@@ -1955,7 +2279,11 @@
           msg.textContent = isFr ? "Écris une suggestion ou dédicace avant d'envoyer." : "Type a pre-launch suggestion or shout-out note before sending.";
           return;
         }
-        msg.textContent = isFr ? "Merci ! Ton message avant lancement a bien été enregistré." : "Thanks! Your pre-launch fandom note has been recorded for review.";
+        await sendToWeb3Forms("New Fandom Name Pre-Launch Note", {
+          "Pre-Launch Note": note,
+          "Fan Handle": state.profile.username || "Anonymous"
+        });
+        msg.textContent = isFr ? "Merci ! Ton message a bien été envoyé pour révision." : "Thanks! Your pre-launch fandom note has been emailed for review.";
         document.getElementById("fandomPreLaunchNote").value = "";
       }
 
@@ -1982,6 +2310,8 @@
         refreshSignupStatus();
         renderHomeShoutouts();
         renderShowcase();
+        renderBdayVault();
+        renderKindnessActs();
         buildBiasButtons();
         renderBiasGraph();
         renderVibeResults();
@@ -2116,7 +2446,7 @@
         }
       }
 
-      function addShoutoutEntry() {
+      async function addShoutoutEntry() {
         const name = document.getElementById("soName").value.trim();
         const bias = document.getElementById("soBias").value;
         const num = document.getElementById("soNum").value.trim();
@@ -2128,18 +2458,29 @@
             : "Please fill in your nickname/name, bias, and why you want a shout-out.";
           return;
         }
-        state.shoutouts.push({
+        const entry = {
           name,
           bias,
           num: num || "-",
           why,
           username: state.profile.username || "@fan",
           pic: state.profile.pic || "Default Avatar"
-        });
+        };
+        state.shoutouts.push(entry);
         persistState();
+
+        await sendToWeb3Forms("New Weekly Shout-Out Entry", {
+          Name: name,
+          Username: entry.username,
+          Bias: bias,
+          "Favorite Number": entry.num,
+          "Profile Pic": entry.pic,
+          Reason: why
+        });
+
         document.getElementById("shoutoutMsg").textContent = isFr
-          ? `Ta participation est enregistrée (${state.shoutouts.length} au total cette ronde).`
-          : `Your shout-out entry is in (${state.shoutouts.length} total this round).`;
+          ? `Ta participation est envoyée par courriel et enregistrée (${state.shoutouts.length} au total cette ronde).`
+          : `Your shout-out entry is emailed for review and recorded (${state.shoutouts.length} total this round).`;
         document.getElementById("soName").value = "";
         document.getElementById("soNum").value = "";
         document.getElementById("soWhy").value = "";
@@ -2174,7 +2515,7 @@
         `).join("");
       }
 
-      function submitSuggestion() {
+      async function submitSuggestion() {
         const txt = document.getElementById("sugText").value.trim();
         const fb = document.getElementById("sugFeedback");
         const blocked = ["stupid", "idiot", "hate you", "trash", "dumb", "shut up"];
@@ -2192,8 +2533,14 @@
             : "Filtered out: Please keep suggestions respectful and constructive.";
           return;
         }
+
+        await sendToWeb3Forms("New Fan Hub Suggestion", {
+          Suggestion: txt,
+          "Fan Handle": state.profile.username || "Anonymous"
+        });
+
         fb.className = "status-msg";
-        fb.textContent = isFr ? "Merci pour ton idée ! Ta suggestion est en attente de révision." : "Thanks for sharing! Your suggestion is queued for review.";
+        fb.textContent = isFr ? "Merci pour ton idée ! Ta suggestion a été envoyée par courriel pour révision." : "Thanks for sharing! Your suggestion has been emailed for review.";
         document.getElementById("sugText").value = "";
       }
 
@@ -2217,10 +2564,19 @@
         document.getElementById("submitCollabBtn").addEventListener("click", submitCollabApp);
       }
 
-      function submitCollabApp() {
+      async function submitCollabApp() {
+        const answers = {};
+        for (let i = 0; i < 9; i++) {
+          const el = document.getElementById("collabQ" + i);
+          const lbl = document.querySelector(`label[for="collabQ${i}"]`);
+          answers[lbl ? lbl.textContent : `Q${i + 1}`] = el ? el.value.trim() : "";
+        }
+
+        await sendToWeb3Forms("New Collab Application", answers);
+
         document.getElementById("collabMsg").textContent = currentLang === "fr"
-          ? "Ta candidature collab a bien été enregistrée pour révision ! Un gagnant toutes les deux semaines obtient un onglet invité d'une semaine."
-          : "Your collab application has been recorded for review! One winner every two weeks gets a 1-week guest tab.";
+          ? "Ta candidature collab a bien été envoyée par courriel pour révision !"
+          : "Your collab application has been emailed for review! One winner every two weeks gets a 1-week guest tab.";
       }
 
       function setMerchColor(hex) {
@@ -2318,16 +2674,31 @@
         document.getElementById("panel-letters").style.display = which === "letters" ? "block" : "none";
       }
 
-      function addShowcaseItem() {
+      async function addShowcaseItem() {
         const title = document.getElementById("artTitle").value.trim();
         const creator = document.getElementById("artCreator").value.trim();
+        const link = document.getElementById("artLink").value.trim();
         const note = document.getElementById("artNote").value.trim();
+        const status = document.getElementById("showcaseStatus");
         if (!title || !creator) return;
-        state.showcase.unshift({ title, creator, note });
+
+        state.showcase.unshift({ title, creator, link, note });
         persistState();
         renderShowcase();
+
+        await sendToWeb3Forms("New Bi-Monthly Showcase Submission", {
+          Title: title,
+          Creator: creator,
+          "Art / Edit Link": link || "None",
+          Notes: note || "None"
+        });
+
+        status.textContent = currentLang === "fr"
+          ? "Envoyé par courriel pour révision et ajouté au mur local !"
+          : "Emailed for review and added to your showcase wall preview!";
         document.getElementById("artTitle").value = "";
         document.getElementById("artCreator").value = "";
+        document.getElementById("artLink").value = "";
         document.getElementById("artNote").value = "";
       }
 
@@ -2338,6 +2709,7 @@
           <div class="card">
             <h3>${escapeHtml(item.title)}</h3>
             <p><strong>${isFr ? "Par :" : "By:"}</strong> ${escapeHtml(item.creator)}</p>
+            ${item.link ? `<p><a href="${escapeAttr(item.link)}" target="_blank" rel="noopener noreferrer">Open Link ↗</a></p>` : ""}
             <p>${escapeHtml(item.note || "")}</p>
           </div>
         `).join("");
@@ -2373,11 +2745,22 @@
           : "Your customized letter preview will appear here as you type.");
       }
 
-      function submitLetterForReview() {
+      async function submitLetterForReview() {
         updateLetterPreview();
+        const rec = document.getElementById("letterRecipient").value;
+        const theme = document.getElementById("letterTheme").value;
+        const body = document.getElementById("letterBody").value.trim();
+
+        await sendToWeb3Forms("New Fan Letter Submission (June 20 / Dec 20)", {
+          Recipient: rec,
+          "Card Style": theme,
+          "Fan Handle": state.profile.username || "Anonymous",
+          Letter: body || "(Preview only)"
+        });
+
         document.getElementById("letterStatus").textContent = currentLang === "fr"
-          ? "Ta lettre est prête pour la révision avant publication sur @A2OSOULCANADA (X et Instagram) !"
-          : "Your letter is ready for review before posting to @A2OSOULCANADA on X and Instagram!";
+          ? "Ta lettre a été envoyée par courriel pour révision avant publication sur @A2OSOULCANADA !"
+          : "Your letter has been emailed for review before posting to @A2OSOULCANADA on X and Instagram!";
       }
 
       function bindEvents() {
@@ -2399,6 +2782,16 @@
         });
 
         document.getElementById("saveProfileBtn").addEventListener("click", saveProfile);
+        document.getElementById("bdayWeb3Form").addEventListener("submit", handleBirthdayFormSubmit);
+        document.querySelectorAll("#vaultRegionFilters .choice-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.selectedVaultRegion = btn.getAttribute("data-vault-region");
+            document.querySelectorAll("#vaultRegionFilters .choice-btn").forEach(b => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            renderBdayVault();
+          });
+        });
+
         document.getElementById("addShoutoutBtn").addEventListener("click", addShoutoutEntry);
         document.getElementById("pickShoutoutBtn").addEventListener("click", pickRandomFiveShoutouts);
         document.getElementById("submitSugBtn").addEventListener("click", submitSuggestion);

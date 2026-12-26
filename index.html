@@ -3,2074 +3,1957 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome to the A2O SOUL Fan Hub | @A2OSOULCANADA</title>
+  <title>Welcome to the A2O SOUL Fan Hub • @A2OSOULCANADA</title>
   <style>
     :root {
-      --bg-navy: #0D1B2A;
-      --bg-navy-elevated: #14263B;
-      --accent-crimson: #C8102E;
-      --accent-crimson-hover: #A80D26;
-      --pure-white: #FFFFFF;
-      --soft-gray: #CBD5E1;
-      --text-main: #0F172A;
+      --navy: #0D1B2A;
+      --navy-2: #16283D;
+      --navy-3: #1E3550;
+      --crimson: #C8102E;
+      --crimson-dark: #9E0B23;
+      --white: #FFFFFF;
+      --gray-light: #CBD5E1;
+      --gray-soft: #F1F5F9;
+      --text-dark: #0F172A;
       --text-muted: #475569;
-      --card-bg: #FFFFFF;
-      --card-border: #CBD5E1;
-      --sidebar-width: 280px;
-      --header-height: 68px;
+      --accent: #C8102E;
+      --accent-soft: rgba(200, 16, 46, 0.14);
+      --border: #CBD5E1;
       --radius: 14px;
-      --shadow: 0 10px 25px rgba(13, 27, 42, 0.14);
+      --shadow: 0 8px 24px rgba(13, 27, 42, 0.14);
     }
 
-    body.birthday-theme-active {
-      --bg-navy: var(--bday-bg, #1B263B);
-      --accent-crimson: var(--bday-accent, #C8102E);
-      --accent-crimson-hover: var(--bday-accent-hover, #9E0B22);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #F1F5F9;
-      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--navy);
+      color: var(--text-dark);
       line-height: 1.55;
       min-height: 100vh;
-      overflow-x: hidden;
     }
 
-    /* Top Header */
+    /* Top Bar */
     .topbar {
-      position: fixed;
+      background: var(--navy);
+      color: var(--white);
+      border-bottom: 2px solid var(--accent);
+      position: sticky;
       top: 0;
-      left: 0;
-      right: 0;
-      height: var(--header-height);
-      background: var(--bg-navy);
-      color: var(--pure-white);
+      z-index: 100;
+      padding: 10px 16px;
+    }
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 0 14px;
-      z-index: 1200;
-      border-bottom: 3px solid var(--accent-crimson);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
     }
-
-    .topbar-left {
+    .brand-block {
       display: flex;
       align-items: center;
       gap: 10px;
-      min-width: 0;
+      flex-wrap: wrap;
     }
-
-    .menu-toggle {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--pure-white);
-      border: 1px solid rgba(203, 213, 225, 0.35);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.95rem;
+    .brand-badge {
+      background: var(--accent);
+      color: var(--white);
       font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--gray-light);
+    }
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .clock-pill {
+      background: var(--navy-2);
+      border: 1px solid rgba(203, 213, 225, 0.28);
+      color: var(--white);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .lang-group {
+      display: inline-flex;
+      background: var(--navy-2);
+      border: 1px solid rgba(203, 213, 225, 0.28);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .lang-btn {
+      background: transparent;
+      color: var(--gray-light);
+      border: none;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: var(--white);
+    }
+    .bell-btn {
+      background: var(--navy-2);
+      color: var(--white);
+      border: 1px solid rgba(203, 213, 225, 0.35);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      white-space: nowrap;
     }
-
-    .menu-toggle:hover {
-      background: rgba(255, 255, 255, 0.18);
+    .bell-btn:hover { border-color: var(--white); }
+    .bell-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FACC15;
+      display: inline-block;
     }
-
-    .brand-block {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .brand-title {
-      font-size: 0.98rem;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-sub {
-      font-size: 0.74rem;
-      color: var(--soft-gray);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .cst-pill {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(203, 213, 225, 0.3);
-      color: var(--pure-white);
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .lang-select {
-      background: var(--pure-white);
-      color: var(--bg-navy);
-      border: none;
-      border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .bell-wrap {
-      position: relative;
-    }
-
-    .bell-btn {
-      background: var(--accent-crimson);
-      color: var(--pure-white);
-      border: none;
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      position: relative;
-    }
-
-    .bell-btn:hover {
-      background: var(--accent-crimson-hover);
-    }
-
-    .bell-badge {
-      background: var(--pure-white);
-      color: var(--accent-crimson);
-      font-size: 0.68rem;
-      font-weight: 900;
-      padding: 1px 6px;
-      border-radius: 999px;
-    }
-
     .bell-dropdown {
       display: none;
       position: absolute;
       right: 0;
-      top: calc(100% + 8px);
-      width: min(340px, 90vw);
-      background: var(--pure-white);
-      color: var(--text-main);
-      border: 1px solid var(--card-border);
+      top: 44px;
+      width: 340px;
+      max-width: 92vw;
+      background: var(--white);
+      color: var(--text-dark);
+      border: 2px solid var(--accent);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       padding: 14px;
-      z-index: 1500;
+      z-index: 200;
     }
-
-    .bell-dropdown.open {
-      display: block;
-    }
-
-    .bell-item {
-      padding: 10px;
-      border-radius: 10px;
-      background: #F8FAFC;
-      border-left: 4px solid var(--accent-crimson);
+    .bell-dropdown.open { display: block; }
+    .bell-dropdown h4 {
+      color: var(--navy);
       margin-bottom: 8px;
-      font-size: 0.85rem;
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .bell-item {
+      font-size: 0.84rem;
+      padding: 8px;
+      border-radius: 8px;
+      background: var(--gray-soft);
+      margin-bottom: 8px;
+      border-left: 3px solid var(--accent);
     }
 
-    .bell-item:last-child {
-      margin-bottom: 0;
+    /* Layout */
+    .shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 18px;
+      padding: 18px 16px 40px;
+    }
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; }
     }
 
-    /* Layout Shell */
-    .app-shell {
-      display: flex;
-      padding-top: var(--header-height);
-      min-height: 100vh;
-    }
-
-    .sidebar-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      top: var(--header-height);
-      background: rgba(13, 27, 42, 0.55);
-      z-index: 1050;
-    }
-
-    .sidebar-backdrop.open {
-      display: block;
-    }
-
+    /* Sidebar Tabs */
     .sidebar {
-      width: var(--sidebar-width);
-      background: var(--bg-navy);
-      color: var(--pure-white);
-      position: fixed;
-      top: var(--header-height);
-      bottom: 0;
-      left: 0;
+      background: var(--navy-2);
+      border: 1px solid rgba(203, 213, 225, 0.22);
+      border-radius: var(--radius);
+      padding: 12px;
+      align-self: start;
+      position: sticky;
+      top: 66px;
+      max-height: calc(100vh - 84px);
       overflow-y: auto;
-      padding: 14px 10px 28px;
-      transition: transform 0.25s ease, width 0.25s ease;
-      z-index: 1100;
-      border-right: 1px solid rgba(203, 213, 225, 0.2);
     }
-
-    .sidebar.closed {
-      transform: translateX(-100%);
+    @media (max-width: 960px) {
+      .sidebar { position: static; max-height: none; }
     }
-
-    .sidebar-section-label {
+    .sidebar-label {
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--soft-gray);
-      padding: 8px 10px 6px;
-      font-weight: 800;
+      color: var(--gray-light);
+      padding: 4px 10px 8px;
+      font-weight: 700;
     }
-
-    .tab-nav-btn {
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    @media (max-width: 960px) {
+      .nav-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 6px;
+      }
+    }
+    .tab-btn {
       width: 100%;
       text-align: left;
       background: transparent;
-      color: #E2E8F0;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.88rem;
+      color: var(--gray-light);
+      border: 1px solid transparent;
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 3px;
-      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+      transition: 0.15s;
     }
-
-    .tab-nav-btn:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--pure-white);
-    }
-
-    .tab-nav-btn.active {
-      background: var(--accent-crimson);
-      color: var(--pure-white);
-      font-weight: 800;
-    }
-
-    .tab-num {
-      font-size: 0.75rem;
-      opacity: 0.8;
-      min-width: 22px;
-    }
-
-    .main-content {
-      flex: 1;
-      margin-left: var(--sidebar-width);
-      padding: 20px;
-      max-width: 100%;
-      transition: margin-left 0.25s ease;
-    }
-
-    body.sidebar-collapsed .main-content {
-      margin-left: 0;
-    }
-
     @media (max-width: 960px) {
-      .sidebar {
-        transform: translateX(-100%);
-      }
-      .sidebar.open {
-        transform: translateX(0);
-      }
-      .main-content,
-      body.sidebar-collapsed .main-content {
-        margin-left: 0;
-        padding: 14px;
-      }
-      .cst-pill {
-        display: none;
-      }
+      .tab-btn { width: auto; flex: 0 0 auto; }
+    }
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .tab-num {
+      font-size: 0.72rem;
+      opacity: 0.75;
+      min-width: 18px;
     }
 
-    /* Hero Banner */
-    .hero-banner {
-      background: linear-gradient(135deg, var(--bg-navy) 0%, #1E3A5F 100%);
-      color: var(--pure-white);
+    /* Main Content */
+    .main-panel {
+      background: var(--white);
       border-radius: var(--radius);
       padding: 22px;
-      margin-bottom: 18px;
-      border: 1px solid var(--card-border);
       box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      min-width: 0;
     }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
 
-    .hero-top-row {
+    .hero-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-3) 100%);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      border-left: 6px solid var(--accent);
+    }
+    .hero-banner h1 { font-size: 1.5rem; margin-bottom: 6px; }
+    .hero-banner p { color: var(--gray-light); font-size: 0.92rem; }
+
+    .section-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--gray-soft);
     }
-
-    .hero-badge {
-      background: var(--accent-crimson);
-      color: var(--pure-white);
+    .section-head h2 {
+      color: var(--navy);
+      font-size: 1.3rem;
+    }
+    .pill-tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
       font-size: 0.76rem;
-      font-weight: 800;
-      padding: 4px 10px;
+      font-weight: 700;
+      padding: 3px 10px;
       border-radius: 999px;
-      display: inline-block;
-    }
-
-    .hero-title {
-      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
-      font-weight: 900;
-      margin-bottom: 6px;
-    }
-
-    .hero-desc {
-      color: var(--soft-gray);
-      font-size: 0.94rem;
-      max-width: 820px;
-    }
-
-    .theme-sim-bar {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(203, 213, 225, 0.22);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
-      color: var(--soft-gray);
-    }
-
-    /* Panels & Cards */
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
     }
 
     .card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
-
-    .card-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--bg-navy);
-      margin-bottom: 8px;
+    .card-soft {
+      background: var(--gray-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
     }
-
-    .muted {
-      color: var(--text-muted);
+    .coming-soon-box {
+      background: #FFFBEB;
+      border: 1.5px dashed #D97706;
+      color: #78350F;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
       font-size: 0.9rem;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .grid-members {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 12px;
-    }
-
-    .member-card {
-      border: 1px solid var(--card-border);
+    .group-photo-box {
+      margin: 14px 0;
       border-radius: 12px;
-      padding: 12px;
-      background: #FFFFFF;
-      border-top: 5px solid var(--accent-crimson);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--navy);
+    }
+    .group-photo-box img {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      display: block;
+    }
+    .group-photo-cap {
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      color: var(--gray-light);
+      background: var(--navy-2);
     }
 
-    .member-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
+    /* Member Cards */
+    .member-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--white);
       display: flex;
+      flex-direction: column;
+    }
+    .member-top-bar { height: 7px; width: 100%; }
+    .member-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background: var(--navy-2);
+    }
+    .member-body { padding: 12px; flex: 1; }
+    .member-name { font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+    .member-meta { font-size: 0.83rem; color: var(--text-muted); margin-top: 4px; }
+    .color-chip {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      color: #FFFFFF;
-      margin-bottom: 8px;
-      font-size: 0.95rem;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--gray-soft);
+      border: 1px solid var(--border);
+    }
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.25);
     }
 
-    /* Form Controls & Buttons */
+    /* Forms & Buttons */
     label {
       display: block;
       font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--bg-navy);
+      font-weight: 600;
+      color: var(--navy);
       margin-bottom: 4px;
       margin-top: 10px;
     }
-
     input[type="text"],
     input[type="number"],
+    input[type="email"],
     input[type="url"],
     select,
     textarea {
       width: 100%;
       padding: 9px 11px;
-      border: 1px solid #94A3B8;
-      border-radius: 9px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       font-size: 0.9rem;
       font-family: inherit;
-      background: #FFFFFF;
-      color: var(--text-main);
+      background: var(--white);
     }
-
-    textarea {
-      min-height: 84px;
-      resize: vertical;
-    }
-
+    textarea { min-height: 84px; resize: vertical; }
     .btn {
-      background: var(--bg-navy);
-      color: var(--pure-white);
+      background: var(--accent);
+      color: var(--white);
       border: none;
-      border-radius: 9px;
-      padding: 9px 14px;
-      font-size: 0.86rem;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 8px;
+      margin-top: 10px;
       margin-right: 6px;
     }
-
-    .btn:hover {
-      opacity: 0.92;
+    .btn:hover { opacity: 0.92; }
+    .btn-secondary {
+      background: var(--navy);
+      color: var(--white);
     }
-
-    .btn-crimson {
-      background: var(--accent-crimson);
-    }
-
-    .btn-crimson:hover {
-      background: var(--accent-crimson-hover);
-    }
-
     .btn-outline {
-      background: #FFFFFF;
-      color: var(--bg-navy);
-      border: 1px solid var(--bg-navy);
+      background: var(--white);
+      color: var(--navy);
+      border: 1px solid var(--navy);
     }
 
-    .coming-soon-box {
-      background: #FEF3C7;
-      border: 1px dashed #D97706;
-      color: #78350F;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .preview-box {
-      background: #F8FAFC;
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 14px;
+    /* SOUL Passport Designer */
+    .passport-preview {
+      border-radius: 16px;
+      padding: 20px;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
       margin-top: 12px;
-      white-space: pre-wrap;
-      font-size: 0.88rem;
+      box-shadow: var(--shadow);
+    }
+    .passport-border-classic { border: 3px solid rgba(255,255,255,0.75); }
+    .passport-border-dashed { border: 3px dashed rgba(255,255,255,0.85); }
+    .passport-border-double { border: 5px double rgba(255,255,255,0.9); }
+    .stamp-chip {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin: 4px 4px 0 0;
     }
 
-    .passport-card {
+    /* Kindness Acts Grid (Unnumbered) */
+    .act-card {
+      background: var(--gray-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .act-card.done {
+      background: #ECFDF5;
+      border-color: #10B981;
+    }
+
+    /* Global Soul Map */
+    .globe-stage {
+      background: radial-gradient(circle at 35% 30%, #1E3A5F, #09121C 75%);
       border-radius: 16px;
       padding: 18px;
-      border: 3px solid var(--accent-crimson);
-      background: #FFFFFF;
-      margin-top: 12px;
-    }
-
-    .passport-card.pattern-dots {
-      background-image: radial-gradient(#CBD5E1 1.25px, transparent 1.25px);
-      background-size: 16px 16px;
-    }
-
-    .passport-card.pattern-grid {
-      background-image: linear-gradient(to right, #E2E8F0 1px, transparent 1px),
-        linear-gradient(to bottom, #E2E8F0 1px, transparent 1px);
-      background-size: 18px 18px;
-    }
-
-    .passport-card.pattern-stripes {
-      background-image: repeating-linear-gradient(
-        45deg,
-        rgba(203, 213, 225, 0.25),
-        rgba(203, 213, 225, 0.25) 8px,
-        transparent 8px,
-        transparent 16px
-      );
-    }
-
-    /* Globe & Merch Canvas */
-    .globe-stage {
-      position: relative;
-      width: 240px;
-      height: 240px;
-      margin: 12px auto;
-      border-radius: 50%;
-      background: radial-gradient(circle at 32% 30%, #3B82F6 0%, #1D4ED8 48%, #0D1B2A 100%);
-      box-shadow: inset -18px -18px 35px rgba(0, 0, 0, 0.55), 0 12px 24px rgba(13, 27, 42, 0.25);
-      overflow: hidden;
-      cursor: grab;
-      user-select: none;
-      touch-action: none;
-    }
-
-    .globe-stage:active {
-      cursor: grabbing;
-    }
-
-    .globe-grid {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background-image: repeating-linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.14) 0 1px,
-          transparent 1px 30px
-        ),
-        repeating-linear-gradient(
-          0deg,
-          rgba(255, 255, 255, 0.14) 0 1px,
-          transparent 1px 30px
-        );
-      transition: transform 0.08s linear;
-    }
-
-    .globe-pin {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      background: #EF4444;
-      border: 2px solid #FFFFFF;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
-    }
-
-    .merch-canvas-wrap {
-      display: flex;
-      justify-content: center;
+      color: var(--white);
+      display: grid;
+      grid-template-columns: minmax(260px, 360px) 1fr;
+      gap: 18px;
       align-items: center;
+    }
+    @media (max-width: 820px) {
+      .globe-stage { grid-template-columns: 1fr; }
+    }
+    #globeCanvas {
+      width: 100%;
+      max-width: 340px;
+      height: 340px;
+      margin: 0 auto;
+      display: block;
+      cursor: grab;
+      border-radius: 50%;
+    }
+    #globeCanvas:active { cursor: grabbing; }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--gray-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.25s;
+    }
+
+    .summary-out {
+      background: var(--navy);
+      color: var(--gray-light);
       padding: 12px;
-      background: #F8FAFC;
-      border-radius: 12px;
-      border: 1px solid var(--card-border);
-    }
-
-    canvas.merch-canvas {
-      max-width: 100%;
-      height: auto;
       border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      margin-top: 10px;
     }
-
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      background: var(--bg-navy);
-      color: var(--pure-white);
-      border-left: 4px solid var(--accent-crimson);
-      padding: 10px 14px;
-      border-radius: 10px;
+    table {
+      width: 100%;
+      border-collapse: collapse;
       font-size: 0.85rem;
-      font-weight: 700;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 2000;
+      margin-top: 8px;
     }
-
-    .toast.show {
-      opacity: 1;
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
     }
+    th { background: var(--gray-soft); color: var(--navy); }
   </style>
 </head>
 <body>
+  <!-- TOP BAR -->
   <header class="topbar">
-    <div class="topbar-left">
-      <button type="button" class="menu-toggle" id="sidebarToggleBtn" aria-label="Toggle Tabs Sidebar">
-        <span>☰</span>
-        <span data-i18n="menu_label">Tabs</span>
-      </button>
+    <div class="topbar-inner">
       <div class="brand-block">
-        <div class="brand-title" data-i18n="welcome_title">Welcome to the A2O SOUL Fan Hub</div>
-        <div class="brand-sub" data-i18n="fan_hub_sub">@A2OSOULCANADA • Independent Fan Space</div>
+        <span class="brand-badge">@A2OSOULCANADA</span>
+        <span class="brand-title" data-i18n="welcomeTitle">Welcome to the A2O SOUL Fan Hub</span>
+        <span class="brand-sub" data-i18n="unofficialNote">Independent fan hub • Not affiliated with A2O Entertainment</span>
       </div>
-    </div>
-
-    <div class="topbar-right">
-      <div class="cst-pill" id="cstClockPill">CST: --:--:--</div>
-      <select class="lang-select" id="langSelect" aria-label="Select Language">
-        <option value="en" selected>EN</option>
-        <option value="fr">FR</option>
-        <option value="ko">KO</option>
-        <option value="pt">PT</option>
-      </select>
-      <div class="bell-wrap">
-        <button type="button" class="bell-btn" id="bellBtn" aria-label="Notifications">
+      <div class="topbar-controls">
+        <div class="clock-pill" id="cstClock">Canada (CST): --:--:--</div>
+        <div class="lang-group" role="group" aria-label="Language Selector">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="ko">KO</button>
+          <button type="button" class="lang-btn" data-lang="pt">PT</button>
+        </div>
+        <button type="button" class="bell-btn" id="bellToggle" aria-expanded="false">
           <span>🔔</span>
-          <span class="bell-badge">2</span>
+          <span class="bell-dot"></span>
+          <span data-i18n="alertsLabel">Alerts</span>
         </button>
+
         <div class="bell-dropdown" id="bellDropdown">
-          <div class="bell-item">
-            <strong data-i18n="kahoot_alert_title">Bi-Weekly Saturday Kahoot Reminder</strong>
-            <p data-i18n="kahoot_alert_body">Every second Saturday! Watch for the pre-game post and nickname-only signup reminder so you don't miss out.</p>
+          <h4 data-i18n="alertsHeading">Fan Alerts &amp; Reminders</h4>
+          <div class="bell-item" id="bellProfileStatus">
+            Start your Fan Profile to save your bias and time zone—or welcome back if you already signed up!
           </div>
           <div class="bell-item">
-            <strong data-i18n="launch_alert_title">January Launch & Birthday Switch</strong>
-            <p data-i18n="launch_alert_body">Default hub colors stay active on Jan 1 (Seoha's birthday), and the birthday week color theme switch starts Jan 6 (Zai's birthday).</p>
+            <strong>Bi-Weekly Saturday Kahoot:</strong> Runs every second Saturday! Pre-game post drops 30–60 min before on Home, X, IG &amp; TikTok.
+          </div>
+          <div class="bell-item">
+            <strong>Schedule Reminders:</strong> Weekly Shout-Outs open Saturdays at 12:00 PM CST; Collab Apps open every 2nd Tuesday at 12:00 PM CST.
+          </div>
+          <div class="bell-item">
+            <strong>Birthday Theme Switch:</strong> Default colors stay on Jan 1 (Seoha's birthday); automatic birthday week colors begin Jan 6 (Zai's birthday).
           </div>
         </div>
       </div>
     </div>
   </header>
 
-  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="shell">
+    <!-- SIDEBAR TABS -->
+    <nav class="sidebar" aria-label="Fan Hub Navigation">
+      <div class="sidebar-label" data-i18n="navLabel">Hub Tabs</div>
+      <div class="nav-list" id="navList"></div>
+    </nav>
 
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-section-label" data-i18n="sidebar_heading">Launch-Active Tabs (1–27)</div>
-      <nav id="sidebarNav"></nav>
-    </aside>
-
-    <main class="main-content" id="mainContent">
-      <section class="hero-banner">
-        <div class="hero-top-row">
-          <span class="hero-badge" data-i18n="fan_badge">@A2OSOULCANADA • FAN PERSPECTIVE</span>
-          <span class="muted" style="color:#E2E8F0;" id="activeThemeStatus">Theme: Default Hub (Jan 1 Active)</span>
+    <!-- MAIN PANEL -->
+    <main class="main-panel">
+      <!-- 1. HOME -->
+      <section class="tab-section active" data-tab="home">
+        <div class="hero-banner">
+          <h1 data-i18n="heroHeading">Welcome to the A2O SOUL Fan Hub</h1>
+          <p data-i18n="heroSub">An independent Canadian fan hub dedicated to A2O SOUL and its 15 members across X and Instagram (@A2OSOULCANADA), built for fans in Canada (CST, EST, PST) and supporters worldwide.</p>
         </div>
-        <h1 class="hero-title" data-i18n="welcome_title">Welcome to the A2O SOUL Fan Hub</h1>
-        <p class="hero-desc" data-i18n="hero_desc">
-          Your fan-made space to celebrate A2O SOUL together, keep track of your Soul Points and SOUL Passport stamps, join fun community activities, and export clean summaries whenever you want.
-        </p>
-        <div class="theme-sim-bar">
-          <span data-i18n="theme_sim_label">Birthday Theme Switch Preview (Starts Jan 6):</span>
-          <button type="button" class="btn btn-outline" style="padding:5px 10px;font-size:0.78rem;margin:0;" onclick="setThemeMode('default')" data-i18n="theme_default_btn">Jan 1 Default</button>
-          <button type="button" class="btn btn-crimson" style="padding:5px 10px;font-size:0.78rem;margin:0;" onclick="setThemeMode('zai')" data-i18n="theme_zai_btn">Jan 6+ Zai Week</button>
-          <button type="button" class="btn btn-outline" style="padding:5px 10px;font-size:0.78rem;margin:0;" onclick="setThemeMode('seoha_week')" data-i18n="theme_member_btn">Member Week Preview</button>
+
+        <div class="card-soft">
+          <strong>Birthday Week Color Theme Preview (Starts Jan 6, 2027):</strong>
+          <p class="member-meta">Jan 1 keeps default Deep Navy &amp; Crimson Red. Starting Jan 6 (Zai's birthday), member birthday weeks can switch colors automatically—or test any member's color theme below:</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+            <select id="themeMemberSelect" style="max-width:260px;"></select>
+            <button type="button" class="btn btn-secondary" id="applyThemeBtn" style="margin-top:0;">Apply Member Theme</button>
+            <button type="button" class="btn btn-outline" id="resetThemeBtn" style="margin-top:0;">Reset Default (Navy/Crimson)</button>
+          </div>
+        </div>
+
+        <div class="group-photo-box">
+          <img src="https://hashtaglegend.com/_next/image?url=%2Fapi%2Fmedia%2Ffile%2F12916547.jpeg&w=3840&q=75" alt="A2O SOUL Group Photo 1" />
+          <div class="group-photo-cap">Group Photo (Slot 1) • @A2OSOULCANADA</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Weekly Shout-Outs (Home Spotlight)</h3>
+            <p class="member-meta">Every Saturday at 12:00 PM CST, five fans are randomly chosen to be spotlighted right here with their nickname, username, bias, favorite number, reason, and profile pic.</p>
+            <div class="coming-soon-box" style="margin-top:10px; margin-bottom:0;">
+              <strong>Spotlight Status:</strong> Coming soon once reviewed! First Saturday spotlight drops after launch entries are reviewed.
+            </div>
+          </div>
+          <div class="card">
+            <h3>Quick Hub Highlights</h3>
+            <p class="member-meta"><strong>Manual Receipt Note:</strong> Soul Points receipts are sent manually by email, so they won't arrive instantly—thank you for your patience while I catch up!</p>
+            <p class="member-meta"><strong>Free Community Rule:</strong> All special events are strictly free (no money, no paid entries, no commercial giveaways), zero-budget, and privacy-first.</p>
+          </div>
         </div>
       </section>
 
-      <div id="panelsContainer"></div>
+      <!-- 2. SOUL POINTS -->
+      <section class="tab-section" data-tab="soul-points">
+        <div class="section-head">
+          <h2>Soul Points</h2>
+          <span class="pill-tag">Manual Ledger + Monthly Receipt</span>
+        </div>
+        <div class="coming-soon-box">
+          <strong>Monthly Top 3 Fan Showcase (Displayed Here Only):</strong> Coming soon once reviewed! Each month's Top 3 highest-scoring fans are featured only inside this tab and receive <strong>+50 extra bonus points</strong> each.
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Personal Points Helper (Manual Convenience Tracker)</h3>
+            <p class="member-meta">Fans can type or adjust points here for quick personal tracking, while official records are tracked by normalized handle in the private master ledger and reconciled via end-of-month receipts (including your 2-page Canva receipt).</p>
+            <label for="spHandle">Fan Handle / Nickname (No real names)</label>
+            <input type="text" id="spHandle" placeholder="e.g., soulite_fan" />
+
+            <label for="spManualPoints">Current Points Balance (Manual)</label>
+            <input type="number" id="spManualPoints" value="0" />
+
+            <label for="spAdjustDelta">Add / Subtract Points (+/-)</label>
+            <input type="number" id="spAdjustDelta" value="0" />
+
+            <button type="button" class="btn" id="spApplyBtn">Update Local Points</button>
+            <button type="button" class="btn btn-secondary" id="spCopyBtn">Copy Points Summary</button>
+            <div class="summary-out" id="spSummaryOut">No points summary generated yet.</div>
+          </div>
+
+          <div class="card">
+            <h3>Points Rates &amp; Winner Bonuses</h3>
+            <table>
+              <thead>
+                <tr><th>Activity / Event Type</th><th>Points / Reward</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Daily Check-In</td><td>+2 pts daily</td></tr>
+                <tr><td>Bias / Fandom Name Polls</td><td>+2 pts</td></tr>
+                <tr><td>Normal Events (shout-outs, birthday messages, standard events)</td><td>5 pts each (unless noted otherwise)</td></tr>
+                <tr><td>Fan Suggestions</td><td>+5 pts per approved suggestion</td></tr>
+                <tr><td>Special Events (2-mo &amp; 6-mo events, major celebrations)</td><td>10 pts</td></tr>
+                <tr><td>Golden Events (un-teased major updates)</td><td>15 pts per event</td></tr>
+                <tr><td>Weekly Shout-Out Winner Bonus</td><td><strong>500 free pts</strong></td></tr>
+                <tr><td>Collab Winner Bonus</td><td><strong>1,000 free pts</strong></td></tr>
+                <tr><td>Monthly Top 3 Showcase Bonus</td><td><strong>+50 extra bonus pts</strong> each</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FAN PROFILE -->
+      <section class="tab-section" data-tab="fan-profile">
+        <div class="section-head">
+          <h2>Fan Profile</h2>
+          <span class="pill-tag">Saved Locally in Browser</span>
+        </div>
+        <p class="member-meta" style="margin-bottom:12px;">Profile details stay saved locally in your browser (<code>localStorage</code>) so personal info stays private to you. Never enter real full names, addresses, or school details.</p>
+
+        <div class="card">
+          <div class="grid-2">
+            <div>
+              <label for="profNickname">Nickname</label>
+              <input type="text" id="profNickname" placeholder="Fan nickname" />
+            </div>
+            <div>
+              <label for="profUsername">Username (@handle)</label>
+              <input type="text" id="profUsername" placeholder="@handle" />
+            </div>
+            <div>
+              <label for="profSocial">X or Instagram Link</label>
+              <input type="url" id="profSocial" placeholder="https://..." />
+            </div>
+            <div>
+              <label for="profBias">Bias (15 Members)</label>
+              <select id="profBias"></select>
+            </div>
+            <div>
+              <label for="profTz">Time Zone</label>
+              <select id="profTz">
+                <option value="CST">CST (Canada Central)</option>
+                <option value="EST">EST (Canada Eastern)</option>
+                <option value="PST">PST (Canada Pacific)</option>
+                <option value="UTC / International">UTC / International</option>
+              </select>
+            </div>
+            <div>
+              <label for="profPic">Profile Pic Link or Preset Label</label>
+              <input type="text" id="profPic" placeholder="URL or Soulite Star Preset" />
+            </div>
+          </div>
+          <button type="button" class="btn" id="saveProfileBtn">Save My Profile</button>
+          <span id="profileSavedMsg" style="margin-left:10px; font-size:0.85rem; font-weight:600; color:#047857;"></span>
+        </div>
+      </section>
+
+      <!-- 4. SOUL PASSPORT -->
+      <section class="tab-section" data-tab="soul-passport">
+        <div class="section-head">
+          <h2>SOUL Passport</h2>
+          <span class="pill-tag">Customizable Digital Keepsake</span>
+        </div>
+        <p class="member-meta">Personal, non-competitive digital stamp keepsake saved in your browser. Clearing browser data or switching devices resets local stamps.</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Design Your SOUL Passport</h3>
+            <label for="ppHandle">Custom Nickname / Handle</label>
+            <input type="text" id="ppHandle" placeholder="Your SOUL Handle" />
+
+            <label for="ppMotto">Travel / Soul Motto</label>
+            <input type="text" id="ppMotto" placeholder="Searching for light from Soulite to Earth..." />
+
+            <div class="grid-2">
+              <div>
+                <label for="ppBgColor">Passport Cover Color</label>
+                <input type="color" id="ppBgColor" value="#0D1B2A" style="width:100%; height:40px;" />
+              </div>
+              <div>
+                <label for="ppAccentColor">Accent Trim Color</label>
+                <input type="color" id="ppAccentColor" value="#C8102E" style="width:100%; height:40px;" />
+              </div>
+            </div>
+
+            <label for="ppBadge">Badge / Emblem Icon</label>
+            <select id="ppBadge">
+              <option value="✨ Soulite Star">✨ Soulite Star</option>
+              <option value="🌙 Midnight Synth">🌙 Midnight Synth</option>
+              <option value="🍁 Maple SOUL">🍁 Maple SOUL</option>
+              <option value="💫 ACE Compass">💫 ACE Compass</option>
+            </select>
+
+            <label for="ppBorder">Border Pattern</label>
+            <select id="ppBorder">
+              <option value="passport-border-classic">Solid Frame</option>
+              <option value="passport-border-dashed">Dashed Passport Stitch</option>
+              <option value="passport-border-double">Double Keepsake Frame</option>
+            </select>
+
+            <label>Stamp Stickers</label>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;">
+              <label style="margin:0; font-weight:500;"><input type="checkbox" class="pp-stamp" value="🎟️ Launch Welcome (Jan 1)" checked /> Launch Welcome</label>
+              <label style="margin:0; font-weight:500;"><input type="checkbox" class="pp-stamp" value="🌟 SUPERSTAR Era" checked /> SUPERSTAR Era</label>
+              <label style="margin:0; font-weight:500;"><input type="checkbox" class="pp-stamp" value="🗺️ Global Soulite" /> Global Soulite</label>
+              <label style="margin:0; font-weight:500;"><input type="checkbox" class="pp-stamp" value="💌 Kindness Deed" /> Kindness Deed</label>
+            </div>
+
+            <label for="ppCode">Event Stamp Code</label>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="ppCode" placeholder="Enter event code (e.g., SOULITE2027)" />
+              <button type="button" class="btn btn-secondary" id="claimStampBtn" style="margin-top:0;">Claim Stamp</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Live Passport Preview</h3>
+            <div class="passport-preview passport-border-classic" id="passportCard" style="background:#0D1B2A;">
+              <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.25); padding-bottom:10px; margin-bottom:12px;">
+                <div>
+                  <div style="font-size:0.72rem; letter-spacing:0.08em; opacity:0.8;">@A2OSOULCANADA • OFFICIAL FAN KEEPSAKE</div>
+                  <div style="font-size:1.25rem; font-weight:800;">SOUL PASSPORT</div>
+                </div>
+                <div id="ppBadgeDisplay" style="font-size:1.1rem; font-weight:700;">✨ Soulite Star</div>
+              </div>
+              <p style="font-size:0.9rem;"><strong>Holder:</strong> <span id="ppHandleDisplay">Soulite Traveler</span></p>
+              <p style="font-size:0.86rem; opacity:0.9; margin-top:4px;"><strong>Soul Motto:</strong> <span id="ppMottoDisplay">Searching for light from Soulite to Earth...</span></p>
+              <div id="ppStampsDisplay" style="margin-top:14px;"></div>
+            </div>
+            <button type="button" class="btn" id="copyPassportBtn">Copy Passport Summary</button>
+            <div class="summary-out" id="ppSummaryOut"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. MEMBERS & LINEUP (15) -->
+      <section class="tab-section" data-tab="members">
+        <div class="section-head">
+          <h2>Members &amp; Lineup (15)</h2>
+          <span class="pill-tag">15 Members • Roles, MBTI, Birthday &amp; Colors</span>
+        </div>
+        <div class="grid-3" id="membersGrid"></div>
+      </section>
+
+      <!-- 6. BIAS -->
+      <section class="tab-section" data-tab="bias">
+        <div class="section-head">
+          <h2>Bias</h2>
+          <span class="pill-tag">15 Members • Live Percentages</span>
+        </div>
+        <div class="group-photo-box">
+          <img src="https://www.sportschosun.com/article/html/2026/12/18/2026121801001073100082242_w.jpg" alt="A2O SOUL Group Photo 4" />
+          <div class="group-photo-cap">Group Photo (Slot 4) • @A2OSOULCANADA</div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Vote for Your Bias</h3>
+            <label for="biasVoteSelect">Select Member</label>
+            <select id="biasVoteSelect"></select>
+            <button type="button" class="btn" id="castBiasBtn">Cast Bias Vote</button>
+            <p class="member-meta" id="biasTotalText" style="margin-top:8px;">Total votes recorded: 0</p>
+          </div>
+          <div class="card">
+            <h3>Live Lineup Percentage Bars</h3>
+            <div id="biasBars"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FANDOM NAME -->
+      <section class="tab-section" data-tab="fandom-name">
+        <div class="section-head">
+          <h2>Fandom Name</h2>
+          <span class="pill-tag">Coming Soon</span>
+        </div>
+        <div class="coming-soon-box">
+          <strong>Status: Coming Soon.</strong> Official fandom name details will be announced when ready; share your vibe vote and pre-launch thoughts below!
+        </div>
+        <div class="group-photo-box">
+          <img src="https://cdn.topstarnews.net/news/photo/202611/16289778_2104131_1026.jpg" alt="A2O SOUL Group Photo 5" />
+          <div class="group-photo-cap">Group Photo (Slot 5) • @A2OSOULCANADA</div>
+        </div>
+        <div class="card">
+          <h3>Fandom Name Vibe Poll</h3>
+          <label for="vibeSelect">Choose Your Preferred Vibe</label>
+          <select id="vibeSelect">
+            <option>Bold / Energetic</option>
+            <option>Warm / Community-Focused</option>
+            <option>Sleek / Modern</option>
+            <option>Classic / Timeless</option>
+          </select>
+          <label for="vibeNote">Pre-Launch Thoughts (Handle only, no PII)</label>
+          <input type="text" id="vibeNote" placeholder="Share a respectful note..." />
+          <button type="button" class="btn" id="saveVibeBtn">Save Vibe &amp; Generate Summary</button>
+          <div class="summary-out" id="vibeSummaryOut">No vibe entry generated yet.</div>
+        </div>
+      </section>
+
+      <!-- 8. BIRTHDAYS -->
+      <section class="tab-section" data-tab="birthdays">
+        <div class="section-head">
+          <h2>Birthdays</h2>
+          <span class="pill-tag">CST • EST • PST • Theme Switch Starts Jan 6</span>
+        </div>
+        <div class="group-photo-box">
+          <img src="https://image.starnewskorea.com/i/og169/21/2026/12/2026122514384624456_1.jpg" alt="A2O SOUL Group Photo 8" />
+          <div class="group-photo-cap">Group Photo (Slot 8) • @A2OSOULCANADA</div>
+        </div>
+        <div class="card">
+          <p class="member-meta" style="margin-bottom:10px;">Default hub colors stay active on <strong>January 1</strong> (Seoha's birthday &amp; launch day). The automatic member birthday-week color theme switch starts on <strong>January 6</strong> (Zai's birthday) and runs year-round.</p>
+          <div id="birthdaysTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- 9. NEWS -->
+      <section class="tab-section" data-tab="news">
+        <div class="section-head">
+          <h2>News</h2>
+          <span class="pill-tag">Official Press &amp; Updates Only</span>
+        </div>
+        <div class="card">
+          <h3>Official Coverage &amp; Announcements</h3>
+          <p class="member-meta" style="margin-top:6px;">• Coverage from MK (Maeil Business Newspaper) and Chosun highlights <strong>2027 Show! Music Core in Japan</strong> (March 13–14, 2027 at Belluna Dome, Saitama) and <strong>D Awards 2027</strong> Popularity Award finalist voting ahead of the January 16, 2027 ceremony at Incheon Namdong Gymnasium.</p>
+          <p class="member-meta" style="margin-top:8px;">• Only official news and trusted press are shared here—no unverified fan-account rumor reposts.</p>
+        </div>
+      </section>
+
+      <!-- 10. VIDEOS -->
+      <section class="tab-section" data-tab="videos">
+        <div class="section-head">
+          <h2>Videos</h2>
+          <span class="pill-tag">Official Releases &amp; Clips</span>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Featured Official Video / Short Card</h3>
+            <p class="member-meta">Follow official A2O SOUL releases, performance stages, and concept clips across the group's official channels during the <em>SUPERSTAR</em> debut era ("SUPERSTAR" &amp; "Dancing in the Dark").</p>
+          </div>
+          <div class="card">
+            <h3>Shorts &amp; Moment Previews</h3>
+            <p class="member-meta">Curated highlights pointing back to official A2O SOUL uploads and @A2OSOULCANADA's watermarked transformative short edits (with captions capped at five hashtags).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. GROUP SCHEDULE -->
+      <section class="tab-section" data-tab="schedule">
+        <div class="section-head">
+          <h2>Group Schedule</h2>
+          <span class="pill-tag">2027 Milestones &amp; Broadcasts</span>
+        </div>
+        <div class="group-photo-box">
+          <img src="https://image.fnnews.com/resource/media/image/2026/10/13/202610131110529128_l.jpg" alt="A2O SOUL Group Photo 9" />
+          <div class="group-photo-cap">Group Photo (Slot 9) • @A2OSOULCANADA</div>
+        </div>
+        <div class="card">
+          <p class="member-meta" style="margin-bottom:10px;">Clear schedule reference for fans in Canada (CST, EST, PST) and worldwide:</p>
+          <table>
+            <thead><tr><th>Date</th><th>Event / Milestone</th><th>Details</th></tr></thead>
+            <tbody>
+              <tr><td>Jan 1, 2027</td><td>Fan Hub Launch &amp; Seoha's Birthday</td><td>Inaugural launch ("Welcome to the A2O SOUL Fan Hub") &amp; Seoha birthday celebrations (default colors kept).</td></tr>
+              <tr><td>Jan 3, 2027</td><td>Music Core Japan Round 1 Lottery Closes</td><td>2027 Show! Music Core in JAPAN Round 1 ticket lottery closes at 11:59 PM.</td></tr>
+              <tr><td>Jan 6, 2027</td><td>Zai's Birthday &amp; Theme Switch Start</td><td>Zai's birthday celebration &amp; start of automatic member birthday-week color theme switch.</td></tr>
+              <tr><td>Jan 16, 2027</td><td>D Awards 2027 Ceremony</td><td>Held at Incheon Namdong Gymnasium.</td></tr>
+              <tr><td>Jan 29, 2027</td><td>34th Hanteo Music Awards 2026</td><td>Awards ceremony following Round 2 voting (Dec 31, 2026 – Jan 14, 2027 KST).</td></tr>
+              <tr><td>Feb 17, 2027</td><td>100-Day Debut Celebration</td><td>Celebrating 100 days of A2O SOUL.</td></tr>
+              <tr><td>Mar 13–14, 2027</td><td>2027 Show! Music Core in JAPAN</td><td>Held at Belluna Dome, Saitama.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 12. LORE -->
+      <section class="tab-section" data-tab="lore">
+        <div class="section-head">
+          <h2>Lore</h2>
+          <span class="pill-tag">ACE (A2O Cosmic Epic) &amp; Soulite</span>
+        </div>
+        <div class="group-photo-box">
+          <img src="https://wimg.mk.co.kr/news/cms/202612/25/news-p.v1.20261225.24140a82715344088af8cc8b875b39d0_P1.jpg" alt="A2O SOUL Group Photo 6" />
+          <div class="group-photo-cap">Group Photo (Slot 6) • @A2OSOULCANADA</div>
+        </div>
+        <div class="card">
+          <h3>Soulite, ACE (A2O Cosmic Epic), and Emotional Awakening</h3>
+          <p class="member-meta" style="margin-top:8px;">A2O SOUL's storyline is anchored in A2O Entertainment's shared <strong>ACE (A2O Cosmic Epic)</strong> universe and the fictional planet <strong>Soulite</strong>. On Soulite—an abundant planet where residents lack nothing—seven boys experience an inexplicable inner emptiness and leave for Earth, crossing paths with eight additional boys to form the 15-member group searching for their own "soul" (vital human emotions and energies such as happiness, love, and passion).</p>
+          <p class="member-meta" style="margin-top:8px;">The storyline intertwines with sister group <strong>A2O LITE</strong> (who debuted in October 2026 with "NEON" alongside A2O SOUL's "Superstar"), pairing nocturnal/dream/space motifs with a signature <strong>"new synthwave"</strong> sound under producer <strong>Lee Soo-man's</strong> conceptual framework and immersive media including <strong>4D Gaussian splatting VR</strong> and <strong>AI-assisted tools</strong>.</p>
+        </div>
+      </section>
+
+      <!-- 13. ERAS -->
+      <section class="tab-section" data-tab="eras">
+        <div class="section-head">
+          <h2>Eras</h2>
+          <span class="pill-tag">Pre-Debut &amp; SUPERSTAR Era</span>
+        </div>
+        <div class="group-photo-box">
+          <img src="https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA2kjkWx.img?w=1200&h=652&m=4&q=100" alt="A2O SOUL Group Photo 7" />
+          <div class="group-photo-cap">Group Photo (Slot 7) • @A2OSOULCANADA</div>
+        </div>
+        <div class="card">
+          <h3>October 2026 Launch &amp; The "SUPERSTAR" Debut Era</h3>
+          <p class="member-meta" style="margin-top:8px;">A2O SOUL's timeline spans pre-debut training (including members who trained under <strong>A2O Rookies</strong> between 2024 and 2026) and the joint global debut showcase <strong>"WELCOME TO SOULITE"</strong> unveiled on <strong>October 12, 2026</strong>, setting up the ACE narrative alongside A2O LITE.</p>
+          <p class="member-meta" style="margin-top:8px;">The <strong>"SUPERSTAR"</strong> era opened with the pre-release single <strong>"SUPERSTAR"</strong> on <strong>October 13, 2026</strong>, followed on <strong>November 9, 2026</strong> by the five-track debut EP <em>SUPERSTAR</em> pairing <strong>"SUPERSTAR"</strong> and <strong>"Dancing in the Dark"</strong> as double title tracks—culminating in A2O SOUL's first music show win on SBS Life's <em>The Show</em> on <strong>November 17, 2026</strong> and year-end festival appearances in <strong>December 2026</strong>.</p>
+        </div>
+      </section>
+
+      <!-- 14. WEEKLY SHOUT-OUTS -->
+      <section class="tab-section" data-tab="weekly-shoutouts">
+        <div class="section-head">
+          <h2>Weekly Shout-Outs</h2>
+          <span class="pill-tag">Saturdays 12:00 PM CST • 500 Free Pts Winner Bonus</span>
+        </div>
+        <div class="coming-soon-box">
+          <strong>Weekly Shout-Outs Showcase:</strong> Coming soon once reviewed! Winners receive <strong>500 free points</strong>.
+        </div>
+        <div class="card">
+          <h3>Enter Weekly Shout-Outs</h3>
+          <label for="wsoNick">Nickname / Handle (No real names)</label>
+          <input type="text" id="wsoNick" placeholder="Fan nickname" />
+          <label for="wsoBias">Bias</label>
+          <input type="text" id="wsoBias" placeholder="e.g., Moon, Seoha, Zai..." />
+          <label for="wsoNum">Favorite Number</label>
+          <input type="text" id="wsoNum" placeholder="e.g., 7" />
+          <label for="wsoWhy">Why You Want the Shout-Out</label>
+          <textarea id="wsoWhy" placeholder="Keep it kind and respectful..."></textarea>
+          <button type="button" class="btn" id="wsoBtn">Generate Shout-Out Entry</button>
+          <div class="summary-out" id="wsoOut">No shout-out entry generated yet.</div>
+        </div>
+      </section>
+
+      <!-- 15. COLLAB BOOST TICKETS -->
+      <section class="tab-section" data-tab="collab-boost">
+        <div class="section-head">
+          <h2>Collab Boost Tickets</h2>
+          <span class="pill-tag">Silver (5 pts) • Gold (10 pts) • Diamond (15 pts)</span>
+        </div>
+        <div class="card">
+          <h3>Boost Ticket Calculator &amp; Application Summary</h3>
+          <p class="member-meta">Silver Ticket: <strong>5 pts</strong> (+0.5% chance) • Gold Ticket: <strong>10 pts</strong> (+0.8% chance) • Diamond Ticket: <strong>15 pts</strong> (+1.0% chance). Collab winners earn <strong>1,000 free points</strong>.</p>
+          <div class="grid-3">
+            <div>
+              <label for="silverQty">Silver Tickets (5 pts, +0.5%)</label>
+              <input type="number" id="silverQty" min="0" value="0" />
+            </div>
+            <div>
+              <label for="goldQty">Gold Tickets (10 pts, +0.8%)</label>
+              <input type="number" id="goldQty" min="0" value="0" />
+            </div>
+            <div>
+              <label for="diamondQty">Diamond Tickets (15 pts, +1.0%)</label>
+              <input type="number" id="diamondQty" min="0" value="0" />
+            </div>
+          </div>
+          <label for="boostPhotoInfo">Photo Link / Info to Bring to Application</label>
+          <input type="text" id="boostPhotoInfo" placeholder="Paste photo link or describe your collab design/photo" />
+          <button type="button" class="btn" id="calcBoostBtn">Calculate &amp; Copy Summary</button>
+          <div class="summary-out" id="boostOut">Total Points Cost: 0 pts | Total Boost Added: +0.0%</div>
+        </div>
+      </section>
+
+      <!-- 16. APPLICATIONS TO COLLAB -->
+      <section class="tab-section" data-tab="collab-apps">
+        <div class="section-head">
+          <h2>Applications to Collab</h2>
+          <span class="pill-tag">Every 2nd Tuesday 12:00 PM CST • 1,000 Free Pts Winner Bonus</span>
+        </div>
+        <div class="coming-soon-box">
+          <strong>Application Status:</strong> Coming soon once reviewed! Applications open every two weeks on Tuesday at 12:00 PM CST for a 1-week guest tab after review.
+        </div>
+        <div class="card">
+          <h3>Collab Application Form</h3>
+          <label for="appHandle">Fan Handle / Nickname (No real names)</label>
+          <input type="text" id="appHandle" placeholder="@handle or nickname" />
+          <label for="appPlatform">Platform</label>
+          <select id="appPlatform">
+            <option>X</option>
+            <option>Instagram</option>
+            <option>Both (X &amp; Instagram)</option>
+          </select>
+          <label for="appIdea">Collab Type / Idea</label>
+          <textarea id="appIdea" placeholder="Describe your collaboration idea..."></textarea>
+          <div class="grid-2">
+            <div>
+              <label for="appBoostPct">Current Boost Percentage (%)</label>
+              <input type="text" id="appBoostPct" placeholder="e.g., 1.5%" />
+            </div>
+            <div>
+              <label for="appTicketsBought">Tickets Purchased</label>
+              <input type="text" id="appTicketsBought" placeholder="e.g., 2 Silver, 1 Gold" />
+            </div>
+          </div>
+          <button type="button" class="btn" id="appSubmitBtn">Generate Application Summary</button>
+          <div class="summary-out" id="appOut">No application summary generated yet.</div>
+        </div>
+      </section>
+
+      <!-- 17. SPECIAL EVENTS HUB (SEOHA & ZAI BIRTHDAY HUB) -->
+      <section class="tab-section" data-tab="special-events">
+        <div class="section-head">
+          <h2>Special Events Hub • Seoha &amp; Zai Birthday Hub</h2>
+          <span class="pill-tag">Strictly Free • Zero Budget</span>
+        </div>
+
+        <div class="card-soft">
+          <h3>Seoha (Jan 1) &amp; Zai (Jan 6) Birthday Hub</h3>
+          <p class="member-meta">Includes the <strong>Tribute Vault</strong>, <strong>19 Acts of Kindness for Seoha</strong> (unnumbered), <strong>15 Acts of Kindness for Zai</strong> (unnumbered), <strong>4-Wave 24-Hour Relay Schedule</strong>, <strong>Community Shout-Outs</strong>, and <strong>Letters Across Borders</strong>.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Tribute Vault</h3>
+            <div class="coming-soon-box" style="margin-bottom:0;">
+              <strong>Tribute Vault:</strong> Coming soon once reviewed! Timezone-filterable tributes (PST, CST, EST, Global) appear here after manual review.
+            </div>
+          </div>
+          <div class="card">
+            <h3>Community Shout-Outs</h3>
+            <div class="coming-soon-box" style="margin-bottom:0;">
+              <strong>Community Shout-Outs:</strong> Coming soon once reviewed! Spotlighted birthday shout-outs for Seoha and Zai will show here once approved.
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Four-Wave 24-Hour Relay Schedule (CST)</h3>
+          <div class="grid-2" style="margin-top:8px;">
+            <div class="card-soft" style="margin:0;"><strong>Wave 1 (00:00–06:00 CST):</strong> Midnight / Night Owl Wave — Nocturnal &amp; Soulite starlight mood, late-night edits &amp; lore threads.</div>
+            <div class="card-soft" style="margin:0;"><strong>Wave 2 (06:00–12:00 CST):</strong> Morning / Sunrise Wave — Fresh-start kindness acts, check-ins &amp; early spotlights.</div>
+            <div class="card-soft" style="margin:0;"><strong>Wave 3 (12:00–18:00 CST):</strong> Afternoon / Peak Daytime Wave — Community shout-outs, interactive prompts &amp; collaborative posts.</div>
+            <div class="card-soft" style="margin:0;"><strong>Wave 4 (18:00–24:00 CST):</strong> Evening / Finale Wave — Letters Across Borders highlights, tribute vault wrap-up &amp; closing milestones.</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Kindness Acts for Seoha (19 Acts • Unnumbered)</h3>
+            <p class="member-meta" style="margin-bottom:8px;">Check off any acts you do at your own pace—no numbers or pressure.</p>
+            <div class="grid-2" id="seohaActsGrid"></div>
+          </div>
+          <div class="card">
+            <h3>Kindness Acts for Zai (15 Acts • Unnumbered)</h3>
+            <p class="member-meta" style="margin-bottom:8px;">Check off any acts you do at your own pace—no numbers or pressure.</p>
+            <div class="grid-2" id="zaiActsGrid"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Letters Across Borders</h3>
+          <div class="coming-soon-box">
+            <strong>Approved Letters Display:</strong> Coming soon once reviewed!
+          </div>
+          <p class="member-meta"><strong>Interactive Preview &amp; Submit:</strong></p>
+          <label for="labHandle">Fan Handle / Nickname (No real names)</label>
+          <input type="text" id="labHandle" placeholder="Your handle" />
+          <label for="labText">Your Letter Across Borders</label>
+          <textarea id="labText" placeholder="Write a kind birthday note for Seoha or Zai..."></textarea>
+          <button type="button" class="btn" id="labPreviewBtn">Preview Letter</button>
+          <button type="button" class="btn btn-secondary" id="labCopyBtn">Copy Submission Summary</button>
+          <div class="card-soft" id="labPreviewBox" style="margin-top:10px;">
+            <em>Letter preview will appear here...</em>
+          </div>
+        </div>
+      </section>
+
+      <!-- 18. FAN LETTERS -->
+      <section class="tab-section" data-tab="fan-letters">
+        <div class="section-head">
+          <h2>Fan Letters</h2>
+          <span class="pill-tag">Standalone Tab • Kindness &amp; Zero PII</span>
+        </div>
+        <div class="coming-soon-box">
+          <strong>Public Fan Letters:</strong> Coming soon once reviewed! Approved letters appear here once manually reviewed for kindness and zero personal identifying information.
+        </div>
+        <div class="card">
+          <h3>Interactive Fan Letter Preview &amp; Submit</h3>
+          <label for="flHandle">Fan Handle / Nickname</label>
+          <input type="text" id="flHandle" placeholder="Fan handle" />
+          <label for="flCategory">Category</label>
+          <select id="flCategory">
+            <option>Encouragement</option>
+            <option>SUPERSTAR Era</option>
+            <option>Birthday / Milestone</option>
+            <option>Gratitude</option>
+          </select>
+          <label for="flMessage">Letter Message</label>
+          <textarea id="flMessage" placeholder="Write your letter..."></textarea>
+          <button type="button" class="btn" id="flPreviewBtn">Preview Fan Letter</button>
+          <button type="button" class="btn btn-secondary" id="flDownloadBtn">Download Summary (.txt)</button>
+          <div class="card-soft" id="flPreviewBox" style="margin-top:10px;">
+            <em>Your letter preview will appear here...</em>
+          </div>
+        </div>
+      </section>
+
+      <!-- 19. GLOBAL SOUL MAP -->
+      <section class="tab-section" data-tab="global-soul-map">
+        <div class="section-head">
+          <h2>Global Soul Map</h2>
+          <span class="pill-tag">Interactive Globe • Starts at 0 • Red Pins</span>
+        </div>
+        <p class="member-meta" style="margin-bottom:12px;">Drag the globe to spin it! Maintain your list of countries and fan counts starting at <code>0</code>—any country with a count above <code>0</code> displays a <strong>red pin</strong> on the interactive globe.</p>
+
+        <div class="globe-stage">
+          <div>
+            <canvas id="globeCanvas" width="340" height="340"></canvas>
+            <p style="text-align:center; font-size:0.78rem; color:var(--gray-light); margin-top:6px;">Drag to rotate globe • Red pins show countries with count &gt; 0</p>
+          </div>
+          <div style="background:rgba(255,255,255,0.07); padding:14px; border-radius:12px;">
+            <h3 style="color:var(--white); margin-bottom:8px;">Countries &amp; Fan Counts (Starting at 0)</h3>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <select id="mapCountrySelect" style="max-width:210px; color:var(--text-dark);"></select>
+              <input type="number" id="mapCountryCount" min="0" value="0" style="max-width:95px; color:var(--text-dark);" />
+              <button type="button" class="btn" id="updateMapCountBtn" style="margin-top:0;">Set Count</button>
+            </div>
+            <div id="mapCountryList" style="max-height:220px; overflow-y:auto; font-size:0.84rem;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 20. VOTING (A2O SOUL) -->
+      <section class="tab-section" data-tab="voting">
+        <div class="section-head">
+          <h2>Voting (A2O Soul)</h2>
+          <span class="pill-tag">Active Awards &amp; Voting Guide</span>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>34th Hanteo Music Awards 2026</h3>
+            <p class="member-meta" style="margin-top:6px;"><strong>What Fans Are Voting For:</strong> Global Popular Artist / Best Popular Artist, Main Award (Hanteo Top 10), and Rookie of the Year (Hanteo).</p>
+            <p class="member-meta" style="margin-top:6px;"><strong>Key Dates &amp; Platforms:</strong> Round 2 runs Dec 31, 2026 – Jan 14, 2027 (KST) ahead of the Jan 29, 2027 ceremony (via Whosfan, Mnet Plus, and coogoong).</p>
+          </div>
+          <div class="card">
+            <h3>D Awards 2027 Popularity Award</h3>
+            <p class="member-meta" style="margin-top:6px;"><strong>What Fans Are Voting For:</strong> Popularity Award voting ahead of the January 16, 2027 ceremony at Incheon Namdong Gymnasium.</p>
+            <p class="member-meta" style="margin-top:6px;"><strong>Platforms &amp; Reminders:</strong> Track official voting standbys and reminders via idolpick and kiwing.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 21. TIMEZONE & EVENT CLOCK -->
+      <section class="tab-section" data-tab="timezone-clock">
+        <div class="section-head">
+          <h2>Timezone &amp; Event Clock</h2>
+          <span class="pill-tag">CST • EST • PST • KST • UTC</span>
+        </div>
+        <div class="card">
+          <div class="grid-3" id="multiTzClocks"></div>
+        </div>
+      </section>
+
+      <!-- 22. FAN GLOSSARY / NEW FAN GUIDE -->
+      <section class="tab-section" data-tab="glossary">
+        <div class="section-head">
+          <h2>Fan Glossary / New Fan Guide</h2>
+          <span class="pill-tag">Beginner Guide</span>
+        </div>
+        <div class="card">
+          <p class="member-meta"><strong>Bias:</strong> Your favorite member (or members) in A2O SOUL.</p>
+          <p class="member-meta" style="margin-top:6px;"><strong>MBTI:</strong> Personality type (such as INFP, ENFP, ISFP, ENFJ, INTJ-A, ENTP, ESFP-T).</p>
+          <p class="member-meta" style="margin-top:6px;"><strong>Lore vs. Eras:</strong> <em>Lore</em> covers the ACE &amp; Soulite storyline; <em>Eras</em> tracks real-world releases and milestones starting with the <em>SUPERSTAR</em> debut era.</p>
+          <p class="member-meta" style="margin-top:6px;"><strong>Special Events Hub:</strong> Free community events, birthday hubs, relays, and seasonal showcases.</p>
+        </div>
+      </section>
+
+      <!-- 23. WHO ARE A2O SOUL -->
+      <section class="tab-section" data-tab="who-a2o-soul">
+        <div class="section-head">
+          <h2>Who Are A2O Soul</h2>
+          <span class="pill-tag">15-Member Lineup Guide</span>
+        </div>
+        <div class="group-photo-box">
+          <img src="https://s.yimg.com/lo/mysterio/api/1bfa8bf1b936708ae79ad20f003f349a3456f0ea6fc743b2aa12290530c5a034/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https://media.zenfs.com/en/forbes_contributor_845/5bfe48a6b122bbf2eed1b454c892979e.jpg_up.jpg" alt="A2O SOUL Group Photo 2" />
+          <div class="group-photo-cap">Group Photo (Slot 2) • @A2OSOULCANADA</div>
+        </div>
+        <div class="card">
+          <p class="member-meta">A2O SOUL brings together 15 members—Moon, Sora, Seoha, Teo, Gaku, June, Hansung, Lucien, See-one, Alure, Tai, Sono, Zai, Ayden, and Zet—each bringing their own roles, energy, and MBTI personality to the group.</p>
+        </div>
+      </section>
+
+      <!-- 24. WHO IS / ARE A2O SOUL CANADA -->
+      <section class="tab-section" data-tab="who-a2o-canada">
+        <div class="section-head">
+          <h2>Who Is / Are A2O Soul Canada</h2>
+          <span class="pill-tag">@A2OSOULCANADA</span>
+        </div>
+        <div class="group-photo-box">
+          <img src="https://cdn.topstarnews.net/news/photo/202611/16289778_2104132_1033.jpg" alt="A2O SOUL Group Photo 3" />
+          <div class="group-photo-cap">Group Photo (Slot 3) • @A2OSOULCANADA</div>
+        </div>
+        <div class="card">
+          <p class="member-meta">@A2OSOULCANADA is an independent Canadian fan hub dedicated to A2O SOUL and its 15 members across X and Instagram, built for clarity, creativity, and responsible fandom across CST, EST, and PST. It uses Deep Navy (#0D1B2A), Crimson Red (#C8102E), Pure White (#FFFFFF), and Soft Light Gray (#CBD5E1), keeps captions capped at five hashtags, adds custom watermarks on short transformative edits, and points back to official releases and broadcasts.</p>
+        </div>
+      </section>
+
+      <!-- 25. FAN SUGGESTIONS -->
+      <section class="tab-section" data-tab="fan-suggestions">
+        <div class="section-head">
+          <h2>Fan Suggestions</h2>
+          <span class="pill-tag">+5 Pts Approved Suggestion</span>
+        </div>
+        <div class="card">
+          <h3>Kind &amp; Constructive Hub Ideas</h3>
+          <label for="sugHandle">Fan Handle / Nickname</label>
+          <input type="text" id="sugHandle" placeholder="Your handle" />
+          <label for="sugText">Your Suggestion</label>
+          <textarea id="sugText" placeholder="Share a respectful idea for the hub..."></textarea>
+          <button type="button" class="btn" id="sugCopyBtn">Copy Suggestion Summary</button>
+          <div class="summary-out" id="sugOut">No suggestion summary generated yet.</div>
+        </div>
+      </section>
+
+      <!-- 26. DESIGN MERCH GAME -->
+      <section class="tab-section" data-tab="design-merch">
+        <div class="section-head">
+          <h2>Design Merch Game</h2>
+          <span class="pill-tag">Garment Mockup + @A2OSoulCanada Watermark</span>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Customize Your Unofficial Fan Merch</h3>
+            <label for="merchGarment">Garment Shape</label>
+            <select id="merchGarment">
+              <option value="shirt">T-Shirt</option>
+              <option value="hoodie">Hoodie</option>
+              <option value="tote">Tote Bag</option>
+              <option value="cap">Cap</option>
+            </select>
+            <label for="merchColor">Garment Color</label>
+            <input type="color" id="merchColor" value="#0D1B2A" style="width:100%; height:40px;" />
+            <label for="merchText">Custom Text (Handle / Motto)</label>
+            <input type="text" id="merchText" value="A2O SOUL • SOULITE" />
+            <button type="button" class="btn" id="downloadMerchBtn">Download PNG (@A2OSoulCanada)</button>
+          </div>
+          <div class="card" style="text-align:center;">
+            <h3>Live Garment Preview</h3>
+            <canvas id="merchCanvas" width="320" height="320" style="max-width:100%; border:1px solid var(--border); border-radius:12px; background:#F8FAFC;"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- 27. HUB RULES & CONTACT (LAST TAB) -->
+      <section class="tab-section" data-tab="hub-rules">
+        <div class="section-head">
+          <h2>Hub Rules &amp; Contact</h2>
+          <span class="pill-tag">Privacy-First • @A2OSOULCANADA</span>
+        </div>
+        <div class="group-photo-box">
+          <img src="https://news-images.tvbs.com.tw/api/v1/image/01a13456-9a80-712c-b754-269cc7d816e8.jpg?w=1024&h=671" alt="A2O SOUL Group Photo 10" />
+          <div class="group-photo-cap">Group Photo (Slot 10) • @A2OSOULCANADA</div>
+        </div>
+        <div class="card">
+          <p class="member-meta"><strong>Contact:</strong> kimmykimkimarin14@gmail.com • <strong>Handle:</strong> @A2OSOULCANADA (Independent fan account, not affiliated with A2O Entertainment).</p>
+          <p class="member-meta" style="margin-top:8px;">• Strictly free special events (no money, no paid entries, no commercial giveaways) and zero-budget fan project planning.</p>
+          <p class="member-meta" style="margin-top:6px;">• Official news / trusted press only; original non-AI / non-reposted fan work only; handle/nickname only on public spaces (no real names, addresses, or school info).</p>
+          <p class="member-meta" style="margin-top:6px;">• Local browser profile storage, handle-only ledger tracking, and manual email moderation.</p>
+        </div>
+      </section>
     </main>
   </div>
 
-  <div class="toast" id="toastBox"></div>
-
   <script>
-    const TABS = [
-      { id: "home", num: 1, key: "tab_home", en: "Home" },
-      { id: "soul-points", num: 2, key: "tab_soul_points", en: "Soul Points" },
-      { id: "fan-profile", num: 3, key: "tab_fan_profile", en: "Fan Profile" },
-      { id: "soul-passport", num: 4, key: "tab_soul_passport", en: "SOUL Passport" },
-      { id: "members-lineup", num: 5, key: "tab_members", en: "Members & Lineup (15)" },
-      { id: "bias", num: 6, key: "tab_bias", en: "Bias" },
-      { id: "fandom-name", num: 7, key: "tab_fandom_name", en: "Fandom Name" },
-      { id: "birthdays", num: 8, key: "tab_birthdays", en: "Birthdays" },
-      { id: "news", num: 9, key: "tab_news", en: "News" },
-      { id: "videos", num: 10, key: "tab_videos", en: "Videos" },
-      { id: "group-schedule", num: 11, key: "tab_schedule", en: "Group Schedule" },
-      { id: "lore", num: 12, key: "tab_lore", en: "Lore" },
-      { id: "eras", num: 13, key: "tab_eras", en: "Eras" },
-      { id: "weekly-shout-outs", num: 14, key: "tab_shoutouts", en: "Weekly Shout-Outs" },
-      { id: "collab-boost-tickets", num: 15, key: "tab_boost_tickets", en: "Collab Boost Tickets" },
-      { id: "applications-to-collab", num: 16, key: "tab_collab_apps", en: "Applications to Collab" },
-      { id: "special-events-hub", num: 17, key: "tab_special_events", en: "Special Events Hub (Seoha & Zai Birthday Hub)" },
-      { id: "fan-letters", num: 18, key: "tab_fan_letters", en: "Fan Letters" },
-      { id: "global-soul-map", num: 19, key: "tab_global_map", en: "Global Soul Map" },
-      { id: "voting", num: 20, key: "tab_voting", en: "Voting (A2O Soul)" },
-      { id: "timezone-clock", num: 21, key: "tab_timezone_clock", en: "Timezone & Event Clock" },
-      { id: "fan-glossary", num: 22, key: "tab_glossary", en: "Fan Glossary / New Fan Guide" },
-      { id: "who-are-a2o-soul", num: 23, key: "tab_who_soul", en: "Who Are A2O Soul" },
-      { id: "who-is-a2o-soul-canada", num: 24, key: "tab_who_canada", en: "Who Is / Are A2O Soul Canada" },
-      { id: "fan-suggestions", num: 25, key: "tab_suggestions", en: "Fan Suggestions" },
-      { id: "design-merch-game", num: 26, key: "tab_merch_game", en: "Design Merch Game" },
-      { id: "hub-rules-contact", num: 27, key: "tab_rules_contact", en: "Hub Rules & Contact" }
-    ];
-
-    const MEMBERS_15 = [
-      { name: "Seoha", bday: "Jan 1", role: "Vocal / All-Rounder", mbti: "ENFJ", color: "#C8102E" },
-      { name: "Zai", bday: "Jan 6", role: "Performance / Vocal", mbti: "INFP", color: "#1D4ED8" },
-      { name: "Haru", bday: "Feb 14", role: "Vocal / Visual", mbti: "ISFJ", color: "#0F766E" },
-      { name: "Rina", bday: "Mar 8", role: "Rap / Performance", mbti: "ENTP", color: "#7C3AED" },
-      { name: "Mina", bday: "Mar 22", role: "Vocal / Dance", mbti: "ESFP", color: "#DB2777" },
-      { name: "Sora", bday: "Apr 11", role: "Producer / Vocal", mbti: "INTJ", color: "#0284C7" },
-      { name: "Yuna", bday: "May 3", role: "Lead Dancer / Vocal", mbti: "ENFP", color: "#EA580C" },
-      { name: "Theo", bday: "May 19", role: "Rap / Lyricist", mbti: "ISTP", color: "#4338CA" },
-      { name: "Nari", bday: "Jun 12", role: "Vocal / Storyteller", mbti: "INFJ", color: "#0D9488" },
-      { name: "Kaito", bday: "Jul 7", role: "Performance / Rap", mbti: "ESTP", color: "#B91C1C" },
-      { name: "Hana", bday: "Aug 15", role: "Vocal / Harmony", mbti: "ISFP", color: "#2563EB" },
-      { name: "Joon", bday: "Sep 4", role: "All-Rounder / Vocal", mbti: "ENTJ", color: "#1E293B" },
-      { name: "Sol", bday: "Oct 13", role: "Vocal / Performance", mbti: "ESFJ", color: "#D97706" },
-      { name: "Rae", bday: "Nov 9", role: "Rap / Visual", mbti: "INTP", color: "#6D28D9" },
-      { name: "Lumi", bday: "Dec 20", role: "Vocal / Maknae Vibe", mbti: "ENFJ", color: "#BE123C" }
-    ];
-
-    const TRANSLATIONS = {
+    // 1. Translations (EN default, FR, KO, PT)
+    const I18N = {
       en: {
-        menu_label: "Tabs",
-        welcome_title: "Welcome to the A2O SOUL Fan Hub",
-        fan_hub_sub: "@A2OSOULCANADA • Independent Fan Space",
-        fan_badge: "@A2OSOULCANADA • FAN PERSPECTIVE",
-        hero_desc: "Your fan-made space to celebrate A2O SOUL together, keep track of your Soul Points and SOUL Passport stamps, join fun community activities, and export clean summaries whenever you want.",
-        theme_sim_label: "Birthday Theme Switch Preview (Starts Jan 6):",
-        theme_default_btn: "Jan 1 Default",
-        theme_zai_btn: "Jan 6+ Zai Week",
-        theme_member_btn: "Member Week Preview",
-        sidebar_heading: "Launch-Active Tabs (1–27)",
-        kahoot_alert_title: "Bi-Weekly Saturday Kahoot Reminder",
-        kahoot_alert_body: "Every second Saturday! Watch for the pre-game post and nickname-only signup reminder so you don't miss out.",
-        launch_alert_title: "January Launch & Birthday Switch",
-        launch_alert_body: "Default hub colors stay active on Jan 1 (Seoha's birthday), and the birthday week color theme switch starts Jan 6 (Zai's birthday).",
-        coming_soon_review: "Coming Soon — Your submission will appear here once reviewed.",
-        copy_summary: "Copy Summary",
-        download_txt: "Download .txt Summary",
-        tab_home: "Home",
-        tab_soul_points: "Soul Points",
-        tab_fan_profile: "Fan Profile",
-        tab_soul_passport: "SOUL Passport",
-        tab_members: "Members & Lineup (15)",
-        tab_bias: "Bias",
-        tab_fandom_name: "Fandom Name",
-        tab_birthdays: "Birthdays",
-        tab_news: "News",
-        tab_videos: "Videos",
-        tab_schedule: "Group Schedule",
-        tab_lore: "Lore",
-        tab_eras: "Eras",
-        tab_shoutouts: "Weekly Shout-Outs",
-        tab_boost_tickets: "Collab Boost Tickets",
-        tab_collab_apps: "Applications to Collab",
-        tab_special_events: "Special Events Hub (Seoha & Zai Birthday Hub)",
-        tab_fan_letters: "Fan Letters",
-        tab_global_map: "Global Soul Map",
-        tab_voting: "Voting (A2O Soul)",
-        tab_timezone_clock: "Timezone & Event Clock",
-        tab_glossary: "Fan Glossary / New Fan Guide",
-        tab_who_soul: "Who Are A2O Soul",
-        tab_who_canada: "Who Is / Are A2O Soul Canada",
-        tab_suggestions: "Fan Suggestions",
-        tab_merch_game: "Design Merch Game",
-        tab_rules_contact: "Hub Rules & Contact"
+        welcomeTitle: "Welcome to the A2O SOUL Fan Hub",
+        unofficialNote: "Independent fan hub • Not affiliated with A2O Entertainment",
+        alertsLabel: "Alerts",
+        alertsHeading: "Fan Alerts & Reminders",
+        navLabel: "Hub Tabs",
+        heroHeading: "Welcome to the A2O SOUL Fan Hub",
+        heroSub: "An independent Canadian fan hub dedicated to A2O SOUL and its 15 members across X and Instagram (@A2OSOULCANADA), built for fans in Canada (CST, EST, PST) and supporters worldwide."
       },
       fr: {
-        menu_label: "Onglets",
-        welcome_title: "Bienvenue sur le Hub des Fans A2O SOUL",
-        fan_hub_sub: "@A2OSOULCANADA • Espace Fan Indépendant",
-        fan_badge: "@A2OSOULCANADA • ESPACE FANS",
-        hero_desc: "Ton espace fait par des fans pour célébrer A2O SOUL ensemble, suivre tes Soul Points et tampons de SOUL Passport, participer aux activités et exporter des résumés.",
-        theme_sim_label: "Aperçu du Thème d'Anniversaire (Dès le 6 janv.) :",
-        theme_default_btn: "Défaut 1er janv.",
-        theme_zai_btn: "Semaine Zai (Dès le 6 janv.)",
-        theme_member_btn: "Aperçu Semaine Membre",
-        sidebar_heading: "Onglets Actifs au Lancement (1–27)",
-        kahoot_alert_title: "Rappel Kahoot du Samedi (Une Semaine sur Deux)",
-        kahoot_alert_body: "Un samedi sur deux ! Surveille l'annonce avant la partie et l'inscription avec pseudo uniquement.",
-        launch_alert_title: "Lancement de Janvier & Thème Anniversaire",
-        launch_alert_body: "Les couleurs par défaut restent actives le 1er janvier (anniversaire de Seoha), et le changement de thème démarre le 6 janvier (anniversaire de Zai).",
-        coming_soon_review: "Bientôt disponible — Ton envoi apparaîtra ici après relecture.",
-        copy_summary: "Copier le Résumé",
-        download_txt: "Télécharger le Résumé (.txt)",
-        tab_home: "Accueil",
-        tab_soul_points: "Soul Points",
-        tab_fan_profile: "Profil Fan",
-        tab_soul_passport: "SOUL Passport",
-        tab_members: "Membres & Line-up (15)",
-        tab_bias: "Bias",
-        tab_fandom_name: "Nom du Fandom",
-        tab_birthdays: "Anniversaires",
-        tab_news: "Actualités",
-        tab_videos: "Vidéos",
-        tab_schedule: "Calendrier du Groupe",
-        tab_lore: "Lore",
-        tab_eras: "Ères",
-        tab_shoutouts: "Shout-Outs Hebdomadaires",
-        tab_boost_tickets: "Tickets Boost Collab",
-        tab_collab_apps: "Candidatures Collab",
-        tab_special_events: "Hub Événements Spéciaux (Seoha & Zai)",
-        tab_fan_letters: "Lettres des Fans",
-        tab_global_map: "Carte Mondiale SOUL",
-        tab_voting: "Votes (A2O Soul)",
-        tab_timezone_clock: "Fuseaux & Horloge",
-        tab_glossary: "Glossaire / Guide Nouveau Fan",
-        tab_who_soul: "Qui Est A2O Soul",
-        tab_who_canada: "Qui Est A2O Soul Canada",
-        tab_suggestions: "Suggestions des Fans",
-        tab_merch_game: "Jeu Création Merch",
-        tab_rules_contact: "Règles du Hub & Contact"
+        welcomeTitle: "Bienvenue sur le A2O SOUL Fan Hub",
+        unofficialNote: "Compte fan indépendant • Non affilié à A2O Entertainment",
+        alertsLabel: "Alertes",
+        alertsHeading: "Alertes et rappels fans",
+        navLabel: "Onglets du Hub",
+        heroHeading: "Bienvenue sur le A2O SOUL Fan Hub",
+        heroSub: "Un hub fan canadien indépendant dédié à A2O SOUL et à ses 15 membres sur X et Instagram (@A2OSOULCANADA), conçu pour le Canada (CST, EST, PST) et le monde entier."
       },
       ko: {
-        menu_label: "탭 메뉴",
-        welcome_title: "A2O SOUL 팬 허브에 오신 것을 환영합니다",
-        fan_hub_sub: "@A2OSOULCANADA • 독립 팬 공간",
-        fan_badge: "@A2OSOULCANADA • 팬 시점 공간",
-        hero_desc: "우리가 함께 A2O SOUL을 응원하고, 소울 포인트와 SOUL 패스포트 스탬프를 관리하며, 이벤트에 참여하고 요약을 저장하는 팬 공간입니다.",
-        theme_sim_label: "생일 주간 테마 미리보기 (1월 6일부터 적용):",
-        theme_default_btn: "1월 1일 기본 테마",
-        theme_zai_btn: "1월 6일+ 자이 주간",
-        theme_member_btn: "멤버 주간 미리보기",
-        sidebar_heading: "오픈 활성 탭 목록 (1–27)",
-        kahoot_alert_title: "격주 토요일 카훗 알림",
-        kahoot_alert_body: "격주 토요일 진행! 닉네임 인증 안내와 시작 전 공지를 꼭 확인하세요.",
-        launch_alert_title: "1월 오픈 & 생일 테마 전환",
-        launch_alert_body: "1월 1일(서하 생일)에는 기본 테마가 유지되고, 1월 6일(자이 생일)부터 생일 주간 테마 전환이 시작됩니다.",
-        coming_soon_review: "Coming Soon — 검토가 완료되면 이곳에 표시됩니다.",
-        copy_summary: "요약 복사",
-        download_txt: ".txt 요약 다운로드",
-        tab_home: "홈",
-        tab_soul_points: "소울 포인트",
-        tab_fan_profile: "팬 프로필",
-        tab_soul_passport: "SOUL 패스포트",
-        tab_members: "멤버 & 라인업 (15)",
-        tab_bias: "최애 (Bias)",
-        tab_fandom_name: "팬덤명",
-        tab_birthdays: "생일",
-        tab_news: "뉴스",
-        tab_videos: "비디오",
-        tab_schedule: "그룹 스케줄",
-        tab_lore: "세계관 (Lore)",
-        tab_eras: "활동기 (Eras)",
-        tab_shoutouts: "주간 샤우트아웃",
-        tab_boost_tickets: "콜랩 부스트 티켓",
-        tab_collab_apps: "콜랩 신청",
-        tab_special_events: "스페셜 이벤트 허브 (서하 & 자이 생일)",
-        tab_fan_letters: "팬레터",
-        tab_global_map: "글로벌 소울 맵",
-        tab_voting: "투표 (A2O Soul)",
-        tab_timezone_clock: "시간대 & 이벤트 시계",
-        tab_glossary: "팬 용어집 / 입덕 가이드",
-        tab_who_soul: "A2O Soul 소개",
-        tab_who_canada: "A2O Soul Canada 소개",
-        tab_suggestions: "팬 제안함",
-        tab_merch_game: "굿즈 디자인 게임",
-        tab_rules_contact: "허브 규칙 & 문의"
+        welcomeTitle: "A2O SOUL 팬 허브에 오신 것을 환영합니다",
+        unofficialNote: "독립 팬 허브 • A2O Entertainment와 무관합니다",
+        alertsLabel: "알림",
+        alertsHeading: "팬 알림 및 리마인더",
+        navLabel: "허브 탭",
+        heroHeading: "A2O SOUL 팬 허브에 오신 것을 환영합니다",
+        heroSub: "X와 Instagram(@A2OSOULCANADA)에서 A2O SOUL 15명 멤버를 응원하는 독립 캐나다 팬 허브입니다."
       },
       pt: {
-        menu_label: "Abas",
-        welcome_title: "Bem-vindo ao Hub de Fãs do A2O SOUL",
-        fan_hub_sub: "@A2OSOULCANADA • Espaço Independente de Fãs",
-        fan_badge: "@A2OSOULCANADA • VISÃO DO FÃ",
-        hero_desc: "Seu espaço feito de fã para fã para celebrar o A2O SOUL, acompanhar seus Soul Points e carimbos do SOUL Passport, participar de atividades e salvar resumos.",
-        theme_sim_label: "Prévia do Tema de Aniversário (A partir de 6 de jan.):",
-        theme_default_btn: "Padrão 1º de jan.",
-        theme_zai_btn: "Semana Zai (6+ jan.)",
-        theme_member_btn: "Prévia Semana Membro",
-        sidebar_heading: "Abas Ativas no Lançamento (1–27)",
-        kahoot_alert_title: "Lembrete do Kahoot de Sábado (Quinzenal)",
-        kahoot_alert_body: "A cada dois sábados! Fique de olho no aviso pré-jogo e na inscrição apenas com apelido.",
-        launch_alert_title: "Lançamento em Janeiro & Troca de Tema",
-        launch_alert_body: "As cores padrão continuam em 1º de janeiro (aniversário da Seoha) e a troca de tema começa em 6 de janeiro (aniversário da Zai).",
-        coming_soon_review: "Em Breve — Seu envio aparecerá aqui após a revisão.",
-        copy_summary: "Copiar Resumo",
-        download_txt: "Baixar Resumo (.txt)",
-        tab_home: "Início",
-        tab_soul_points: "Soul Points",
-        tab_fan_profile: "Perfil de Fã",
-        tab_soul_passport: "SOUL Passport",
-        tab_members: "Membros & Lineup (15)",
-        tab_bias: "Bias",
-        tab_fandom_name: "Nome do Fandom",
-        tab_birthdays: "Aniversários",
-        tab_news: "Notícias",
-        tab_videos: "Vídeos",
-        tab_schedule: "Agenda do Grupo",
-        tab_lore: "Lore",
-        tab_eras: "Eras",
-        tab_shoutouts: "Destaques da Semana",
-        tab_boost_tickets: "Tickets Boost Collab",
-        tab_collab_apps: "Inscrições para Collab",
-        tab_special_events: "Hub de Eventos Especiais (Seoha & Zai)",
-        tab_fan_letters: "Cartas de Fãs",
-        tab_global_map: "Mapa Global SOUL",
-        tab_voting: "Votações (A2O Soul)",
-        tab_timezone_clock: "Fuso Horário & Relógio",
-        tab_glossary: "Glossário / Guia para Novos Fãs",
-        tab_who_soul: "Quem é o A2O Soul",
-        tab_who_canada: "Quem é o A2O Soul Canada",
-        tab_suggestions: "Sugestões de Fãs",
-        tab_merch_game: "Jogo de Criar Merch",
-        tab_rules_contact: "Regras do Hub & Contato"
+        welcomeTitle: "Bem-vindo ao A2O SOUL Fan Hub",
+        unofficialNote: "Hub de fãs independente • Sem afiliação à A2O Entertainment",
+        alertsLabel: "Alertas",
+        alertsHeading: "Alertas e lembretes para fãs",
+        navLabel: "Abas do Hub",
+        heroHeading: "Bem-vindo ao A2O SOUL Fan Hub",
+        heroSub: "Um hub de fãs canadense independente dedicado ao A2O SOUL e seus 15 membros no X e Instagram (@A2OSOULCANADA)."
       }
     };
-
-    const CONTENT_I18N = {
-      en: {
-        home_p1: "Hey fellow fan! Here you can explore all 27 launch-active tabs, track your Soul Points manually, customize your SOUL Passport, and copy or download clean summaries for your own records.",
-        home_p2: "Remember: this is an independent fan hub (@A2OSOULCANADA), not officially affiliated with A2O Entertainment. Please never share real names, addresses, or personal info.",
-        points_intro: "You can type and adjust your Soul Points manually here as you earn and spend them. Official balances are tracked in the master ledger and checked against your end-of-month receipt so everything matches up.",
-        points_rates_title: "Point Rates & Bonuses",
-        points_rates_list: "• Normal events (weekly shout-outs, birthday messages, standard events): +5 pts\n• Special events (2-month & 6-month events): +10 pts\n• Golden events (major un-teased updates): +15 pts\n• Weekly Shout-Out winner: +500 free pts\n• Collab winner: +1,000 free pts\n• Monthly Top 3 fans: +50 bonus pts each",
-        profile_intro: "Set up your fan profile using a nickname or handle only (no real names or personal details).",
-        passport_intro: "Personalize your SOUL Passport with your nickname/handle, motto, accent color, border pattern, badge, and stamp stickers.",
-        members_intro: "Meet all 15 A2O SOUL members in the lineup, along with their roles, birthdays, and MBTI types.",
-        bias_intro: "Pick your bias from the 15 members and generate a summary you can copy or save.",
-        fandom_intro: "Vote on your favorite fandom name vibe and save a copyable summary.",
-        birthdays_intro: "January 1 (Seoha's birthday & hub launch) keeps our default hub colors, and the automatic birthday week color theme switch begins on January 6 (Zai's birthday).",
-        news_intro: "Dedicated News tab (separate from Videos) for group news and fan hub announcements.",
-        videos_intro: "Dedicated Videos tab (separate from News) for performances, clips, and video spotlights.",
-        schedule_intro: "Key dates and upcoming fan milestones in one easy place.",
-        lore_intro: "Explore the ACE / Soulite storyline and fan lore connections.",
-        eras_intro: "Look back at A2O SOUL eras and milestones.",
-        shoutouts_intro: "Celebrate weekly fan shout-outs and community highlights.",
-        boost_intro: "Calculate Silver (5 pts, +0.5%), Gold (10 pts, +0.8%), and Diamond (15 pts, +1.0%) Collab Boost Tickets, attach a photo link, and copy or download your summary to bring into Applications to Collab.",
-        collab_intro: "Ready to apply for a collab? Fill out your details below—including both tickets purchased and your current boost percentage (no timezone field needed). Statuses show \"Coming Soon\" until reviewed (\"Once Reviewed\").",
-        special_intro: "Welcome to the Special Events Hub featuring the Seoha & Zai Birthday Hub: tribute vault, 19 kindness acts for Seoha, 15 kindness acts for Zai, 24-hour relay schedule, community shout-outs, and Letters Across Borders.",
-        letters_intro: "Preview and prepare your fan letter below. The \"Coming Soon\" review box sits right above the interactive preview and submit area.",
-        map_intro: "Drag the globe to rotate it! Starts at 0—pick a country and count to place a red pin and update the list.",
-        voting_intro: "Check active voting info and keep a personal summary of your voting reminders.",
-        clock_intro: "Live clocks for CST, EST, PST, KST, and UTC so you never miss a drop or event.",
-        glossary_intro: "New to the hub or A2O SOUL terms? Here is a quick fan guide to help you settle in.",
-        who_soul_intro: "A fan overview of who A2O SOUL is and what makes the group special.",
-        who_canada_intro: "Learn about @A2OSOULCANADA—an independent Canadian fan hub made with love for fellow fans.",
-        suggestions_intro: "Have an idea for the hub? Write your suggestion and copy or download a clean summary.",
-        merch_intro: "Design unofficial fan merch on a T-Shirt, Hoodie, Cap, or Tote Bag with the @A2OSoulCanada watermark and download your PNG or summary!",
-        rules_intro: "Keep things kind, respectful, free, and privacy-safe. Contact: kimmykimkimarin14@gmail.com."
-      },
-      fr: {
-        home_p1: "Salut ! Ici tu peux parcourir les 27 onglets actifs, noter tes Soul Points manuellement, personnaliser ton SOUL Passport et copier ou télécharger tes résumés.",
-        home_p2: "Rappel : c'est un hub de fans indépendant (@A2OSOULCANADA), sans affiliation officielle avec A2O Entertainment. Ne partage jamais de vraies coordonnées ou infos personnelles.",
-        points_intro: "Tu peux saisir et ajuster tes Soul Points manuellement ici au fil du mois. Le solde officiel est suivi dans le registre et vérifié avec ton reçu de fin de mois.",
-        points_rates_title: "Barème des Points & Bonus",
-        points_rates_list: "• Événements normaux (shout-outs, anniversaires, événements standards) : +5 pts\n• Événements spéciaux (2 mois & 6 mois) : +10 pts\n• Événements dorés (grandes mises à jour non annoncées) : +15 pts\n• Gagnant Shout-Out hebdomadaire : +500 pts gratuits\n• Gagnant Collab : +1 000 pts gratuits\n• Top 3 mensuel des fans : +50 pts bonus chacun",
-        profile_intro: "Configure ton profil fan avec un pseudo ou handle uniquement (aucun nom réel ni donnée personnelle).",
-        passport_intro: "Personnalise ton SOUL Passport avec ton pseudo, ta devise, ta couleur, ta bordure, ton badge et tes tampons.",
-        members_intro: "Découvre les 15 membres d'A2O SOUL, leurs rôles, anniversaires et MBTI.",
-        bias_intro: "Choisis ton bias parmi les 15 membres et génère un résumé à copier ou télécharger.",
-        fandom_intro: "Vote pour l'ambiance du nom de fandom et exporte ton résumé.",
-        birthdays_intro: "Le 1er janvier (anniversaire de Seoha & lancement) garde les couleurs par défaut, et le changement automatique de thème d'anniversaire démarre le 6 janvier (anniversaire de Zai).",
-        news_intro: "Onglet Actualités dédié (séparé des Vidéos) pour les infos et annonces du hub.",
-        videos_intro: "Onglet Vidéos dédié (séparé des Actualités) pour les clips et moments forts.",
-        schedule_intro: "Les dates clés et rendez-vous fans à venir au même endroit.",
-        lore_intro: "Découvre l'univers ACE / Soulite et les repères du lore.",
-        eras_intro: "Retrace les ères et étapes marquantes d'A2O SOUL.",
-        shoutouts_intro: "Célèbre les shout-outs hebdomadaires de la communauté.",
-        boost_intro: "Calcule tes tickets Boost Collab Argent (5 pts, +0,5%), Or (10 pts, +0,8%) et Diamant (15 pts, +1,0%), ajoute un lien photo et exporte ton résumé pour Candidatures Collab.",
-        collab_intro: "Prêt à postuler pour une collab ? Indique tes infos—y compris les tickets achetés et ton pourcentage de boost actuel (sans fuseau horaire). Statut : \"Coming Soon\" jusqu'à relecture (\"Once Reviewed\").",
-        special_intro: "Bienvenue dans le Hub d'Événements Spéciaux avec le Hub Anniversaire Seoha & Zai : coffre d'hommages, 19 actes de gentillesse pour Seoha, 15 pour Zai, relais 24h, shout-outs et Lettres Sans Frontières.",
-        letters_intro: "Prévisualise et prépare ta lettre de fan ci-dessous. La zone \"Coming Soon\" se trouve au-dessus de l'aperçu et de l'envoi.",
-        map_intro: "Fais tourner le globe ! Il démarre à 0 : choisis un pays et un nombre pour placer une épingle rouge.",
-        voting_intro: "Retrouve les infos de vote et garde un résumé de tes rappels.",
-        clock_intro: "Horloges en direct pour CST, EST, PST, KST et UTC.",
-        glossary_intro: "Nouveau fan ? Voici un guide simple des termes et repères du hub.",
-        who_soul_intro: "Présentation d'A2O SOUL du point de vue des fans.",
-        who_canada_intro: "Découvre @A2OSOULCANADA, un hub de fans canadien indépendant.",
-        suggestions_intro: "Tu as une idée pour le hub ? Écris ta suggestion et copie ou télécharge un résumé.",
-        merch_intro: "Crée un merch fan non officiel (T-Shirt, Sweat à capuche, Casquette ou Tote Bag) avec le filigrane @A2OSoulCanada et télécharge ton PNG ou résumé !",
-        rules_intro: "Garde l'espace bienveillant, gratuit et respectueux de la vie privée. Contact : kimmykimkimarin14@gmail.com."
-      },
-      ko: {
-        home_p1: "안녕! 이곳에서 27개 오픈 활성 탭을 둘러보고, 소울 포인트를 직접 기록하며, SOUL 패스포트를 꾸미고 요약을 복사하거나 다운로드할 수 있어요.",
-        home_p2: "안내: @A2OSOULCANADA는 A2O 엔터테인먼트와 공식 제휴된 채널이 아닌 독립 팬 허브입니다. 실명이나 개인정보는 절대 입력하지 마세요.",
-        points_intro: "포인트 적립과 사용 내역을 이곳에 직접 입력해 볼 수 있어요. 공식 잔액은 마스터 장부에서 관리되며 월말 영수증과 대조합니다.",
-        points_rates_title: "포인트 지급 기준 & 보너스",
-        points_rates_list: "• 일반 이벤트 (주간 샤우트아웃, 생일 메시지, 일반 활동): +5 pts\n• 스페셜 이벤트 (2개월·6개월 이벤트): +10 pts\n• 골든 이벤트 (사전 예고 없는 대형 업데이트): +15 pts\n• 주간 샤우트아웃 우승: +500 무료 pts\n• 콜랩 우승: +1,000 무료 pts\n• 월간 Top 3 팬: 각 +50 보너스 pts",
-        profile_intro: "닉네임이나 핸들만 사용해 팬 프로필을 만들어 보세요 (실명·개인정보 금지).",
-        passport_intro: "닉네임, 좌우명, 색상, 테두리, 배지, 스탬프로 나만의 SOUL 패스포트를 꾸며보세요.",
-        members_intro: "A2O SOUL 15명의 멤버와 포지션, 생일, MBTI를 확인해 보세요.",
-        bias_intro: "15명 중 최애를 선택하고 복사·저장할 수 있는 요약을 만들어 보세요.",
-        fandom_intro: "원하는 팬덤명 느낌에 투표하고 요약을 남겨보세요.",
-        birthdays_intro: "1월 1일(서하 생일·허브 오픈)에는 기본 컬러가 유지되고, 1월 6일(자이 생일)부터 생일 주간 컬러 테마 전환이 시작됩니다.",
-        news_intro: "비디오와 분리된 전용 뉴스 탭에서 소식과 공지를 확인하세요.",
-        videos_intro: "뉴스와 분리된 전용 비디오 탭에서 영상과 하이라이트를 만나보세요.",
-        schedule_intro: "주요 일정과 팬 이벤트를 한눈에 확인해 보세요.",
-        lore_intro: "ACE / 소울라이트 세계관과 스토리를 살펴보세요.",
-        eras_intro: "A2O SOUL의 활동기와 주요 순간들을 돌아보세요.",
-        shoutouts_intro: "매주 팬 샤우트아웃과 커뮤니티 하이라이트를 확인하세요.",
-        boost_intro: "실버(5 pts, +0.5%), 골드(10 pts, +0.8%), 다이아몬드(15 pts, +1.0%) 콜랩 부스트 티켓을 계산하고 사진 링크를 붙여 콜랩 신청에 활용할 요약을 만들어 보세요.",
-        collab_intro: "콜랩 신청을 준비 중이신가요? 구매한 티켓 수와 현재 부스트 %를 모두 적어주세요 (시간대 항목 없음). 검토 전에는 \"Coming Soon\", 검토 후에는 \"Once Reviewed\"로 표시됩니다.",
-        special_intro: "서하 & 자이 생일 허브가 포함된 스페셜 이벤트 허브입니다: 트리뷰트 보관함, 서하 19가지 선행, 자이 15가지 선행, 24시간 릴레이, 샤우트아웃, 레터 어크로스 보더스.",
-        letters_intro: "팬레터를 미리 보고 작성해 보세요. 미리보기 및 제출 영역 위에 \"Coming Soon\" 검토 박스가 있습니다.",
-        map_intro: "글로브를 드래그해 회전해 보세요! 0에서 시작하며 국가와 수를 고르면 빨간 핀이 찍히고 목록이 갱신됩니다.",
-        voting_intro: "투표 안내를 확인하고 나만의 투표 메모를 저장해 보세요.",
-        clock_intro: "CST, EST, PST, KST, UTC 실시간 시계를 확인하세요.",
-        glossary_intro: "입덕했거나 허브 용어가 궁금하다면 이곳 가이드를 확인하세요.",
-        who_soul_intro: "팬 시선으로 보는 A2O SOUL 소개입니다.",
-        who_canada_intro: "@A2OSOULCANADA는 팬들을 위해 만든 독립 캐나다 팬 허브입니다.",
-        suggestions_intro: "허브 아이디어가 있나요? 제안을 적고 요약을 복사하거나 다운로드하세요.",
-        merch_intro: "@A2OSoulCanada 워터마크가 들어간 티셔츠, 후드, 캡, 토트백 비공식 굿즈를 디자인하고 PNG나 요약을 다운로드하세요!",
-        rules_intro: "따뜻하고 예의 바르게, 무료·프라이버시 안전 원칙을 지켜주세요. 문의: kimmykimkimarin14@gmail.com."
-      },
-      pt: {
-        menu_label: "Abas",
-        welcome_title: "Bem-vindo ao Hub de Fãs do A2O SOUL",
-        fan_hub_sub: "@A2OSOULCANADA • Espaço Independente de Fãs",
-        fan_badge: "@A2OSOULCANADA • VISÃO DO FÃ",
-        hero_desc: "Seu espaço feito de fã para fã para celebrar o A2O SOUL, acompanhar seus Soul Points e carimbos do SOUL Passport, participar de atividades e salvar resumos.",
-        theme_sim_label: "Prévia do Tema de Aniversário (A partir de 6 de jan.):",
-        theme_default_btn: "Padrão 1º de jan.",
-        theme_zai_btn: "Semana Zai (6+ jan.)",
-        theme_member_btn: "Prévia Semana Membro",
-        sidebar_heading: "Abas Ativas no Lançamento (1–27)",
-        kahoot_alert_title: "Lembrete do Kahoot de Sábado (Quinzenal)",
-        kahoot_alert_body: "A cada dois sábados! Fique de olho no aviso pré-jogo e na inscrição apenas com apelido.",
-        launch_alert_title: "Lançamento em Janeiro & Troca de Tema",
-        launch_alert_body: "As cores padrão continuam em 1º de janeiro (aniversário da Seoha) e a troca de tema começa em 6 de janeiro (aniversário da Zai).",
-        coming_soon_review: "Em Breve — Seu envio aparecerá aqui após a revisão.",
-        copy_summary: "Copiar Resumo",
-        download_txt: "Baixar Resumo (.txt)",
-        tab_home: "Início",
-        tab_soul_points: "Soul Points",
-        tab_fan_profile: "Perfil de Fã",
-        tab_soul_passport: "SOUL Passport",
-        tab_members: "Membros & Lineup (15)",
-        tab_bias: "Bias",
-        tab_fandom_name: "Nome do Fandom",
-        tab_birthdays: "Aniversários",
-        tab_news: "Notícias",
-        tab_videos: "Vídeos",
-        tab_schedule: "Agenda do Grupo",
-        tab_lore: "Lore",
-        tab_eras: "Eras",
-        tab_shoutouts: "Destaques da Semana",
-        tab_boost_tickets: "Tickets Boost Collab",
-        tab_collab_apps: "Inscrições para Collab",
-        tab_special_events: "Hub de Eventos Especiais (Seoha & Zai)",
-        tab_fan_letters: "Cartas de Fãs",
-        tab_global_map: "Mapa Global SOUL",
-        tab_voting: "Votações (A2O Soul)",
-        tab_timezone_clock: "Fuso Horário & Relógio",
-        tab_glossary: "Glossário / Guia para Novos Fãs",
-        tab_who_soul: "Quem é o A2O Soul",
-        tab_who_canada: "Quem é o A2O Soul Canada",
-        tab_suggestions: "Sugestões de Fãs",
-        tab_merch_game: "Jogo de Criar Merch",
-        tab_rules_contact: "Regras do Hub & Contato"
-      }
-    };
-
-    let currentLang = "en";
-    let activeTabId = "home";
-
-    function showToast(msg) {
-      const box = document.getElementById("toastBox");
-      box.textContent = msg;
-      box.classList.add("show");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => box.classList.remove("show"), 2200);
-    }
-
-    function copyTextSummary(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast("Summary copied!")).catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
-      }
-    }
-
-    function fallbackCopy(text) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      showToast("Summary copied!");
-    }
-
-    function downloadTxtSummary(filename, text) {
-      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("Downloaded " + filename);
-    }
-
-    function normalizeHandle(raw) {
-      const clean = (raw || "").trim().toLowerCase();
-      if (!clean) return "@fan";
-      return clean.startsWith("@") ? clean : "@" + clean;
-    }
-
-    function buildPanels() {
-      const nav = document.getElementById("sidebarNav");
-      const container = document.getElementById("panelsContainer");
-      nav.innerHTML = "";
-      container.innerHTML = "";
-
-      TABS.forEach((t) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "tab-nav-btn" + (t.id === activeTabId ? " active" : "");
-        btn.dataset.tabId = t.id;
-        btn.innerHTML = `<span class="tab-num">${t.num}.</span><span data-i18n="${t.key}">${t.en}</span>`;
-        btn.addEventListener("click", () => selectTab(t.id));
-        nav.appendChild(btn);
-
-        const panel = document.createElement("section");
-        panel.className = "tab-panel" + (t.id === activeTabId ? " active" : "");
-        panel.id = "panel-" + t.id;
-        panel.innerHTML = renderTabBody(t);
-        container.appendChild(panel);
-      });
-
-      initInteractiveWidgets();
-      applyLanguage(currentLang);
-    }
-
-    function renderTabBody(tab) {
-      const c = CONTENT_I18N[currentLang] || CONTENT_I18N.en;
-      const titleText = (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][tab.key]) || tab.en;
-
-      switch (tab.id) {
-        case "home":
-          return `
-            <div class="card">
-              <h2 class="card-title">${titleText}</h2>
-              <p class="muted" style="margin-bottom:10px;">${c.home_p1}</p>
-              <p class="muted">${c.home_p2}</p>
-            </div>
-            <div class="grid-3">
-              <div class="card">
-                <h3 class="card-title">2. Soul Points</h3>
-                <p class="muted">Track your points manually, check activity rates, and match with your monthly receipt.</p>
-                <button type="button" class="btn" onclick="selectTab('soul-points')">Open Soul Points</button>
-              </div>
-              <div class="card">
-                <h3 class="card-title">4. SOUL Passport</h3>
-                <p class="muted">Customize your personal stamp book with colors, patterns, badges, and stamps.</p>
-                <button type="button" class="btn" onclick="selectTab('soul-passport')">Open SOUL Passport</button>
-              </div>
-              <div class="card">
-                <h3 class="card-title">17. Special Events Hub</h3>
-                <p class="muted">Seoha (Jan 1) & Zai (Jan 6) Birthday Hub, kindness acts, relay, and letters.</p>
-                <button type="button" class="btn btn-crimson" onclick="selectTab('special-events-hub')">Open Birthday Hub</button>
-              </div>
-            </div>
-          `;
-
-        case "soul-points":
-          return `
-            <div class="card">
-              <h2 class="card-title">${titleText}</h2>
-              <p class="muted" style="margin-bottom:12px;">${c.points_intro}</p>
-              <div class="card" style="background:#F8FAFC;margin-bottom:14px;">
-                <h3 class="card-title" style="font-size:1rem;">${c.points_rates_title}</h3>
-                <div class="preview-box" style="background:#FFFFFF;">${c.points_rates_list}</div>
-              </div>
-              <div class="grid-2">
-                <div>
-                  <label for="spHandle">Your Fan Handle / Nickname</label>
-                  <input type="text" id="spHandle" placeholder="@yourhandle" />
-                  <label for="spManualBalance">Your Current Manual Points Balance</label>
-                  <input type="number" id="spManualBalance" value="0" min="0" />
-                </div>
-                <div>
-                  <label for="spEarnedAdd">Add Earned Points (e.g., +5 normal, +10 special, +15 golden)</label>
-                  <input type="number" id="spEarnedAdd" value="0" min="0" />
-                  <label for="spSpentSub">Subtract Spent Points (e.g., tickets, items)</label>
-                  <input type="number" id="spSpentSub" value="0" min="0" />
-                </div>
-              </div>
-              <label for="spNotes">What You Earned or Spent Points On (for Monthly Receipt Check)</label>
-              <textarea id="spNotes" placeholder="List activities earned or items/tickets spent on..."></textarea>
-              <button type="button" class="btn btn-crimson" id="spUpdateBtn">Update My Points Preview</button>
-              <div class="preview-box" id="spSummaryBox">Starting / Manual Balance: 0 pts | After +/-: 0 pts</div>
-              <button type="button" class="btn" onclick="copyTextSummary(document.getElementById('spSummaryBox').textContent)" data-i18n="copy_summary">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).copy_summary}</button>
-              <button type="button" class="btn btn-outline" onclick="downloadTxtSummary('soul-points-summary.txt', document.getElementById('spSummaryBox').textContent)" data-i18n="download_txt">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).download_txt}</button>
-            </div>
-          `;
-
-        case "fan-profile":
-          return `
-            <div class="card">
-              <h2 class="card-title">${titleText}</h2>
-              <p class="muted">${c.profile_intro}</p>
-              <label for="profHandle">Fan Handle / Nickname (No Real Names or PII)</label>
-              <input type="text" id="profHandle" placeholder="@soulfan_ca" />
-              <label for="profBias">Favorite Member / Bias</label>
-              <input type="text" id="profBias" placeholder="e.g., Seoha, Zai, or OT15" />
-              <label for="profBio">Fan Vibe / Favorite Era</label>
-              <textarea id="profBio" placeholder="Share your favorite era, song, or CLEAN SOUL note..."></textarea>
-              <div class="preview-box" id="profPreview">Fan Handle: @soulfan_ca | Bias: OT15</div>
-              <button type="button" class="btn btn-crimson" onclick="copyTextSummary(document.getElementById('profPreview').textContent)">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).copy_summary}</button>
-              <button type="button" class="btn btn-outline" onclick="downloadTxtSummary('fan-profile.txt', document.getElementById('profPreview').textContent)">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).download_txt}</button>
-            </div>
-          `;
-
-        case "soul-passport":
-          return `
-            <div class="card">
-              <h2 class="card-title">${titleText}</h2>
-              <p class="muted">${c.passport_intro}</p>
-              <div class="grid-3">
-                <div>
-                  <label for="ppNickname">Passport Nickname / Handle</label>
-                  <input type="text" id="ppNickname" placeholder="@passport_fan" />
-                  <label for="ppMotto">SOUL Motto</label>
-                  <input type="text" id="ppMotto" placeholder="Walking with A2O SOUL!" />
-                </div>
-                <div>
-                  <label for="ppColor">Accent Color</label>
-                  <select id="ppColor">
-                    <option value="#C8102E">Crimson Red (#C8102E)</option>
-                    <option value="#0D1B2A">Deep Navy (#0D1B2A)</option>
-                    <option value="#1D4ED8">Royal Blue</option>
-                    <option value="#0F766E">Teal</option>
-                    <option value="#7C3AED">Violet</option>
-                  </select>
-                  <label for="ppPattern">Border / Card Pattern</label>
-                  <select id="ppPattern">
-                    <option value="pattern-dots">Soft Dots</option>
-                    <option value="pattern-grid">Clean Grid</option>
-                    <option value="pattern-stripes">Diagonal Stripes</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="ppBadge">Badge / Emblem</label>
-                  <select id="ppBadge">
-                    <option value="★ SOUL Star">★ SOUL Star</option>
-                    <option value="🍁 Canada SOUL">🍁 Canada SOUL</option>
-                    <option value="✦ ACE Emblem">✦ ACE Emblem</option>
-                    <option value="♡ Kindness Heart">♡ Kindness Heart</option>
-                  </select>
-                  <label for="ppStamp">Stamp Sticker</label>
-                  <select id="ppStamp">
-                    <option value="[STAMP: JAN 1 LAUNCH]">[STAMP: JAN 1 LAUNCH]</option>
-                    <option value="[STAMP: SEOHA JAN 1]">[STAMP: SEOHA JAN 1]</option>
-                    <option value="[STAMP: ZAI JAN 6]">[STAMP: ZAI JAN 6]</option>
-                    <option value="[STAMP: CLEAN SOUL]">[STAMP: CLEAN SOUL]</option>
-                  </select>
-                </div>
-              </div>
-              <div class="passport-card pattern-dots" id="passportCardPreview">
-                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                  <strong id="ppOutName">@passport_fan</strong>
-                  <span id="ppOutBadge" style="font-weight:800;">★ SOUL Star</span>
-                </div>
-                <p class="muted" id="ppOutMotto" style="margin:6px 0;">Walking with A2O SOUL!</p>
-                <div style="font-weight:800;margin-top:6px;" id="ppOutStamp">[STAMP: JAN 1 LAUNCH]</div>
-              </div>
-              <button type="button" class="btn btn-crimson" onclick="copyTextSummary(getPassportSummary())">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).copy_summary}</button>
-              <button type="button" class="btn btn-outline" onclick="downloadTxtSummary('soul-passport.txt', getPassportSummary())">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).download_txt}</button>
-            </div>
-          `;
-
-        case "members-lineup":
-          return `
-            <div class="card">
-              <h2 class="card-title">${titleText}</h2>
-              <p class="muted" style="margin-bottom:12px;">${c.members_intro}</p>
-              <div class="grid-members">
-                ${MEMBERS_15.map((m, idx) => `
-                  <div class="member-card" style="border-top-color:${m.color};">
-                    <div class="member-avatar" style="background:${m.color};">${m.name.slice(0, 2).toUpperCase()}</div>
-                    <strong>#${idx + 1} ${m.name}</strong>
-                    <div class="muted">${m.role}</div>
-                    <div class="muted">Birthday: ${m.bday} • MBTI: ${m.mbti}</div>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          `;
-
-        case "bias":
-          return `
-            <div class="card">
-              <h2 class="card-title">${titleText}</h2>
-              <p class="muted">${c.bias_intro}</p>
-              <label for="biasSelect">Choose Your Bias (15 Members)</label>
-              <select id="biasSelect">
-                ${MEMBERS_15.map((m) => `<option value="${m.name}">${m.name} (${m.mbti})</option>`).join("")}
-              </select>
-              <div class="preview-box" id="biasSummary">Selected Bias: Seoha (ENFJ)</div>
-              <button type="button" class="btn btn-crimson" onclick="copyTextSummary(document.getElementById('biasSummary').textContent)">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).copy_summary}</button>
-              <button type="button" class="btn btn-outline" onclick="downloadTxtSummary('bias-summary.txt', document.getElementById('biasSummary').textContent)">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).download_txt}</button>
-            </div>
-          `;
-
-        case "fandom-name":
-          return `
-            <div class="card">
-              <h2 class="card-title">${titleText}</h2>
-              <p class="muted">${c.fandom_intro}</p>
-              <label for="fandomChoice">Fandom Name Vibe Pick</label>
-              <select id="fandomChoice">
-                <option value="SOULMATE / SOULERS">SOULMATE / SOULERS</option>
-                <option value="STARLIGHT SOUL">STARLIGHT SOUL</option>
-                <option value="ACE SOUL">ACE SOUL</option>
-                <option value="HARMONY SOUL">HARMONY SOUL</option>
-              </select>
-              <div class="preview-box" id="fandomSummary">Fandom Name Pick: SOULMATE / SOULERS</div>
-              <button type="button" class="btn btn-crimson" onclick="copyTextSummary(document.getElementById('fandomSummary').textContent)">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).copy_summary}</button>
-              <button type="button" class="btn btn-outline" onclick="downloadTxtSummary('fandom-name-pick.txt', document.getElementById('fandomSummary').textContent)">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).download_txt}</button>
-            </div>
-          `;
-
-        case "birthdays":
-          return `
-            <div class="card">
-              <h2 class="card-title">${titleText}</h2>
-              <p class="muted" style="margin-bottom:10px;">${c.birthdays_intro}</p>
-              <div class="grid-2">
-                <div class="card" style="background:#F8FAFC;margin:0;">
-                  <strong>January 1 — Seoha's Birthday (Hub Launch)</strong>
-                  <p class="muted">Default hub colors stay active on January 1 so we see the hub's launch palette right away.</p>
-                </div>
-                <div class="card" style="background:#F8FAFC;margin:0;">
-                  <strong>January 6 — Zai's Birthday (Theme Switch Starts)</strong>
-                  <p class="muted">Automatic birthday week color theme switching starts on January 6 and runs for member birthday weeks.</p>
-                </div>
-              </div>
-            </div>
-          `;
-
-        case "news":
-          return `<div class="card"><h2 class="card-title">${titleText}</h2><p class="muted">${c.news_intro}</p><div class="preview-box">• Jan 1, 2027: Welcome to the A2O SOUL Fan Hub launch day!\n• Jan 6, 2027: Zai birthday & birthday week color theme switch kick-off.</div></div>`;
-
-        case "videos":
-          return `<div class="card"><h2 class="card-title">${titleText}</h2><p class="muted">${c.videos_intro}</p><div class="preview-box">• Featured Fan & Official Video Highlights (kept separate from the News tab for easy browsing).</div></div>`;
-
-        case "group-schedule":
-          return `<div class="card"><h2 class="card-title">${titleText}</h2><p class="muted">${c.schedule_intro}</p><div class="preview-box">• Jan 1, 2027: Fan Hub Launch & Seoha Birthday\n• Jan 6, 2027: Zai Birthday & Theme Switch Start\n• Every 2nd Saturday: Bi-Weekly Saturday Kahoot Reminder</div></div>`;
-
-        case "lore":
-          return `<div class="card"><h2 class="card-title">${titleText}</h2><p class="muted">${c.lore_intro}</p><div class="preview-box">Explore A2O SOUL's ACE and Soulite storyline, symbols, and fan theories together.</div></div>`;
-
-        case "eras":
-          return `<div class="card"><h2 class="card-title">${titleText}</h2><p class="muted">${c.eras_intro}</p><div class="preview-box">Follow A2O SOUL's journey across pre-debut, debut, and milestone eras.</div></div>`;
-
-        case "weekly-shout-outs":
-          return `<div class="card"><h2 class="card-title">${titleText}</h2><p class="muted">${c.shoutouts_intro}</p><div class="preview-box">Weekly Shout-Outs celebrate positive fan energy and community spirit (normal events award +5 pts; shout-out winner bonus is +500 free pts).</div></div>`;
-
-        case "collab-boost-tickets":
-          return `
-            <div class="card">
-              <h2 class="card-title">${titleText}</h2>
-              <p class="muted">${c.boost_intro}</p>
-              <div class="grid-3">
-                <div>
-                  <label for="silverQty">Silver Tickets (5 pts, +0.5% each)</label>
-                  <input type="number" id="silverQty" value="0" min="0" />
-                </div>
-                <div>
-                  <label for="goldQty">Gold Tickets (10 pts, +0.8% each)</label>
-                  <input type="number" id="goldQty" value="0" min="0" />
-                </div>
-                <div>
-                  <label for="diamondQty">Diamond Tickets (15 pts, +1.0% each)</label>
-                  <input type="number" id="diamondQty" value="0" min="0" />
-                </div>
-              </div>
-              <label for="boostPhotoLink">Photo / Proof Link (Optional)</label>
-              <input type="url" id="boostPhotoLink" placeholder="https://..." />
-              <div class="preview-box" id="boostCalcOutput">Tickets: 0 | Total Points: 0 pts | Total Boost: +0.0% | Photo: None</div>
-              <button type="button" class="btn btn-crimson" onclick="copyTextSummary(document.getElementById('boostCalcOutput').textContent)">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).copy_summary}</button>
-              <button type="button" class="btn btn-outline" onclick="downloadTxtSummary('collab-boost-tickets.txt', document.getElementById('boostCalcOutput').textContent)">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).download_txt}</button>
-            </div>
-          `;
-
-        case "applications-to-collab":
-          return `
-            <div class="card">
-              <h2 class="card-title">${titleText}</h2>
-              <p class="muted">${c.collab_intro}</p>
-              <div class="coming-soon-box" style="margin-top:10px;">
-                <strong>Status:</strong> Coming Soon — Once Reviewed
-              </div>
-              <div class="grid-2">
-                <div>
-                  <label for="caHandle">Fan Handle / Nickname</label>
-                  <input type="text" id="caHandle" placeholder="@yourhandle" />
-                  <label for="caPlatform">Platform</label>
-                  <select id="caPlatform">
-                    <option value="X (Twitter)">X (Twitter)</option>
-                    <option value="Instagram">Instagram</option>
-                    <option value="TikTok / Other">TikTok / Other</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="caTicketsPurchased">Tickets Purchased (e.g., 2 Silver, 1 Gold)</label>
-                  <input type="text" id="caTicketsPurchased" placeholder="e.g., 2 Silver, 1 Gold" />
-                  <label for="caBoostPct">Current Boost Percentage</label>
-                  <input type="text" id="caBoostPct" placeholder="e.g., +1.8%" />
-                </div>
-              </div>
-              <label for="caIdea">Collab Type / Idea & Photo Link</label>
-              <textarea id="caIdea" placeholder="Share your collab idea and optional photo link..."></textarea>
-              <div class="preview-box" id="caPreview">Status: Coming Soon (Once Reviewed) | Handle: @yourhandle | Tickets Purchased: None | Boost %: +0.0%</div>
-              <button type="button" class="btn btn-crimson" id="caBuildBtn">Preview Application Summary</button>
-              <button type="button" class="btn" onclick="copyTextSummary(document.getElementById('caPreview').textContent)">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).copy_summary}</button>
-              <button type="button" class="btn btn-outline" onclick="downloadTxtSummary('collab-application.txt', document.getElementById('caPreview').textContent)">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).download_txt}</button>
-            </div>
-          `;
-
-        case "special-events-hub":
-          return `
-            <div class="card">
-              <h2 class="card-title">${titleText}</h2>
-              <p class="muted" style="margin-bottom:12px;">${c.special_intro}</p>
-              <div class="grid-2">
-                <div class="card" style="background:#F8FAFC;margin:0;">
-                  <strong>Birthday Tribute Vault & Community Shout-Outs</strong>
-                  <p class="muted">Filterable tributes for Seoha (Jan 1) and Zai (Jan 6), plus community shout-outs and links.</p>
-                </div>
-                <div class="card" style="background:#F8FAFC;margin:0;">
-                  <strong>Kindness Acts & 24-Hour Global Relay</strong>
-                  <p class="muted">19 kindness acts for Seoha • 15 kindness acts for Zai • 24-hour relay across Asia/Australia, Europe, and Canada (EST → CST → PST).</p>
-                </div>
-              </div>
-              <div class="card" style="margin-top:14px;">
-                <h3 class="card-title">Letters Across Borders (Birthday Hub)</h3>
-                <div class="coming-soon-box">
-                  <strong data-i18n="coming_soon_review">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).coming_soon_review}</strong>
-                </div>
-                <label for="labHandle">Fan Handle / Nickname</label>
-                <input type="text" id="labHandle" placeholder="@yourhandle" />
-                <label for="labLang">Letter Language</label>
-                <select id="labLang">
-                  <option value="English">English</option>
-                  <option value="Français">Français</option>
-                  <option value="한국어">한국어</option>
-                  <option value="Português">Português</option>
-                </select>
-                <label for="labText">Your Letter Across Borders</label>
-                <textarea id="labText" placeholder="Write your birthday letter to Seoha or Zai..."></textarea>
-                <div class="preview-box" id="labPreview">Preview will appear here as you type...</div>
-                <button type="button" class="btn btn-crimson" id="labSubmitBtn">Submit / Prepare Letter</button>
-                <button type="button" class="btn" onclick="copyTextSummary(document.getElementById('labPreview').textContent)">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).copy_summary}</button>
-                <button type="button" class="btn btn-outline" onclick="downloadTxtSummary('letter-across-borders.txt', document.getElementById('labPreview').textContent)">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).download_txt}</button>
-              </div>
-            </div>
-          `;
-
-        case "fan-letters":
-          return `
-            <div class="card">
-              <h2 class="card-title">${titleText}</h2>
-              <p class="muted" style="margin-bottom:12px;">${c.letters_intro}</p>
-              <div class="coming-soon-box">
-                <strong data-i18n="coming_soon_review">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).coming_soon_review}</strong>
-              </div>
-              <label for="flHandle">Fan Handle / Nickname (No Real Names)</label>
-              <input type="text" id="flHandle" placeholder="@yourhandle" />
-              <label for="flMessage">Your Fan Letter</label>
-              <textarea id="flMessage" placeholder="Write your letter to A2O SOUL..."></textarea>
-              <div class="preview-box" id="flPreview">Preview will appear here as you type...</div>
-              <button type="button" class="btn btn-crimson" id="flSubmitBtn">Submit / Prepare Fan Letter</button>
-              <button type="button" class="btn" onclick="copyTextSummary(document.getElementById('flPreview').textContent)">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).copy_summary}</button>
-              <button type="button" class="btn btn-outline" onclick="downloadTxtSummary('fan-letter.txt', document.getElementById('flPreview').textContent)">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).download_txt}</button>
-            </div>
-          `;
-
-        case "global-soul-map":
-          return `
-            <div class="card">
-              <h2 class="card-title">${titleText}</h2>
-              <p class="muted">${c.map_intro}</p>
-              <div class="globe-stage" id="globeStage" title="Drag to rotate globe">
-                <div class="globe-grid" id="globeGrid"></div>
-              </div>
-              <div class="grid-2">
-                <div>
-                  <label for="mapCountry">Country / Region</label>
-                  <select id="mapCountry">
-                    <option value="Canada" data-x="28%" data-y="32%">Canada</option>
-                    <option value="South Korea" data-x="76%" data-y="38%">South Korea</option>
-                    <option value="France" data-x="50%" data-y="33%">France</option>
-                    <option value="Brazil" data-x="36%" data-y="62%">Brazil</option>
-                    <option value="United States" data-x="25%" data-y="39%">United States</option>
-                    <option value="Japan" data-x="81%" data-y="40%">Japan</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="mapCount">Fan Count to Add</label>
-                  <input type="number" id="mapCount" value="1" min="1" />
-                </div>
-              </div>
-              <button type="button" class="btn btn-crimson" id="addPinBtn">Place Red Pin & Update Count</button>
-              <button type="button" class="btn btn-outline" id="resetMapBtn">Reset to 0</button>
-              <div class="preview-box" id="mapListBox">Total Pins / Count: 0 | No countries added yet.</div>
-            </div>
-          `;
-
-        case "voting":
-          return `<div class="card"><h2 class="card-title">${titleText}</h2><p class="muted">${c.voting_intro}</p><div class="preview-box">Check official voting windows and keep your personal checklist ready.</div></div>`;
-
-        case "timezone-clock":
-          return `
-            <div class="card">
-              <h2 class="card-title">${titleText}</h2>
-              <p class="muted">${c.clock_intro}</p>
-              <div class="preview-box" id="multiClockBox">Loading timezones...</div>
-            </div>
-          `;
-
-        case "fan-glossary":
-          return `<div class="card"><h2 class="card-title">${titleText}</h2><p class="muted">${c.glossary_intro}</p><div class="preview-box">• Soul Points: Fan activity/event points tracked manually with monthly receipt checks.\n• SOUL Passport: Your customizable digital stamp book.\n• Collab Boost Tickets: Silver (5 pts, +0.5%), Gold (10 pts, +0.8%), Diamond (15 pts, +1.0%).</div></div>`;
-
-        case "who-are-a2o-soul":
-          return `<div class="card"><h2 class="card-title">${titleText}</h2><p class="muted">${c.who_soul_intro}</p><div class="preview-box">A2O SOUL is a 15-member group celebrated here by fans worldwide.</div></div>`;
-
-        case "who-is-a2o-soul-canada":
-          return `<div class="card"><h2 class="card-title">${titleText}</h2><p class="muted">${c.who_canada_intro}</p><div class="preview-box">@A2OSOULCANADA is a fan-run hub created for fans, by fans, with free community activities and zero personal data collection.</div></div>`;
-
-        case "fan-suggestions":
-          return `
-            <div class="card">
-              <h2 class="card-title">${titleText}</h2>
-              <p class="muted">${c.suggestions_intro}</p>
-              <label for="sugHandle">Fan Handle / Nickname</label>
-              <input type="text" id="sugHandle" placeholder="@yourhandle" />
-              <label for="sugText">Your Suggestion</label>
-              <textarea id="sugText" placeholder="Share a constructive idea for the hub..."></textarea>
-              <div class="preview-box" id="sugPreview">Suggestion preview will appear here...</div>
-              <button type="button" class="btn btn-crimson" id="sugBtn">Update Suggestion Summary</button>
-              <button type="button" class="btn" onclick="copyTextSummary(document.getElementById('sugPreview').textContent)">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).copy_summary}</button>
-              <button type="button" class="btn btn-outline" onclick="downloadTxtSummary('fan-suggestion.txt', document.getElementById('sugPreview').textContent)">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).download_txt}</button>
-            </div>
-          `;
-
-        case "design-merch-game":
-          return `
-            <div class="card">
-              <h2 class="card-title">${titleText}</h2>
-              <p class="muted">${c.merch_intro}</p>
-              <div class="grid-3">
-                <div>
-                  <label for="merchGarment">Garment Shape</label>
-                  <select id="merchGarment">
-                    <option value="shirt">T-Shirt</option>
-                    <option value="hoodie">Hoodie</option>
-                    <option value="cap">Cap</option>
-                    <option value="tote">Tote Bag</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="merchColor">Garment Color</label>
-                  <select id="merchColor">
-                    <option value="#0D1B2A">Deep Navy (#0D1B2A)</option>
-                    <option value="#FFFFFF">Pure White (#FFFFFF)</option>
-                    <option value="#C8102E">Crimson Red (#C8102E)</option>
-                    <option value="#CBD5E1">Soft Light Gray (#CBD5E1)</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="merchText">Fan Design Text (Optional)</label>
-                  <input type="text" id="merchText" placeholder="A2O SOUL" maxlength="22" />
-                </div>
-              </div>
-              <div class="merch-canvas-wrap" style="margin-top:12px;">
-                <canvas id="merchCanvas" class="merch-canvas" width="360" height="340"></canvas>
-              </div>
-              <button type="button" class="btn btn-crimson" id="downloadMerchPngBtn">Download Merch PNG (with @A2OSoulCanada Watermark)</button>
-              <button type="button" class="btn btn-outline" onclick="copyTextSummary(getMerchSummary())">${(TRANSLATIONS[currentLang] || TRANSLATIONS.en).copy_summary}</button>
-            </div>
-          `;
-
-        case "hub-rules-contact":
-          return `
-            <div class="card">
-              <h2 class="card-title">${titleText}</h2>
-              <p class="muted" style="margin-bottom:10px;">${c.rules_intro}</p>
-              <div class="preview-box">• All hub activities are free and fan-made.\n• Never share real names, addresses, or private details.\n• Contact email: kimmykimkimarin14@gmail.com</div>
-            </div>
-          `;
-
-        default:
-          return `<div class="card"><h2 class="card-title">${titleText}</h2></div>`;
-      }
-    }
-
-    function getPassportSummary() {
-      const name = normalizeHandle(document.getElementById("ppNickname")?.value);
-      const motto = document.getElementById("ppMotto")?.value || "Walking with A2O SOUL!";
-      const color = document.getElementById("ppColor")?.value || "#C8102E";
-      const pattern = document.getElementById("ppPattern")?.value || "pattern-dots";
-      const badge = document.getElementById("ppBadge")?.value || "★ SOUL Star";
-      const stamp = document.getElementById("ppStamp")?.value || "[STAMP: JAN 1 LAUNCH]";
-      return `SOUL Passport | Handle: ${name} | Motto: ${motto} | Badge: ${badge} | Stamp: ${stamp} | Color: ${color} | Pattern: ${pattern}`;
-    }
-
-    function getMerchSummary() {
-      const garment = document.getElementById("merchGarment")?.value || "shirt";
-      const color = document.getElementById("merchColor")?.value || "#0D1B2A";
-      const text = document.getElementById("merchText")?.value || "";
-      return `Design Merch Game | Garment: ${garment} | Color: ${color} | Text: ${text} | Watermark: @A2OSoulCanada`;
-    }
-
-    function drawMerchGarment() {
-      const canvas = document.getElementById("merchCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const garment = document.getElementById("merchGarment")?.value || "shirt";
-      const fillCol = document.getElementById("merchColor")?.value || "#0D1B2A";
-      const customText = (document.getElementById("merchText")?.value || "").trim();
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.save();
-      ctx.fillStyle = fillCol;
-      ctx.strokeStyle = "#0D1B2A";
-      ctx.lineWidth = 3;
-
-      ctx.beginPath();
-      if (garment === "shirt") {
-        ctx.moveTo(120, 70);
-        ctx.lineTo(155, 55);
-        ctx.quadraticCurveTo(180, 72, 205, 55);
-        ctx.lineTo(240, 70);
-        ctx.lineTo(305, 115);
-        ctx.lineTo(275, 155);
-        ctx.lineTo(245, 132);
-        ctx.lineTo(245, 285);
-        ctx.lineTo(115, 285);
-        ctx.lineTo(115, 132);
-        ctx.lineTo(85, 155);
-        ctx.lineTo(55, 115);
-        ctx.closePath();
-      } else if (garment === "hoodie") {
-        ctx.moveTo(125, 72);
-        ctx.quadraticCurveTo(180, 32, 235, 72);
-        ctx.lineTo(312, 118);
-        ctx.lineTo(282, 162);
-        ctx.lineTo(250, 138);
-        ctx.lineTo(250, 290);
-        ctx.lineTo(110, 290);
-        ctx.lineTo(110, 138);
-        ctx.lineTo(78, 162);
-        ctx.lineTo(48, 118);
-        ctx.closePath();
-      } else if (garment === "cap") {
-        ctx.moveTo(95, 195);
-        ctx.quadraticCurveTo(95, 95, 180, 95);
-        ctx.quadraticCurveTo(265, 95, 265, 195);
-        ctx.lineTo(315, 205);
-        ctx.quadraticCurveTo(220, 225, 95, 195);
-        ctx.closePath();
-      } else {
-        // tote
-        ctx.moveTo(120, 115);
-        ctx.lineTo(240, 115);
-        ctx.lineTo(255, 290);
-        ctx.lineTo(105, 290);
-        ctx.closePath();
-      }
-      ctx.fill();
-      ctx.stroke();
-
-      const textColor = fillCol === "#FFFFFF" || fillCol === "#CBD5E1" ? "#0D1B2A" : "#FFFFFF";
-      ctx.fillStyle = textColor;
-      ctx.font = "bold 16px sans-serif";
-      ctx.textAlign = "center";
-      const yText = garment === "cap" ? 160 : 195;
-      if (customText) {
-        ctx.fillText(customText, 180, yText);
-      }
-
-      // Mandatory @A2OSoulCanada watermark
-      ctx.font = "bold 12px sans-serif";
-      ctx.globalAlpha = 0.75;
-      ctx.fillText("@A2OSoulCanada", 180, yText + 24);
-      ctx.restore();
-    }
-
-    function initInteractiveWidgets() {
-      // Soul Points calculator
-      const spBtn = document.getElementById("spUpdateBtn");
-      if (spBtn) {
-        const updateSp = () => {
-          const handle = normalizeHandle(document.getElementById("spHandle")?.value);
-          const base = Number(document.getElementById("spManualBalance")?.value || 0);
-          const earned = Number(document.getElementById("spEarnedAdd")?.value || 0);
-          const spent = Number(document.getElementById("spSpentSub")?.value || 0);
-          const notes = (document.getElementById("spNotes")?.value || "").trim() || "None";
-          const total = base + earned - spent;
-          document.getElementById("spSummaryBox").textContent =
-            `Handle: ${handle} | Manual Base: ${base} pts | +Earned: ${earned} pts | -Spent: ${spent} pts | Net Preview: ${total} pts | Notes: ${notes}`;
-        };
-        spBtn.addEventListener("click", updateSp);
-        ["spHandle", "spManualBalance", "spEarnedAdd", "spSpentSub", "spNotes"].forEach((id) => {
-          document.getElementById(id)?.addEventListener("input", updateSp);
-        });
-      }
-
-      // Fan Profile preview
-      ["profHandle", "profBias", "profBio"].forEach((id) => {
-        document.getElementById(id)?.addEventListener("input", () => {
-          const h = normalizeHandle(document.getElementById("profHandle")?.value);
-          const b = document.getElementById("profBias")?.value || "OT15";
-          const bio = document.getElementById("profBio")?.value || "";
-          document.getElementById("profPreview").textContent = `Fan Handle: ${h} | Bias: ${b} | Note: ${bio}`;
-        });
-      });
-
-      // SOUL Passport live preview
-      ["ppNickname", "ppMotto", "ppColor", "ppPattern", "ppBadge", "ppStamp"].forEach((id) => {
-        document.getElementById(id)?.addEventListener("input", syncPassport);
-        document.getElementById(id)?.addEventListener("change", syncPassport);
-      });
-      syncPassport();
-
-      // Bias & Fandom Name
-      document.getElementById("biasSelect")?.addEventListener("change", (e) => {
-        document.getElementById("biasSummary").textContent = `Selected Bias: ${e.target.value}`;
-      });
-      document.getElementById("fandomChoice")?.addEventListener("change", (e) => {
-        document.getElementById("fandomSummary").textContent = `Fandom Name Pick: ${e.target.value}`;
-      });
-
-      // Collab Boost Tickets calculator
-      ["silverQty", "goldQty", "diamondQty", "boostPhotoLink"].forEach((id) => {
-        document.getElementById(id)?.addEventListener("input", updateBoostCalc);
-      });
-      updateBoostCalc();
-
-      // Applications to Collab preview
-      document.getElementById("caBuildBtn")?.addEventListener("click", () => {
-        const h = normalizeHandle(document.getElementById("caHandle")?.value);
-        const plat = document.getElementById("caPlatform")?.value || "X (Twitter)";
-        const tix = document.getElementById("caTicketsPurchased")?.value || "None";
-        const pct = document.getElementById("caBoostPct")?.value || "+0.0%";
-        const idea = document.getElementById("caIdea")?.value || "None";
-        document.getElementById("caPreview").textContent =
-          `Status: Coming Soon (Once Reviewed) | Handle: ${h} | Platform: ${plat} | Tickets Purchased: ${tix} | Current Boost %: ${pct} | Idea/Link: ${idea}`;
-      });
-
-      // Letters Across Borders & Fan Letters live preview + submit
-      ["labHandle", "labLang", "labText"].forEach((id) => {
-        document.getElementById(id)?.addEventListener("input", () => {
-          const h = normalizeHandle(document.getElementById("labHandle")?.value);
-          const lang = document.getElementById("labLang")?.value || "English";
-          const txt = document.getElementById("labText")?.value || "";
-          document.getElementById("labPreview").textContent = `[Coming Soon Review] From ${h} (${lang}): ${txt}`;
-        });
-      });
-      document.getElementById("labSubmitBtn")?.addEventListener("click", () => {
-        showToast("Letter prepared (Coming Soon review above)!");
-      });
-
-      ["flHandle", "flMessage"].forEach((id) => {
-        document.getElementById(id)?.addEventListener("input", () => {
-          const h = normalizeHandle(document.getElementById("flHandle")?.value);
-          const msg = document.getElementById("flMessage")?.value || "";
-          document.getElementById("flPreview").textContent = `[Coming Soon Review] From ${h}: ${msg}`;
-        });
-      });
-      document.getElementById("flSubmitBtn")?.addEventListener("click", () => {
-        showToast("Fan letter prepared (Coming Soon review above)!");
-      });
-
-      // Rotatable Globe starting at 0
-      initGlobe();
-
-      // Fan Suggestions
-      document.getElementById("sugBtn")?.addEventListener("click", () => {
-        const h = normalizeHandle(document.getElementById("sugHandle")?.value);
-        const s = document.getElementById("sugText")?.value || "";
-        document.getElementById("sugPreview").textContent = `Suggestion from ${h}: ${s}`;
-      });
-
-      // Design Merch Game
-      ["merchGarment", "merchColor", "merchText"].forEach((id) => {
-        document.getElementById(id)?.addEventListener("input", drawMerchGarment);
-        document.getElementById(id)?.addEventListener("change", drawMerchGarment);
-      });
-      drawMerchGarment();
-
-      document.getElementById("downloadMerchPngBtn")?.addEventListener("click", () => {
-        const canvas = document.getElementById("merchCanvas");
-        if (!canvas) return;
-        const link = document.createElement("a");
-        link.download = "a2osoulcanada-merch-design.png";
-        link.href = canvas.toDataURL("image/png");
-        link.click();
-        showToast("Downloaded merch PNG!");
-      });
-    }
-
-    function syncPassport() {
-      const card = document.getElementById("passportCardPreview");
-      if (!card) return;
-      const name = normalizeHandle(document.getElementById("ppNickname")?.value);
-      const motto = document.getElementById("ppMotto")?.value || "Walking with A2O SOUL!";
-      const color = document.getElementById("ppColor")?.value || "#C8102E";
-      const pattern = document.getElementById("ppPattern")?.value || "pattern-dots";
-      const badge = document.getElementById("ppBadge")?.value || "★ SOUL Star";
-      const stamp = document.getElementById("ppStamp")?.value || "[STAMP: JAN 1 LAUNCH]";
-
-      card.className = `passport-card ${pattern}`;
-      card.style.borderColor = color;
-      document.getElementById("ppOutName").textContent = name;
-      document.getElementById("ppOutName").style.color = color;
-      document.getElementById("ppOutMotto").textContent = motto;
-      document.getElementById("ppOutBadge").textContent = badge;
-      document.getElementById("ppOutStamp").textContent = stamp;
-    }
-
-    function updateBoostCalc() {
-      const out = document.getElementById("boostCalcOutput");
-      if (!out) return;
-      const s = Math.max(0, Number(document.getElementById("silverQty")?.value || 0));
-      const g = Math.max(0, Number(document.getElementById("goldQty")?.value || 0));
-      const d = Math.max(0, Number(document.getElementById("diamondQty")?.value || 0));
-      const photo = (document.getElementById("boostPhotoLink")?.value || "").trim() || "None";
-
-      const totalTickets = s + g + d;
-      const totalPts = s * 5 + g * 10 + d * 15;
-      const totalBoost = (s * 0.5 + g * 0.8 + d * 1.0).toFixed(1);
-
-      out.textContent =
-        `Tickets: ${totalTickets} (Silver: ${s}, Gold: ${g}, Diamond: ${d}) | Total Points: ${totalPts} pts | Total Boost: +${totalBoost}% | Photo: ${photo}`;
-    }
-
-    let globeCounts = {};
-    function initGlobe() {
-      const stage = document.getElementById("globeStage");
-      const grid = document.getElementById("globeGrid");
-      if (!stage || !grid) return;
-
-      let rotX = 0;
-      let dragging = false;
-      let startX = 0;
-
-      const onDown = (e) => {
-        dragging = true;
-        startX = e.touches ? e.touches[0].clientX : e.clientX;
-      };
-      const onMove = (e) => {
-        if (!dragging) return;
-        const cx = e.touches ? e.touches[0].clientX : e.clientX;
-        rotX += (cx - startX) * 0.6;
-        startX = cx;
-        grid.style.transform = `translateX(${rotX % 60}px)`;
-      };
-      const onUp = () => {
-        dragging = false;
-      };
-
-      stage.addEventListener("mousedown", onDown);
-      window.addEventListener("mousemove", onMove);
-      window.addEventListener("mouseup", onUp);
-      stage.addEventListener("touchstart", onDown, { passive: true });
-      window.addEventListener("touchmove", onMove, { passive: true });
-      window.addEventListener("touchend", onUp);
-
-      document.getElementById("addPinBtn")?.addEventListener("click", () => {
-        const sel = document.getElementById("mapCountry");
-        const country = sel.value;
-        const x = sel.options[sel.selectedIndex].dataset.x;
-        const y = sel.options[sel.selectedIndex].dataset.y;
-        const addVal = Math.max(1, Number(document.getElementById("mapCount")?.value || 1));
-
-        globeCounts[country] = (globeCounts[country] || 0) + addVal;
-
-        const pin = document.createElement("div");
-        pin.className = "globe-pin";
-        pin.style.left = x;
-        pin.style.top = y;
-        pin.title = `${country}: ${globeCounts[country]}`;
-        stage.appendChild(pin);
-
-        renderMapCounts();
-      });
-
-      document.getElementById("resetMapBtn")?.addEventListener("click", () => {
-        globeCounts = {};
-        stage.querySelectorAll(".globe-pin").forEach((p) => p.remove());
-        renderMapCounts();
-      });
-    }
-
-    function renderMapCounts() {
-      const box = document.getElementById("mapListBox");
-      if (!box) return;
-      const entries = Object.entries(globeCounts);
-      const total = entries.reduce((acc, [, v]) => acc + v, 0);
-      if (total === 0) {
-        box.textContent = "Total Pins / Count: 0 | No countries added yet.";
-        return;
-      }
-      const listStr = entries.map(([k, v]) => `${k}: ${v}`).join(", ");
-      box.textContent = `Total Count: ${total} | ${listStr}`;
-    }
-
-    function selectTab(tabId) {
-      activeTabId = tabId;
-      document.querySelectorAll(".tab-nav-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.tabId === tabId);
-      });
-      document.querySelectorAll(".tab-panel").forEach((p) => {
-        p.classList.toggle("active", p.id === "panel-" + tabId);
-      });
-      if (window.innerWidth <= 960) {
-        closeMobileSidebar();
-      }
-    }
-
-    function openMobileSidebar() {
-      document.getElementById("sidebar").classList.add("open");
-      document.getElementById("sidebar").classList.remove("closed");
-      document.getElementById("sidebarBackdrop").classList.add("open");
-    }
-
-    function closeMobileSidebar() {
-      document.getElementById("sidebar").classList.remove("open");
-      document.getElementById("sidebarBackdrop").classList.remove("open");
-    }
-
-    document.getElementById("sidebarToggleBtn").addEventListener("click", () => {
-      if (window.innerWidth <= 960) {
-        const sb = document.getElementById("sidebar");
-        if (sb.classList.contains("open")) closeMobileSidebar();
-        else openMobileSidebar();
-      } else {
-        const sb = document.getElementById("sidebar");
-        const isClosed = sb.classList.toggle("closed");
-        document.body.classList.toggle("sidebar-collapsed", isClosed);
-      }
-    });
-
-    document.getElementById("sidebarBackdrop").addEventListener("click", closeMobileSidebar);
-
-    document.getElementById("bellBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      document.getElementById("bellDropdown").classList.toggle("open");
-    });
-
-    document.addEventListener("click", () => {
-      document.getElementById("bellDropdown").classList.remove("open");
-    });
 
     function applyLanguage(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang;
-      const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
-
+      const dict = I18N[lang] || I18N.en;
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const k = el.getAttribute("data-i18n");
         if (dict[k]) el.textContent = dict[k];
       });
-
-      // Re-render current tab text while keeping interactive values where possible
-      const prevSpHandle = document.getElementById("spHandle")?.value;
-      const prevSpBal = document.getElementById("spManualBalance")?.value;
-      const container = document.getElementById("panelsContainer");
-      container.innerHTML = "";
-      TABS.forEach((t) => {
-        const panel = document.createElement("section");
-        panel.className = "tab-panel" + (t.id === activeTabId ? " active" : "");
-        panel.id = "panel-" + t.id;
-        panel.innerHTML = renderTabBody(t);
-        container.appendChild(panel);
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
       });
-      initInteractiveWidgets();
-      if (prevSpHandle && document.getElementById("spHandle")) {
-        document.getElementById("spHandle").value = prevSpHandle;
-      }
-      if (prevSpBal !== undefined && document.getElementById("spManualBalance")) {
-        document.getElementById("spManualBalance").value = prevSpBal;
-      }
+      localStorage.setItem("a2o_lang", lang);
     }
 
-    document.getElementById("langSelect").addEventListener("change", (e) => {
-      applyLanguage(e.target.value);
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang")));
     });
 
-    function setThemeMode(mode) {
-      const status = document.getElementById("activeThemeStatus");
-      if (mode === "default") {
-        document.body.classList.remove("birthday-theme-active");
-        document.body.style.removeProperty("--bday-bg");
-        document.body.style.removeProperty("--bday-accent");
-        status.textContent = "Theme: Default Hub (#0D1B2A & #C8102E — Jan 1 Active)";
-      } else if (mode === "zai") {
-        document.body.classList.add("birthday-theme-active");
-        document.body.style.setProperty("--bday-bg", "#1E3A5F");
-        document.body.style.setProperty("--bday-accent", "#E11D48");
-        status.textContent = "Theme: Zai Birthday Week Switch (Active Starting Jan 6)";
-      } else {
-        document.body.classList.add("birthday-theme-active");
-        document.body.style.setProperty("--bday-bg", "#1E1B4B");
-        document.body.style.setProperty("--bday-accent", "#7C3AED");
-        status.textContent = "Theme: Member Birthday Week Preview";
-      }
+    // 2. Tabs in Exact Confirmed Order (Hub Rules & Contact last)
+    const TABS = [
+      { id: "home", label: "Home" },
+      { id: "soul-points", label: "Soul Points" },
+      { id: "fan-profile", label: "Fan Profile" },
+      { id: "soul-passport", label: "SOUL Passport" },
+      { id: "members", label: "Members & Lineup (15)" },
+      { id: "bias", label: "Bias" },
+      { id: "fandom-name", label: "Fandom Name" },
+      { id: "birthdays", label: "Birthdays" },
+      { id: "news", label: "News" },
+      { id: "videos", label: "Videos" },
+      { id: "schedule", label: "Group Schedule" },
+      { id: "lore", label: "Lore" },
+      { id: "eras", label: "Eras" },
+      { id: "weekly-shoutouts", label: "Weekly Shout-Outs" },
+      { id: "collab-boost", label: "Collab Boost Tickets" },
+      { id: "collab-apps", label: "Applications to Collab" },
+      { id: "special-events", label: "Special Events Hub" },
+      { id: "fan-letters", label: "Fan Letters" },
+      { id: "global-soul-map", label: "Global Soul Map" },
+      { id: "voting", label: "Voting (A2O Soul)" },
+      { id: "timezone-clock", label: "Timezone & Event Clock" },
+      { id: "glossary", label: "Fan Glossary / New Fan Guide" },
+      { id: "who-a2o-soul", label: "Who Are A2O Soul" },
+      { id: "who-a2o-canada", label: "Who Is / Are A2O Soul Canada" },
+      { id: "fan-suggestions", label: "Fan Suggestions" },
+      { id: "design-merch", label: "Design Merch Game" },
+      { id: "hub-rules", label: "Hub Rules & Contact" }
+    ];
+
+    const navList = document.getElementById("navList");
+    TABS.forEach((t, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tab-btn" + (idx === 0 ? " active" : "");
+      btn.setAttribute("data-target", t.id);
+      btn.innerHTML = `<span class="tab-num">${idx + 1}.</span><span>${t.label}</span>`;
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".tab-section").forEach((s) => {
+          s.classList.toggle("active", s.getAttribute("data-tab") === t.id);
+        });
+        if (t.id === "global-soul-map") drawGlobe();
+        if (t.id === "design-merch") drawMerch();
+      });
+      navList.appendChild(btn);
+    });
+
+    // 3. 15 Members Data (Roles, MBTI, Birthday, Color, Photo)
+    const MEMBERS = [
+      { name: "Moon", role: "Leader, Visual", mbti: "INFP", bday: "April 7, 2007", colorName: "Green", hex: "#16A34A", photo: "https://static.wikia.nocookie.net/a2o/images/6/62/A2O_SOUL_SUPERSTAR_Concept_Photo_MOON_2.jpg/revision/latest/scale-to-width-down/1000?cb=20261106202549" },
+      { name: "Sora", role: "Main Dancer", mbti: "INFP", bday: "July 30, 2007", colorName: "Sky Blue", hex: "#0284C7", photo: "https://kpopping.com/_next/image?url=https%3A%2F%2Fcdn.kpopping.com%2Fidols%2Fsora8%2F_live%2Fprofile_1793948888304_3715ae14-0fdf-4f6c-b75b-a274ea19283f.png&w=384&q=85" },
+      { name: "Seoha", role: "N/A; rumored lead vocalist", mbti: "INFP", bday: "January 1, 2008", colorName: "Forest Green", hex: "#15803D", photo: "https://kpopping.com/_next/image?url=https%3A%2F%2Fcdn.kpopping.com%2Fidols%2Fseoha3%2F_live%2Fprofile_1793948908396_918dc574-4320-4cbf-9271-fa94d24a660d.png&w=384&q=85" },
+      { name: "Teo", role: "Main Dancer", mbti: "ENFP", bday: "July 30, 2009", colorName: "Amber", hex: "#D97706", photo: "https://kpopping.com/_next/image?url=https%3A%2F%2Fcdn.kpopping.com%2Fidols%2Fteo3%2F_live%2Fprofile_1793948937529_51bf493e-a54e-42d4-85c2-87bc899ef874.png&w=384&q=85" },
+      { name: "Gaku", role: "N/A", mbti: "ISFP", bday: "September 4, 2009", colorName: "Indigo", hex: "#4338CA", photo: "https://kpopping.com/_next/image?url=https%3A%2F%2Fcdn.kpopping.com%2Fidols%2Fgaku2%2F_live%2Fprofile_1793948952895_d91c2d37-3052-46cd-90f3-99eb65c4cf46.png&w=384&q=85" },
+      { name: "June", role: "N/A; rumored main rapper", mbti: "INFP", bday: "November 9, 2009", colorName: "Blue & Green", hex: "#0D9488", photo: "https://kpopping.com/_next/image?url=https%3A%2F%2Fcdn.kpopping.com%2Fidols%2Fjune7%2F_live%2Fprofile_1793948978780_92af693a-c4f9-41ea-80d2-e46564a5965f.png&w=1920&q=85" },
+      { name: "Hansung", role: "N/A; rumored main vocalist", mbti: "ENFP", bday: "February 25, 2010", colorName: "Lavender", hex: "#8B5CF6", photo: "https://kpopping.com/_next/image?url=https%3A%2F%2Fcdn.kpopping.com%2Fidols%2Fhansung%2F_live%2Fprofile_1793948994129_2f86ad15-ce62-4ee1-9129-b06b6ebb6ea5.png&w=512&q=75" },
+      { name: "Lucien", role: "N/A; rumored lead rapper", mbti: "INFP", bday: "December 10, 2010", colorName: "Pink", hex: "#EC4899", photo: "https://kpopping.com/_next/image?url=https%3A%2F%2Fcdn.kpopping.com%2Fidols%2Flucien%2F_live%2Fprofile_1793949011758_9050703a-6e4e-4c3b-acf9-9dab279fa637.png&w=512&q=75" },
+      { name: "See-one", role: "Rapper, Dancer", mbti: "ENFP", bday: "February 10, 2011", colorName: "Brown", hex: "#78350F", photo: "https://kpopping.com/_next/image?url=https%3A%2F%2Fcdn.kpopping.com%2Fidols%2Fsee-one%2F_live%2Fprofile_1793949038490_c2abf455-6553-4b46-a75e-702495dad551.png&w=512&q=75" },
+      { name: "Alure", role: "N/A; rumored sub-vocalist", mbti: "ENFJ", bday: "July 8, 2011", colorName: "Coral", hex: "#F97316", photo: "https://kpopping.com/_next/image?url=https%3A%2F%2Fcdn.kpopping.com%2Fidols%2Falure%2F_live%2Fprofile_1793949059927_26b78f86-6c63-4a10-9a30-5e0760abe931.png&w=512&q=75" },
+      { name: "Tai", role: "N/A", mbti: "INTJ-A", bday: "August 9, 2011", colorName: "Crimson", hex: "#C8102E", photo: "https://kpopping.com/_next/image?url=https%3A%2F%2Fcdn.kpopping.com%2Fidols%2Ftai%2F_live%2Fprofile_1793949076999_ab16bb0d-b64f-4aae-bbeb-fe1479607d37.png&w=512&q=75" },
+      { name: "Sono", role: "Rapper", mbti: "ENTP", bday: "November 5, 2011", colorName: "Pink", hex: "#DB2777", photo: "https://kpopping.com/_next/image?url=https%3A%2F%2Fcdn.kpopping.com%2Fidols%2Fsono%2F_live%2Fprofile_1793949094509_b4d453b9-d791-4952-8e30-d8e73e1e53cb.png&w=512&q=75" },
+      { name: "Zai", role: "All-rounder", mbti: "ESFP-T", bday: "January 6, 2012", colorName: "Gold", hex: "#CA8A04", photo: "https://kpopping.com/_next/image?url=https%3A%2F%2Fcdn.kpopping.com%2Fidols%2Fzai2%2F_live%2Fprofile_1793949109999_541ac363-a6b4-4a29-98b4-89fbabaa46d3.png&w=512&q=75" },
+      { name: "Ayden", role: "N/A", mbti: "INFP", bday: "March 27, 2012", colorName: "Blue", hex: "#2563EB", photo: "https://kpopping.com/_next/image?url=https%3A%2F%2Fcdn.kpopping.com%2Fidols%2Fayden2%2F_live%2Fprofile_1793949125064_1dd4fb6d-3701-4c81-be3b-06951f454c4b.png&w=512&q=75" },
+      { name: "Zet", role: "Maknae", mbti: "ENFP", bday: "June 21, 2012", colorName: "Blue", hex: "#1D4ED8", photo: "https://kpopping.com/_next/image?url=https%3A%2F%2Fcdn.kpopping.com%2Fidols%2Fzet%2F_live%2Fprofile_1793949142131_4d8ec54b-c0a7-4de2-bc44-255796cc19dd.png&w=512&q=75" }
+    ];
+
+    const membersGrid = document.getElementById("membersGrid");
+    const profBias = document.getElementById("profBias");
+    const biasVoteSelect = document.getElementById("biasVoteSelect");
+    const themeMemberSelect = document.getElementById("themeMemberSelect");
+
+    MEMBERS.forEach((m) => {
+      const card = document.createElement("div");
+      card.className = "member-card";
+      card.innerHTML = `
+        <div class="member-top-bar" style="background:${m.hex};"></div>
+        <img class="member-img" src="${m.photo}" alt="${m.name}" />
+        <div class="member-body">
+          <div class="member-name">${m.name}</div>
+          <div class="member-meta"><strong>Role:</strong> ${m.role}</div>
+          <div class="member-meta"><strong>MBTI:</strong> ${m.mbti} • <strong>Birthday:</strong> ${m.bday}</div>
+          <div class="color-chip"><span class="swatch-dot" style="background:${m.hex};"></span>${m.colorName}</div>
+        </div>
+      `;
+      membersGrid.appendChild(card);
+
+      profBias.add(new Option(m.name, m.name));
+      biasVoteSelect.add(new Option(m.name, m.name));
+      themeMemberSelect.add(new Option(`${m.name} (${m.colorName})`, m.hex));
+    });
+
+    // Birthdays table
+    document.getElementById("birthdaysTableWrap").innerHTML = `
+      <table>
+        <thead><tr><th>Member</th><th>Birthday</th><th>Color Theme</th></tr></thead>
+        <tbody>${MEMBERS.map((m) => `<tr><td><strong>${m.name}</strong></td><td>${m.bday}</td><td>${m.colorName}</td></tr>`).join("")}</tbody>
+      </table>
+    `;
+
+    // Birthday Week Color Theme Switch (starts Jan 6, 2027)
+    function applyMemberAccent(hex) {
+      document.documentElement.style.setProperty("--accent", hex);
+      document.documentElement.style.setProperty("--accent-soft", hex + "22");
+    }
+    document.getElementById("applyThemeBtn").addEventListener("click", () => applyMemberAccent(themeMemberSelect.value));
+    document.getElementById("resetThemeBtn").addEventListener("click", () => applyMemberAccent("#C8102E"));
+
+    // Auto check: Jan 1 keeps default; Jan 6+ starts birthday week theme switch
+    const nowInit = new Date();
+    if (nowInit.getFullYear() > 2027 || (nowInit.getFullYear() === 2027 && (nowInit.getMonth() > 0 || (nowInit.getMonth() === 0 && nowInit.getDate() >= 6)))) {
+      const bdayMatch = MEMBERS.find((m) => {
+        const d = new Date(m.bday);
+        return Math.abs(d.getMonth() - nowInit.getMonth()) === 0 && Math.abs(d.getDate() - nowInit.getDate()) <= 3;
+      });
+      if (bdayMatch) applyMemberAccent(bdayMatch.hex);
     }
 
+    // 4. Clocks & Notification Bell
     function updateClocks() {
       const now = new Date();
-      const fmt = (tz) =>
-        new Intl.DateTimeFormat("en-US", {
-          timeZone: tz,
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: true
-        }).format(now);
+      const cst = now.toLocaleTimeString("en-CA", { timeZone: "America/Regina", hour12: false });
+      document.getElementById("cstClock").textContent = `Canada (CST): ${cst}`;
 
-      const cstStr = fmt("America/Chicago");
-      const pill = document.getElementById("cstClockPill");
-      if (pill) pill.textContent = `CST: ${cstStr}`;
+      const zones = [
+        { label: "Canada (CST)", tz: "America/Regina" },
+        { label: "Canada (EST)", tz: "America/Toronto" },
+        { label: "Canada (PST)", tz: "America/Vancouver" },
+        { label: "Korea (KST)", tz: "Asia/Seoul" },
+        { label: "UTC", tz: "UTC" }
+      ];
+      document.getElementById("multiTzClocks").innerHTML = zones.map((z) => `
+        <div class="card-soft" style="margin:0;">
+          <strong>${z.label}</strong>
+          <div style="font-size:1.1rem; font-weight:700; color:var(--navy); margin-top:4px;">${now.toLocaleTimeString("en-US", { timeZone: z.tz })}</div>
+        </div>
+      `).join("");
+    }
+    setInterval(updateClocks, 1000);
+    updateClocks();
 
-      const multi = document.getElementById("multiClockBox");
-      if (multi) {
-        multi.textContent =
-          `CST (Central): ${cstStr}\n` +
-          `EST (Eastern): ${fmt("America/Toronto")}\n` +
-          `PST (Pacific): ${fmt("America/Vancouver")}\n` +
-          `KST (Seoul): ${fmt("Asia/Seoul")}\n` +
-          `UTC: ${fmt("UTC")}`;
+    const bellBtn = document.getElementById("bellToggle");
+    const bellDropdown = document.getElementById("bellDropdown");
+    bellBtn.addEventListener("click", () => {
+      const open = bellDropdown.classList.toggle("open");
+      bellBtn.setAttribute("aria-expanded", String(open));
+    });
+
+    // 5. Fan Profile (localStorage)
+    function syncProfileUI() {
+      const raw = localStorage.getItem("a2o_profile");
+      if (!raw) return;
+      const p = JSON.parse(raw);
+      document.getElementById("profNickname").value = p.nickname || "";
+      document.getElementById("profUsername").value = p.username || "";
+      document.getElementById("profSocial").value = p.social || "";
+      if (p.bias) document.getElementById("profBias").value = p.bias;
+      if (p.tz) document.getElementById("profTz").value = p.tz;
+      document.getElementById("profPic").value = p.pic || "";
+      if (p.nickname) {
+        document.getElementById("bellProfileStatus").textContent = `Welcome back, ${p.nickname}! Bias: ${p.bias || "—"} • Time Zone: ${p.tz || "CST"}.`;
       }
     }
+    document.getElementById("saveProfileBtn").addEventListener("click", () => {
+      const p = {
+        nickname: document.getElementById("profNickname").value.trim(),
+        username: document.getElementById("profUsername").value.trim(),
+        social: document.getElementById("profSocial").value.trim(),
+        bias: document.getElementById("profBias").value,
+        tz: document.getElementById("profTz").value,
+        pic: document.getElementById("profPic").value.trim()
+      };
+      localStorage.setItem("a2o_profile", JSON.stringify(p));
+      document.getElementById("profileSavedMsg").textContent = "Saved locally!";
+      syncProfileUI();
+    });
+    syncProfileUI();
 
-    buildPanels();
-    updateClocks();
-    setInterval(updateClocks, 1000);
+    // 6. Soul Points Helper
+    document.getElementById("spApplyBtn").addEventListener("click", () => {
+      const cur = Number(document.getElementById("spManualPoints").value || 0);
+      const delta = Number(document.getElementById("spAdjustDelta").value || 0);
+      const updated = cur + delta;
+      document.getElementById("spManualPoints").value = updated;
+      document.getElementById("spAdjustDelta").value = 0;
+      const h = document.getElementById("spHandle").value.trim() || "Fan";
+      document.getElementById("spSummaryOut").textContent =
+        `Handle: ${h}\nUpdated Local Balance: ${updated} Soul Points\nNote: Verified against private ledger & monthly receipt.`;
+    });
+    document.getElementById("spCopyBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(document.getElementById("spSummaryOut").textContent);
+    });
+
+    // 7. SOUL Passport Customizer
+    function updatePassport() {
+      const handle = document.getElementById("ppHandle").value.trim() || "Soulite Traveler";
+      const motto = document.getElementById("ppMotto").value.trim() || "Searching for light from Soulite to Earth...";
+      const bg = document.getElementById("ppBgColor").value;
+      const acc = document.getElementById("ppAccentColor").value;
+      const badge = document.getElementById("ppBadge").value;
+      const borderClass = document.getElementById("ppBorder").value;
+      const stamps = Array.from(document.querySelectorAll(".pp-stamp:checked")).map((c) => c.value);
+
+      const card = document.getElementById("passportCard");
+      card.style.background = `linear-gradient(135deg, ${bg}, ${acc})`;
+      card.className = `passport-preview ${borderClass}`;
+      document.getElementById("ppBadgeDisplay").textContent = badge;
+      document.getElementById("ppHandleDisplay").textContent = handle;
+      document.getElementById("ppMottoDisplay").textContent = motto;
+      document.getElementById("ppStampsDisplay").innerHTML = stamps.map((s) => `<span class="stamp-chip">${s}</span>`).join("");
+      document.getElementById("ppSummaryOut").textContent =
+        `SOUL Passport | Holder: ${handle} | Badge: ${badge} | Motto: ${motto} | Stamps: ${stamps.join(", ") || "None"}`;
+    }
+    ["ppHandle", "ppMotto", "ppBgColor", "ppAccentColor", "ppBadge", "ppBorder"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updatePassport);
+      document.getElementById(id).addEventListener("change", updatePassport);
+    });
+    document.querySelectorAll(".pp-stamp").forEach((c) => c.addEventListener("change", updatePassport));
+    document.getElementById("claimStampBtn").addEventListener("click", () => {
+      const code = document.getElementById("ppCode").value.trim();
+      if (!code) return;
+      const extra = document.createElement("label");
+      extra.style.margin = "0";
+      extra.style.fontWeight = "500";
+      extra.innerHTML = `<input type="checkbox" class="pp-stamp" value="🏅 Code: ${code}" checked /> Code: ${code}`;
+      extra.querySelector("input").addEventListener("change", updatePassport);
+      document.getElementById("ppCode").parentElement.after(extra);
+      document.getElementById("ppCode").value = "";
+      updatePassport();
+    });
+    document.getElementById("copyPassportBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(document.getElementById("ppSummaryOut").textContent);
+    });
+    updatePassport();
+
+    // 8. Bias Poll
+    const biasCounts = Object.fromEntries(MEMBERS.map((m) => [m.name, 0]));
+    function renderBiasBars() {
+      const total = Object.values(biasCounts).reduce((a, b) => a + b, 0);
+      document.getElementById("biasTotalText").textContent = `Total votes recorded: ${total}`;
+      document.getElementById("biasBars").innerHTML = MEMBERS.map((m) => {
+        const c = biasCounts[m.name];
+        const pct = total ? ((c / total) * 100).toFixed(1) : "0.0";
+        return `
+          <div style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:600;">
+              <span>${m.name}</span><span>${c} (${pct}%)</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
+    document.getElementById("castBiasBtn").addEventListener("click", () => {
+      biasCounts[biasVoteSelect.value] += 1;
+      renderBiasBars();
+    });
+    renderBiasBars();
+
+    // 9. Fandom Name Vibe
+    document.getElementById("saveVibeBtn").addEventListener("click", () => {
+      document.getElementById("vibeSummaryOut").textContent =
+        `Status: Coming Soon\nVibe Pick: ${document.getElementById("vibeSelect").value}\nNote: ${document.getElementById("vibeNote").value.trim() || "(none)"}`;
+    });
+
+    // 10. Weekly Shout-Outs
+    document.getElementById("wsoBtn").addEventListener("click", () => {
+      document.getElementById("wsoOut").textContent =
+        `Weekly Shout-Out Entry\nNickname/Handle: ${document.getElementById("wsoNick").value.trim() || "—"}\nBias: ${document.getElementById("wsoBias").value.trim() || "—"}\nFavorite Number: ${document.getElementById("wsoNum").value.trim() || "—"}\nWhy: ${document.getElementById("wsoWhy").value.trim() || "—"}`;
+    });
+
+    // 11. Collab Boost Tickets
+    document.getElementById("calcBoostBtn").addEventListener("click", () => {
+      const s = Math.max(0, Number(document.getElementById("silverQty").value || 0));
+      const g = Math.max(0, Number(document.getElementById("goldQty").value || 0));
+      const d = Math.max(0, Number(document.getElementById("diamondQty").value || 0));
+      const pts = s * 5 + g * 10 + d * 15;
+      const pct = (s * 0.5 + g * 0.8 + d * 1.0).toFixed(1);
+      const photo = document.getElementById("boostPhotoInfo").value.trim() || "(none)";
+      const text = `Collab Boost Tickets Summary\nSilver: ${s} | Gold: ${g} | Diamond: ${d}\nTotal Points Cost: ${pts} pts\nTotal Boost Added: +${pct}%\nPhoto Info: ${photo}`;
+      document.getElementById("boostOut").textContent = text;
+      navigator.clipboard?.writeText(text);
+    });
+
+    // 12. Applications to Collab
+    document.getElementById("appSubmitBtn").addEventListener("click", () => {
+      document.getElementById("appOut").textContent =
+        `Collab Application (Status: Coming Soon / Once Reviewed)\nHandle: ${document.getElementById("appHandle").value.trim() || "—"}\nPlatform: ${document.getElementById("appPlatform").value}\nIdea: ${document.getElementById("appIdea").value.trim() || "—"}\nCurrent Boost %: ${document.getElementById("appBoostPct").value.trim() || "0%"}\nTickets Purchased: ${document.getElementById("appTicketsBought").value.trim() || "None"}`;
+    });
+
+    // 13. Birthday Hub Kindness Acts (Unnumbered) & Letters Across Borders
+    const SEOHA_ACTS = [
+      "Send an encouraging note to someone feeling down",
+      "Share official A2O SOUL music with a new listener",
+      "Leave a thoughtful comment on a creator's fan edit",
+      "Help a new fan understand Lore vs. Eras",
+      "Drink water and take a mindful break today",
+      "Thank a mod, host, or community helper",
+      "Compliment someone's genuine effort or art",
+      "Check in on a friend in another time zone",
+      "Clean up a small space around your desk or room",
+      "Share a positive reminder without hashtags overload",
+      "Support an official release or voting standby",
+      "Write down three things you feel grateful for",
+      "Offer patient grace to someone learning something new",
+      "Protect privacy—never share real names or personal info",
+      "Boost a quiet fan's respectful post",
+      "Take a calm walk or stretch break",
+      "Send a warm message to family or a close friend",
+      "Keep fan spaces welcoming and drama-free",
+      "Celebrate small wins with kindness"
+    ];
+    const ZAI_ACTS = [
+      "Bring upbeat energy to a community thread",
+      "Cheer on a fellow fan's creative project",
+      "Share a bright, respectful birthday wish",
+      "Help someone find a schedule or guide link",
+      "Do a quick favor for someone at home or school",
+      "Leave kind feedback on a fan video or graphic",
+      "Stay patient with manual reviews and receipts",
+      "Celebrate someone else's spotlight or win",
+      "Share a calm, uplifting quote or thought",
+      "Check timezone details before joining an event",
+      "Keep all event participation 100% free and kind",
+      "Smile and give someone extra patience today",
+      "Organize notes or a checklist for the week",
+      "Encourage a shy fan to share their voice",
+      "End the day with gratitude and positivity"
+    ];
+
+    function renderActs(list, containerId) {
+      const wrap = document.getElementById(containerId);
+      wrap.innerHTML = "";
+      list.forEach((act) => {
+        const card = document.createElement("label");
+        card.className = "act-card";
+        card.style.margin = "0";
+        card.style.fontWeight = "500";
+        card.innerHTML = `<input type="checkbox" /> <span>${act}</span>`;
+        const cb = card.querySelector("input");
+        cb.addEventListener("change", () => card.classList.toggle("done", cb.checked));
+        wrap.appendChild(card);
+      });
+    }
+    renderActs(SEOHA_ACTS, "seohaActsGrid");
+    renderActs(ZAI_ACTS, "zaiActsGrid");
+
+    document.getElementById("labPreviewBtn").addEventListener("click", () => {
+      const h = document.getElementById("labHandle").value.trim() || "Anonymous SOUL Fan";
+      const t = document.getElementById("labText").value.trim() || "(Write your letter above)";
+      document.getElementById("labPreviewBox").innerHTML = `<strong>From ${h}:</strong><p style="margin-top:6px;">${t}</p>`;
+    });
+    document.getElementById("labCopyBtn").addEventListener("click", () => {
+      const txt = `Letters Across Borders\nHandle: ${document.getElementById("labHandle").value.trim()}\nLetter: ${document.getElementById("labText").value.trim()}`;
+      navigator.clipboard?.writeText(txt);
+    });
+
+    // 14. Fan Letters
+    document.getElementById("flPreviewBtn").addEventListener("click", () => {
+      const h = document.getElementById("flHandle").value.trim() || "SOUL Fan";
+      const cat = document.getElementById("flCategory").value;
+      const msg = document.getElementById("flMessage").value.trim() || "(Write your letter above)";
+      document.getElementById("flPreviewBox").innerHTML = `<strong>${h}</strong> <span class="pill-tag">${cat}</span><p style="margin-top:8px;">${msg}</p>`;
+    });
+    document.getElementById("flDownloadBtn").addEventListener("click", () => {
+      const content = `Handle: ${document.getElementById("flHandle").value.trim()}\nCategory: ${document.getElementById("flCategory").value}\nMessage:\n${document.getElementById("flMessage").value.trim()}`;
+      const blob = new Blob([content], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "a2o-soul-fan-letter.txt";
+      a.click();
+    });
+
+    // 15. Interactive Global Soul Map (Starts at 0, Red Pins for count > 0)
+    const MAP_COUNTRIES = [
+      { name: "Canada", lat: 56.1, lon: -106.3, count: 0 },
+      { name: "United States", lat: 37.1, lon: -95.7, count: 0 },
+      { name: "South Korea", lat: 35.9, lon: 127.8, count: 0 },
+      { name: "Japan", lat: 36.2, lon: 138.3, count: 0 },
+      { name: "Brazil", lat: -14.2, lon: -51.9, count: 0 },
+      { name: "United Kingdom", lat: 55.4, lon: -3.4, count: 0 },
+      { name: "France", lat: 46.2, lon: 2.2, count: 0 },
+      { name: "Philippines", lat: 12.9, lon: 121.8, count: 0 },
+      { name: "Australia", lat: -25.3, lon: 133.8, count: 0 },
+      { name: "Mexico", lat: 23.6, lon: -102.6, count: 0 }
+    ];
+
+    const mapCountrySelect = document.getElementById("mapCountrySelect");
+    MAP_COUNTRIES.forEach((c, i) => mapCountrySelect.add(new Option(c.name, i)));
+
+    function renderMapList() {
+      document.getElementById("mapCountryList").innerHTML = MAP_COUNTRIES.map((c) => `
+        <div style="display:flex; justify-content:space-between; padding:5px 8px; border-bottom:1px solid rgba(255,255,255,0.12);">
+          <span>${c.count > 0 ? "📍" : "○"} <strong>${c.name}</strong></span>
+          <span>${c.count} ${c.count > 0 ? "(Red Pin Active)" : ""}</span>
+        </div>
+      `).join("");
+    }
+
+    let globeRotLon = -95;
+    let draggingGlobe = false;
+    let dragStartX = 0;
+
+    function drawGlobe() {
+      const canvas = document.getElementById("globeCanvas");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width, h = canvas.height;
+      const cx = w / 2, cy = h / 2, r = 145;
+
+      ctx.clearRect(0, 0, w, h);
+      // Sphere base
+      const grad = ctx.createRadialGradient(cx - 40, cy - 40, 15, cx, cy, r);
+      grad.addColorStop(0, "#38BDF8");
+      grad.addColorStop(0.6, "#1D4ED8");
+      grad.addColorStop(1, "#0B192C");
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Latitude / Longitude grid lines
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.lineWidth = 1;
+      for (let lat = -60; lat <= 60; lat += 30) {
+        const y = cy - (lat / 90) * r * 0.85;
+        const halfW = Math.sqrt(Math.max(0, r * r - (y - cy) * (y - cy)));
+        ctx.beginPath();
+        ctx.moveTo(cx - halfW, y);
+        ctx.lineTo(cx + halfW, y);
+        ctx.stroke();
+      }
+      for (let lon = -150; lon <= 180; lon += 30) {
+        const rad = ((lon + globeRotLon) * Math.PI) / 180;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, Math.abs(Math.cos(rad)) * r, r, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Red pins for countries with count > 0
+      MAP_COUNTRIES.forEach((c) => {
+        if (c.count <= 0) return;
+        const latRad = (c.lat * Math.PI) / 180;
+        const lonRad = ((c.lon + globeRotLon) * Math.PI) / 180;
+        const x3d = Math.cos(latRad) * Math.sin(lonRad);
+        const y3d = Math.sin(latRad);
+        const z3d = Math.cos(latRad) * Math.cos(lonRad);
+        if (z3d < 0) return; // back side of globe
+
+        const px = cx + x3d * r;
+        const py = cy - y3d * r;
+
+        ctx.beginPath();
+        ctx.arc(px, py, 7, 0, Math.PI * 2);
+        ctx.fillStyle = "#EF4444";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.stroke();
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "bold 11px sans-serif";
+        ctx.fillText(`${c.name} (${c.count})`, px + 9, py + 4);
+      });
+    }
+
+    const globeCanvas = document.getElementById("globeCanvas");
+    globeCanvas.addEventListener("mousedown", (e) => { draggingGlobe = true; dragStartX = e.clientX; });
+    window.addEventListener("mouseup", () => { draggingGlobe = false; });
+    window.addEventListener("mousemove", (e) => {
+      if (!draggingGlobe) return;
+      globeRotLon += (e.clientX - dragStartX) * 0.6;
+      dragStartX = e.clientX;
+      drawGlobe();
+    });
+
+    document.getElementById("updateMapCountBtn").addEventListener("click", () => {
+      const idx = Number(mapCountrySelect.value);
+      const val = Math.max(0, Number(document.getElementById("mapCountryCount").value || 0));
+      MAP_COUNTRIES[idx].count = val;
+      renderMapList();
+      drawGlobe();
+    });
+    renderMapList();
+    drawGlobe();
+
+    // 16. Fan Suggestions
+    document.getElementById("sugCopyBtn").addEventListener("click", () => {
+      const out = `Fan Suggestion\nHandle: ${document.getElementById("sugHandle").value.trim() || "—"}\nIdea: ${document.getElementById("sugText").value.trim() || "—"}`;
+      document.getElementById("sugOut").textContent = out;
+      navigator.clipboard?.writeText(out);
+    });
+
+    // 17. Design Merch Game (Shirt / Garment Shapes + @A2OSoulCanada Watermark)
+    function drawMerch() {
+      const canvas = document.getElementById("merchCanvas");
+      const ctx = canvas.getContext("2d");
+      const garment = document.getElementById("merchGarment").value;
+      const color = document.getElementById("merchColor").value;
+      const text = document.getElementById("merchText").value.trim() || "A2O SOUL";
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#F8FAFC";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = color;
+      ctx.strokeStyle = "#0D1B2A";
+      ctx.lineWidth = 3;
+
+      if (garment === "shirt" || garment === "hoodie") {
+        // Shirt / Hoodie silhouette
+        ctx.beginPath();
+        ctx.moveTo(110, 65);
+        ctx.lineTo(145, 55);
+        ctx.quadraticCurveTo(160, 75, 175, 55);
+        ctx.lineTo(210, 65);
+        ctx.lineTo(275, 115);
+        ctx.lineTo(245, 150);
+        ctx.lineTo(218, 125);
+        ctx.lineTo(218, 265);
+        ctx.lineTo(102, 265);
+        ctx.lineTo(102, 125);
+        ctx.lineTo(75, 150);
+        ctx.lineTo(45, 115);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        if (garment === "hoodie") {
+          ctx.beginPath();
+          ctx.arc(160, 66, 22, 0, Math.PI);
+          ctx.stroke();
+        }
+      } else if (garment === "tote") {
+        ctx.beginPath();
+        ctx.arc(135, 95, 25, Math.PI, 0);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(185, 95, 25, Math.PI, 0);
+        ctx.stroke();
+        ctx.fillRect(95, 105, 130, 155);
+        ctx.strokeRect(95, 105, 130, 155);
+      } else {
+        // Cap silhouette
+        ctx.beginPath();
+        ctx.arc(160, 165, 65, Math.PI, 0);
+        ctx.lineTo(255, 175);
+        ctx.lineTo(95, 175);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Design text
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "bold 14px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(text, 160, 195);
+
+      // @A2OSoulCanada watermark
+      ctx.fillStyle = "rgba(255,255,255,0.65)";
+      ctx.font = "bold 11px sans-serif";
+      ctx.fillText("@A2OSoulCanada", 160, 298);
+    }
+
+    ["merchGarment", "merchColor", "merchText"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", drawMerch);
+      document.getElementById(id).addEventListener("change", drawMerch);
+    });
+    document.getElementById("downloadMerchBtn").addEventListener("click", () => {
+      drawMerch();
+      const a = document.createElement("a");
+      a.href = document.getElementById("merchCanvas").toDataURL("image/png");
+      a.download = "a2o-soul-merch-design.png";
+      a.click();
+    });
+    drawMerch();
   </script>
 </body>
 </html>
